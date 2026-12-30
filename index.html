@@ -39,16 +39,16 @@ button:focus-visible{outline:3px solid #3f8cff;outline-offset:2px;}
 }
 
 /* ───────── 상단: 숲 수호 전광판 HUD ───────── */
-#hud{padding:8px 10px 4px;display:flex;flex-direction:column;gap:6px;}
+#hud{padding:5px 8px 3px;display:flex;flex-direction:column;gap:4px;}
 .hud-top{display:flex;gap:8px;align-items:stretch;}
 .clock-sign{
-  flex:0 0 auto;min-width:140px;
+  flex:0 0 auto;min-width:132px;
   background:#fffdf5;border:3px solid #2b2329;border-radius:16px;box-shadow:0 4px 0 #2b2329;
-  padding:6px 10px 7px;display:flex;flex-direction:column;gap:4px;
+  padding:4px 8px 5px;display:flex;flex-direction:column;gap:3px;
 }
 .cs-row{display:flex;align-items:baseline;gap:6px;}
 .cs-label{font-family:"Jua",sans-serif;font-size:12px;color:#6c6250;white-space:nowrap;}
-.digits{font-family:"Jua",sans-serif;font-size:27px;font-weight:700;line-height:1;color:#2b2329;letter-spacing:0.5px;}
+.digits{font-family:"Jua",sans-serif;font-size:23px;font-weight:700;line-height:1;color:#2b2329;letter-spacing:0.5px;}
 .clockbar{height:9px;border:2px solid #2b2329;border-radius:99px;background:#efe6cc;overflow:hidden;}
 .clockbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#ffd24d,#ff8a5c 55%,#7fe3c0);border-radius:99px;}
 .cs-sub{font-size:11px;font-weight:800;color:#6c6250;text-align:right;}
@@ -69,7 +69,7 @@ button:focus-visible{outline:3px solid #3f8cff;outline-offset:2px;}
 .wave-info{flex:1;min-width:0;font-size:11.5px;font-weight:700;color:#5d5446;padding-left:4px;line-height:1.3;}
 .tools{display:flex;gap:5px;flex:0 0 auto;}
 .tool{
-  height:42px;min-width:44px;padding:0 9px;border:2.5px solid #2b2329;border-radius:12px;
+  height:38px;min-width:42px;padding:0 9px;border:2.5px solid #2b2329;border-radius:12px;
   background:#fffdf5;box-shadow:0 3px 0 #2b2329;font-family:"Jua",sans-serif;font-size:13px;
   display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;
 }
@@ -90,7 +90,7 @@ button:focus-visible{outline:3px solid #3f8cff;outline-offset:2px;}
 #bossHp,#bossTimer{font-family:"Jua",sans-serif;font-size:12px;white-space:nowrap;}
 
 /* ───────── 가운데: 보드 ───────── */
-#stage{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:2px 8px 4px;min-height:0;}
+#stage{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:1px 6px 2px;min-height:0;}
 .board{position:relative;width:fit-content;height:fit-content;}
 #cv{display:block;border-radius:18px;touch-action:none;}
 .corp-glow{
@@ -129,6 +129,7 @@ button:focus-visible{outline:3px solid #3f8cff;outline-offset:2px;}
   font-size:20px;padding:5px 16px;border:3px solid #2b2329;border-radius:14px;background:#ffd873;
   box-shadow:0 4px 0 #2b2329;z-index:8;pointer-events:none;white-space:nowrap;
 }
+.guide-info{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-family:"Jua",sans-serif;font-size:11.5px;padding:4px 10px;border:2.5px solid #2b2329;border-radius:99px;background:#fffdf5;box-shadow:0 3px 0 #2b2329;z-index:7;pointer-events:none;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;}
 .toast{
   position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-family:"Jua",sans-serif;
   font-size:12.5px;background:#2b2329;color:#fffdf5;padding:6px 12px;border-radius:14px;
@@ -137,12 +138,12 @@ button:focus-visible{outline:3px solid #3f8cff;outline-offset:2px;}
 }
 .toast.show{opacity:.92;}
 .myth-btn{
-  position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-family:"Jua",sans-serif;
-  font-size:15px;padding:8px 16px;border:3px solid #2b2329;border-radius:99px;
-  background:linear-gradient(180deg,#fff3a8,#ffc83d);box-shadow:0 5px 0 #2b2329;z-index:7;
+  display:flex;align-items:center;justify-content:center;gap:4px;width:100%;font-family:"Jua",sans-serif;
+  font-size:14.5px;padding:5px 12px;border:3px solid #2b2329;border-radius:16px;
+  background:linear-gradient(180deg,#fff3a8,#ffc83d);box-shadow:0 5px 0 #2b2329;
   white-space:nowrap;animation:mythPulse 1s ease-in-out infinite alternate;
 }
-.myth-btn:active{transform:translateX(-50%) translateY(4px);box-shadow:0 1px 0 #2b2329;}
+.myth-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #2b2329;}
 @keyframes mythPulse{
   from{box-shadow:0 5px 0 #2b2329,0 0 0 0 rgba(255,210,77,.85);}
   to{box-shadow:0 5px 0 #2b2329,0 0 0 12px rgba(255,210,77,0);}
@@ -156,10 +157,10 @@ button:focus-visible{outline:3px solid #3f8cff;outline-offset:2px;}
 .myth-btn .badge-n{font-family:"Jua",sans-serif;font-size:11px;background:#2b2329;color:#ffd24d;border-radius:99px;padding:1px 6px;margin-left:3px;}
 
 /* ───────── 인게임 등급별 강화 바 ───────── */
-.run-upg-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px;}
+.run-upg-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px;}
 .run-upg{
   position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  min-height:54px;padding:5px 4px 4px;border:2.5px solid #2b2329;border-radius:14px;
+  min-height:46px;padding:3px 4px 3px;border:2.5px solid #2b2329;border-radius:14px;
   box-shadow:0 4px 0 #2b2329;font-family:"Jua","Pretendard",sans-serif;text-align:center;transition:transform .05s;
 }
 .run-upg:active{transform:translateY(3px);box-shadow:0 1px 0 #2b2329;}
@@ -206,17 +207,21 @@ button:focus-visible{outline:3px solid #3f8cff;outline-offset:2px;}
   background:linear-gradient(120deg,#ffe066,#ff9ed8,#b39dff,#7ff2d8);background-size:300% 100%;
   animation:hiddenShift 2s linear infinite;
 }
-.upg-sec{font-family:"Jua",sans-serif;font-size:12.5px;color:#5d5446;margin:8px 2px 4px;padding-left:2px;border-left:4px solid #ffd24d;padding:1px 6px;}
-.upg-row.tier-basic{border-color:#1d6b45;background:#eef9f2;}
-.upg-row.tier-fusion{border-color:#2f5bb8;background:#eef4ff;}
-.upg-row.tier-mythic{border-color:#a27100;background:#fff8dc;}
-.upg-row.tier-common{background:#f4fbf6;}
-.upg-row.tier-util{background:#fbf7ec;}
-
 /* ───────── 아래: 스티커 버튼 · 몬스터 시트 ───────── */
-#bottom{padding:6px 10px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;}
+#bottom{padding:4px 8px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px;}
 .premium-row{display:flex;}
-.ctl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.ctl-pull{display:flex;}
+.ctl-pull .sticker-btn{flex:1;min-height:48px;padding:6px 12px;}
+.ctl-pull .bt{font-size:16px;}
+.ctl-gamble{margin-top:5px;padding-top:4px;border-top:2px dashed rgba(43,35,41,.28);}
+.gamble-label{font-size:9px;font-weight:800;color:#8a7a5c;margin:0 2px 3px;letter-spacing:-0.1px;line-height:1.1;}
+.ctl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+.g-btn{flex-direction:column;align-items:stretch;gap:1px;min-height:52px;padding:4px 5px;text-align:left;}
+.g-btn .c-top{gap:3px;}
+.g-btn .bt{font-size:12.5px;letter-spacing:-0.4px;}
+.g-btn small{white-space:normal;line-height:1.15;font-size:8.5px;}
+.g-btn em{margin-left:0;align-self:flex-start;font-size:10.5px;padding:0 6px;}
+@media (max-width:340px){ .ctl-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
 .sticker-btn{
   position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:3px;
   border:3px solid #2b2329;border-radius:16px;box-shadow:0 5px 0 #2b2329;background:#fffdf5;
@@ -304,6 +309,7 @@ em{
 .sh-stats div{background:#f2f8e6;border:2.5px solid #2b2329;border-radius:12px;padding:5px 4px;text-align:center;}
 .sh-stats b{display:block;font-family:"Jua",sans-serif;font-size:15px;line-height:1.15;}
 .sh-stats span{font-size:10px;font-weight:700;color:#6c6250;}
+.sh-trait{font-family:"Jua",sans-serif;font-size:12.5px;color:#2b2329;background:#fff3b8;border:2px solid #2b2329;border-radius:99px;padding:3px 10px;margin:0;align-self:flex-start;line-height:1.25;}
 .sh-desc{font-size:12px;font-weight:600;color:#4c4438;line-height:1.35;margin:0;}
 .sh-hint{font-size:10.5px;font-weight:700;color:#7b6f5c;margin:0;}
 .sh-btns{display:flex;gap:6px;}
@@ -426,21 +432,6 @@ em{
 .need-chip i{font-style:normal;font-size:9px;color:#b06a00;}
 .plus{font-weight:900;font-size:11px;}
 
-.upg-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
-.upg-row{display:flex;align-items:center;gap:8px;background:#f4fbf6;border:2.5px solid #2b2329;border-radius:14px;padding:7px 8px;}
-.upg-ic{width:38px;height:38px;border:2.5px solid #2b2329;border-radius:12px;background:#fff3b8;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
-.upg-ic .ic{width:22px;height:22px;}
-.upg-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
-.upg-info b{font-family:"Jua",sans-serif;font-size:14px;}
-.upg-info span{font-size:10.5px;font-weight:700;color:#6c6250;}
-.pips{font-size:10px;letter-spacing:1px;color:#e6a200;}
-.upg-buy{
-  font-family:"Jua",sans-serif;font-size:12.5px;border:2.5px solid #2b2329;border-radius:12px;
-  background:#8fe7cf;box-shadow:0 3px 0 #2b2329;padding:7px 9px;min-width:66px;white-space:nowrap;
-}
-.upg-buy:active{transform:translateY(2px);box-shadow:0 1px 0 #2b2329;}
-.upg-buy:disabled{filter:grayscale(.8);opacity:.55;}
-
 .cards-title{font-family:"Jua",sans-serif;font-size:24px;text-align:center;margin:0 0 2px;}
 .cards-sub{text-align:center;font-size:12px;font-weight:700;color:#5d5446;margin:0 0 10px;}
 .card-list{display:flex;flex-direction:column;gap:8px;}
@@ -546,6 +537,91 @@ em{
 .win-pass.open{background:#fff3d6;}
 .win-pass-h{font-family:"Jua",sans-serif;font-size:13.5px;}
 .win-pass-r{font-size:11px;font-weight:800;color:#6c6250;}
+
+/* ───────── 10차: 난이도 4단계 모드 선택 ───────── */
+.mode-select{margin:4px 0 8px;background:#f2f8e6;border:2.5px solid #2b2329;border-radius:16px;padding:7px 7px 6px;box-shadow:0 3px 0 #2b2329;}
+.mode-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:0 2px 5px;}
+.mode-head b{font-family:"Jua",sans-serif;font-size:13.5px;}
+.mode-head span{font-size:9.5px;font-weight:800;color:#7b6f5c;}
+.mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}
+.mode-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:64px;padding:4px 2px;border:2.5px solid #2b2329;border-radius:12px;background:#fffdf5;box-shadow:0 3px 0 #2b2329;font-family:"Jua","Pretendard",sans-serif;text-align:center;min-width:0;}
+.mode-card:active{transform:translateY(2px);box-shadow:0 1px 0 #2b2329;}
+.mode-card .mode-ic{font-size:19px;line-height:1;}
+.mode-card b{font-size:11px;line-height:1.15;white-space:nowrap;}
+.mode-card .mode-sub{font-family:"Pretendard",sans-serif;font-size:8px;font-weight:800;color:#7b6f5c;line-height:1.1;}
+.mode-card .mode-badge{font-family:"Pretendard",sans-serif;font-size:7.5px;font-weight:800;line-height:1.1;padding:0 3px;border-radius:99px;}
+.mode-card .mode-badge.clear{background:#ffd24d;border:1.5px solid #2b2329;color:#5a3b00;}
+.mode-card .mode-badge.lock{color:#7b6f5c;}
+.mode-card.sel{background:var(--mc,#ffd873);border-color:#2b2329;box-shadow:0 3px 0 #2b2329,0 0 0 3px rgba(43,35,41,.85);}
+.mode-card.sel b{color:#2b2329;}
+.mode-card.locked{filter:grayscale(.6);opacity:.72;}
+.mode-card.cleared:not(.sel){background:#fff3b8;}
+.mode-desc{font-size:10.5px;font-weight:700;color:#4c4438;line-height:1.35;margin:6px 2px 0;text-align:center;word-break:keep-all;}
+.mode-desc b{font-family:"Jua",sans-serif;font-size:11.5px;}
+.mode-clear-chip{display:inline-block;font-family:"Jua",sans-serif;font-size:13.5px;background:linear-gradient(180deg,#fff3a8,#ffd24d);border:2.5px solid #2b2329;border-radius:99px;padding:3px 12px;box-shadow:0 2px 0 #2b2329;margin:0 0 8px;}
+.mode-unlock-chip{display:block;width:fit-content;margin:0 auto 8px;font-family:"Jua",sans-serif;font-size:13px;background:#8fe7cf;border:2.5px solid #2b2329;border-radius:99px;padding:3px 12px;box-shadow:0 2px 0 #2b2329;}
+.sticker-btn.full{filter:grayscale(.8);opacity:.5;}
+.sticker-btn.full .bt::after{content:" · 꽉 참";}
+
+/* ───────── 10차: 조합 도감 컴팩트 ───────── */
+.overlay.dex-ov{padding:8px 8px calc(8px + env(safe-area-inset-bottom));}
+.ov-card.dex-card-wrap{padding:10px;border-radius:18px;box-shadow:0 5px 0 #2b2329;}
+.dex-card-wrap .modal-top h3{font-size:18px;}
+.dex-card-wrap .modal-sub{font-size:10.5px;margin:2px 0 6px;line-height:1.3;}
+.dex-card-wrap .dex-sec{font-size:12.5px;margin:4px 2px 4px;}
+.dex-card-wrap .dex-sec span{font-size:9px;}
+.dex-card-wrap .dex-list{gap:5px;margin-bottom:6px;}
+.dex-card-wrap .dex-card{padding:6px;gap:7px;border-width:2px;border-radius:13px;box-shadow:0 2px 0 #2b2329;}
+.dex-card-wrap .dex-art{width:56px;height:56px;border-width:2px;border-radius:10px;}
+.dex-card-wrap .dex-name{font-size:13.5px;margin:1px 0;}
+.dex-card-wrap .dex-info p{font-size:9.5px;margin:0 0 3px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.dex-card-wrap .dex-recipe{font-size:9px;}
+.dex-card-wrap .need-chip{padding:0 4px 0 1px;border-width:1.5px;}
+.dex-card-wrap .need-chip img{width:16px;height:16px;}
+.dex-card-wrap .need-chip b{font-size:8.5px;}
+.dex-card-wrap .need-chip i{font-size:8px;}
+.dex-card-wrap .dex-combine{font-size:11.5px;padding:5px 10px;min-height:34px;}
+.dex-card-wrap .dex-btn-row{margin-top:3px;}
+.dex-card-wrap > .sticker-btn{margin-top:2px;min-height:40px;font-size:13px;padding:5px 8px;}
+.dex-card-wrap .dex-hint{font-size:10px!important;margin:2px 0 0!important;}
+.dex-card-wrap .dex-react{font-size:9px;padding:0 5px;margin:1px 0 2px;}
+.dex-ready-badge{display:inline-block;font-family:"Jua",sans-serif;font-size:9.5px;background:#8fe7cf;border:2px solid #2b2329;border-radius:99px;padding:0 6px;margin-left:4px;vertical-align:1px;}
+.dex-card.ready{background:#e8fbf2;border-color:#1d6b45;}
+.dex-sec.ready-sec{color:#1d6b45;}
+.dex-sec.ready-sec span{color:#2f7d5c;}
+.need-chip.tap{cursor:pointer;}
+.need-chip.tap:active{background:#ffe9a8;}
+
+/* ───────── 10차: 조합 선택 · 확인 창 · 재료 상위 조합 미리보기 ───────── */
+.mix-list{display:flex;flex-direction:column;gap:6px;margin-bottom:8px;}
+.mix-item{display:flex;align-items:center;gap:7px;border:2.5px solid #2b2329;border-radius:14px;padding:6px 7px;background:#f4fbf6;box-shadow:0 2px 0 #2b2329;text-align:left;width:100%;}
+.mix-item:active{transform:translateY(2px);box-shadow:0 1px 0 #2b2329;}
+.mix-item img{width:40px;height:40px;border:2px solid #2b2329;border-radius:10px;background:#fffdf5;flex:0 0 auto;}
+.mix-item .mi-t{flex:1;min-width:0;}
+.mix-item .mi-t b{display:block;font-family:"Jua",sans-serif;font-size:14px;line-height:1.15;}
+.mix-item .mi-t span{display:block;font-size:9.5px;font-weight:800;color:#5d5446;line-height:1.25;}
+.mix-item .mi-go{font-family:"Jua",sans-serif;font-size:12px;background:#ffd873;border:2px solid #2b2329;border-radius:10px;padding:6px 8px;white-space:nowrap;flex:0 0 auto;}
+.mix-confirm .mix-row{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 0 4px;flex-wrap:wrap;}
+.mix-mats{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;}
+.mix-chip{display:inline-flex;flex-direction:column;align-items:center;gap:1px;width:62px;border:2px solid #2b2329;border-radius:12px;padding:4px 2px;background:#f4fbf6;}
+.mix-chip img{width:36px;height:36px;}
+.mix-chip b{font-size:9px;line-height:1.1;white-space:nowrap;}
+.mix-chip i{font-style:normal;font-family:"Jua",sans-serif;font-size:9px;color:#b06a00;}
+.mix-chip.out{background:#fff3b8;border-width:2.5px;}
+.mix-arrow{font-family:"Jua",sans-serif;font-size:20px;color:#2b2329;}
+.mix-where{font-size:11px;font-weight:800;color:#1d5c3a;background:#dff7e6;border:2px solid #2b2329;border-radius:12px;padding:4px 8px;margin:2px 0;}
+.mix-confirm .demo-note{font-size:10px;}
+.dexmat-list{display:flex;flex-direction:column;gap:6px;margin-bottom:8px;}
+.dexmat-row{display:flex;align-items:center;gap:7px;border:2.5px solid #2b2329;border-radius:14px;padding:6px 7px;background:#f4fbf6;}
+.dexmat-row.ready{background:#e8fbf2;border-color:#1d6b45;}
+.dexmat-row.locked{background:#2a2338;color:#fffdf5;}
+.dexmat-row img{width:40px;height:40px;border:2px solid #2b2329;border-radius:10px;background:#fffdf5;flex:0 0 auto;}
+.dexmat-row .dm-t{flex:1;min-width:0;}
+.dexmat-row .dm-t b{display:block;font-family:"Jua",sans-serif;font-size:13.5px;line-height:1.15;}
+.dexmat-row .dm-t span{display:block;font-size:9.5px;font-weight:800;color:#5d5446;line-height:1.25;}
+.dexmat-row.locked .dm-t span{color:#c4b6e0;}
+.dexmat-row .dm-tag{font-family:"Jua",sans-serif;font-size:10px;border:2px solid #2b2329;border-radius:99px;padding:1px 7px;background:#8fe7cf;white-space:nowrap;}
+.dexmat-row .dm-tag.no{background:#f0ece2;color:#8a7f6c;}
 </style>
 </head>
 <body>
@@ -589,7 +665,6 @@ em{
         </div>
         <div class="pill-row">
           <div class="pill gold" title="골드"><svg class="ic"><use href="#ic-coin"/></svg><b id="goldVal">90</b>G</div>
-          <div class="pill star" title="스타 코인"><svg class="ic"><use href="#ic-star"/></svg><b id="starVal">0</b></div>
         </div>
       </div>
     </div>
@@ -600,7 +675,6 @@ em{
         <button id="btnMute" class="tool" aria-label="소리"><svg class="ic" id="muteIcon"><use href="#ic-sound"/></svg></button>
         <button id="btnShake" class="tool" aria-label="화면 흔들림 켜기/끄기" title="화면 흔들림 ON/OFF">흔들림</button>
         <button id="btnDex" class="tool" aria-label="조합 도감">조합</button>
-        <button id="btnUpg" class="tool" aria-label="영구 강화">강화</button>
       </div>
     </div>
   </header>
@@ -621,35 +695,45 @@ em{
       <div id="banner" class="banner hidden"></div>
       <div id="pullToast" class="pull-toast"></div>
       <div id="luckReel" class="luck-reel hidden"></div>
+      <div id="pullReel" class="luck-reel hidden"></div>
+      <div id="guideInfo" class="guide-info hidden"></div>
       <div id="toast" class="toast"></div>
-      <button id="mythBtn" class="myth-btn hidden"></button>
     </div>
   </main>
 
   <div id="bottom">
+    <button id="mythBtn" class="myth-btn hidden"></button>
     <div id="premiumRow" class="premium-row hidden">
       <button id="btnPremium" class="sticker-btn btn-premium">
         <svg class="btn-ic"><use href="#ic-capsule"/></svg><span class="bt">고급 캡슐 (에픽 이상 보장)</span><em id="premCount">×1</em>
       </button>
     </div>
     <section id="controls">
-      <div class="ctl-grid">
+      <div class="ctl-pull">
         <button id="btnPull" class="sticker-btn c-pull">
           <span class="c-top"><svg class="btn-ic"><use href="#ic-capsule"/></svg><span class="bt">캡슐 뽑기</span><em id="pullCost">15G</em></span>
-          <small id="pullSub">10뽑마다 에픽 보장</small>
+          <small id="pullSub">에픽 보장까지 10뽑</small>
         </button>
-        <button id="btnLuck" class="sticker-btn c-luck" data-lock="2R">
-          <span class="c-top"><svg class="btn-ic"><use href="#ic-clover"/></svg><span class="bt">운빨 캡슐</span><em id="luckCost">40G</em></span>
-          <small>꽝 위로금·70G·에픽·전설!</small>
-        </button>
-        <button id="btnCorp" class="sticker-btn c-corp" data-lock="2R">
-          <span class="c-top"><svg class="btn-ic"><use href="#ic-howl"/></svg><span class="bt">야생 도발</span><em id="corpGold">+105G</em></span>
-          <small id="corpSub">10초 동안 이동·스폰 2.2배 · +105G</small>
-        </button>
-        <button id="btnBoss" class="sticker-btn c-boss" data-lock="3R" title="고위험 도박: 12초 안에 격파하면 +250G·고급 캡슐, 놓치면 목숨 -2">
-          <span class="c-top"><svg class="btn-ic"><use href="#ic-paw"/></svg><span class="bt">알파 킹</span><em id="bossGold">+250G</em></span>
-          <small id="bossSub">이번 체력 168 · 놓치면 목숨 -2</small>
-        </button>
+      </div>
+      <div class="ctl-gamble">
+        <div class="gamble-label">고위험 고보상 · 뽑기 버튼과 분리된 도박 줄</div>
+        <div class="ctl-grid">
+          <button id="btnLuck" class="sticker-btn c-luck g-btn" data-lock="2R">
+            <span class="c-top"><svg class="btn-ic"><use href="#ic-clover"/></svg><span class="bt">운빨 캡슐</span></span>
+            <small id="luckSub">꽝 위로금·70G·에픽·전설 6%!</small>
+            <em id="luckCost">40G</em>
+          </button>
+          <button id="btnCorp" class="sticker-btn c-corp g-btn" data-lock="2R">
+            <span class="c-top"><svg class="btn-ic"><use href="#ic-howl"/></svg><span class="bt">야생 도발</span></span>
+            <small id="corpSub">10초 동안 이동·스폰 2.2배 · +105G</small>
+            <em id="corpGold">+105G</em>
+          </button>
+          <button id="btnBoss" class="sticker-btn c-boss g-btn" data-lock="3R" title="고위험 도박: 12초 안에 격파하면 +250G·고급 캡슐, 놓치면 목숨 -2">
+            <span class="c-top"><svg class="btn-ic"><use href="#ic-paw"/></svg><span class="bt">알파 킹</span></span>
+            <small id="bossSub">이번 체력 168 · 놓치면 목숨 -2</small>
+            <em id="bossGold">+250G</em>
+          </button>
+        </div>
       </div>
       <div class="run-upg-bar">
         <button id="upgBasicBtn" class="run-upg ru-basic" aria-label="일반 강화" data-lock="2R">
@@ -684,8 +768,9 @@ em{
         <div><b id="shRate">2.2/초</b><span>공속</span></div>
         <div><b id="shCrit">5%</b><span>치명타</span></div>
       </div>
+      <p class="sh-trait" id="shTrait">특성</p>
       <p class="sh-desc" id="shDesc"></p>
-      <p class="sh-hint">드래그: 자리 이동 · 탭: 선택/합치기 · 설명 보는 동안 일시정지</p>
+      <p class="sh-hint">드래그: 자리 이동 · 탭: 선택/합치기 · 상세를 봐도 게임은 계속 진행돼요</p>
       <div class="sh-btns">
         <button id="shMerge" class="sticker-btn pill-merge hidden">진화 가능!</button>
         <button id="shClose2" class="sticker-btn">닫기</button>
@@ -713,8 +798,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   'use strict';
 
   const INK = '#2b2329';
-  const W = 7, H = 6;            // 월드 단위 (타일 1칸 = 1)
-  const COLS = 5, ROWS = 4;
+  const W = 8, H = 7;            // 월드 단위 (타일 1칸 = 1) · 10차: 30칸(6×5) 확장
+  const COLS = 6, ROWS = 5;
   const F_DISP = '"Jua", "Pretendard", sans-serif';
   const F_BODY = '"Pretendard", sans-serif';
 
@@ -732,8 +817,10 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
 
   /* ───────── 저장(localStorage 키 1개씩 분리 · mondef_*) ───────── */
   const K = {
-    star: 'mondef_star', best: 'mondef_best_wave',
-    upgAtk: 'mondef_upg_atk', upgGold: 'mondef_upg_gold', upgLuck: 'mondef_upg_luck', upgCrit: 'mondef_upg_crit',
+    best: 'mondef_best_wave',
+    // ── 10차: 4단계 난이도 모드 선택 · 모드별 클리어(해금) 기록 ──
+    mode: 'mondef_mode', clearEasy: 'mondef_mode_clear_easy', clearNormal: 'mondef_mode_clear_normal',
+    clearHard: 'mondef_mode_clear_hard', clearHell: 'mondef_mode_clear_hell',
     dexFire: 'mondef_dex_fire', dexStar: 'mondef_dex_star', mute: 'mondef_mute', shake: 'mondef_shake',
     // ── 조합 도감(융합) · 히든 조합 발견 기록 (개별 mondef_* 키) ──
     dexRaijuu: 'mondef_dex_raijuu', dexFrost: 'mondef_dex_frostowl',
@@ -744,8 +831,6 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     dexSteelleopard: 'mondef_dex_steelleopard', dexMossgolem: 'mondef_dex_mossgolem',
     dexBlaze: 'mondef_dex_blaze', dexThunderlord: 'mondef_dex_thunderlord',
     hidPhoenix: 'mondef_hidden_phoenix', hidKraken: 'mondef_hidden_kraken', hidColossus: 'mondef_hidden_colossus',
-    // ── 등급별 영구 강화 저장 키 ──
-    upgBasic: 'mondef_upg_basic', upgFusion: 'mondef_upg_fusion', upgMyth: 'mondef_upg_myth',
     // ── 소프트 과금(상점·패스·광고·스킨) 저장 키 ──
     gem: 'mondef_gem', starterBought: 'mondef_starter_bought', removeAd: 'mondef_remove_ad',
     passVip: 'mondef_pass_vip',
@@ -760,23 +845,25 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     set(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) { /* 무시 */ } },
   };
   const P = {
-    star: 0, best: 0, atk: 0, gold: 0, luck: 0, crit: 0, dexF: 0, dexS: 0, mute: 0, shakeOn: 1,
+    best: 0, dexF: 0, dexS: 0, mute: 0, shakeOn: 1,
+    mode: 'normal', clearEasy: 0, clearNormal: 0, clearHard: 0, clearHell: 0,
     dexRaijuu: 0, dexFrost: 0, dexVolcan: 0, dexTempest: 0,
     hidCosmos: 0, hidForest: 0, hidTwin: 0,
     dexLotus: 0, dexThundershark: 0, dexSteelleopard: 0, dexMossgolem: 0, dexBlaze: 0, dexThunderlord: 0,
     hidPhoenix: 0, hidKraken: 0, hidColossus: 0,
-    uBasic: 0, uFusion: 0, uMyth: 0,
     gem: 0, starterBought: 0, removeAd: 0, passVip: 0, skinGold: 0, skinGoldOn: 0, premCaps: 0, reroll: 0,
     adWatchCount: 0, adDay: '', lastFreeGem: '',
     passFree: [0, 0, 0, 0], passVipClaim: [0, 0, 0, 0],
   };
   function loadPersist() {
-    P.star = Math.max(0, +store.get(K.star, 0) || 0);
     P.best = clamp(+store.get(K.best, 0) || 0, 0, 20);
-    P.atk = clamp(+store.get(K.upgAtk, 0) || 0, 0, 5);
-    P.gold = clamp(+store.get(K.upgGold, 0) || 0, 0, 5);
-    P.luck = clamp(+store.get(K.upgLuck, 0) || 0, 0, 5);
-    P.crit = clamp(+store.get(K.upgCrit, 0) || 0, 0, 5);
+    P.mode = String(store.get(K.mode, 'normal') || 'normal');
+    if (!MODES[P.mode]) P.mode = 'normal';
+    P.clearEasy = +store.get(K.clearEasy, 0) ? 1 : 0;
+    P.clearNormal = +store.get(K.clearNormal, 0) ? 1 : 0;
+    P.clearHard = +store.get(K.clearHard, 0) ? 1 : 0;
+    P.clearHell = +store.get(K.clearHell, 0) ? 1 : 0;
+    if (!modeUnlocked(P.mode)) P.mode = 'easy';
     P.dexF = +store.get(K.dexFire, 0) ? 1 : 0;
     P.dexS = +store.get(K.dexStar, 0) ? 1 : 0;
     P.dexRaijuu = +store.get(K.dexRaijuu, 0) ? 1 : 0;
@@ -795,9 +882,6 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     P.hidPhoenix = +store.get(K.hidPhoenix, 0) ? 1 : 0;
     P.hidKraken = +store.get(K.hidKraken, 0) ? 1 : 0;
     P.hidColossus = +store.get(K.hidColossus, 0) ? 1 : 0;
-    P.uBasic = clamp(+store.get(K.upgBasic, 0) || 0, 0, 5);
-    P.uFusion = clamp(+store.get(K.upgFusion, 0) || 0, 0, 5);
-    P.uMyth = clamp(+store.get(K.upgMyth, 0) || 0, 0, 5);
     P.mute = +store.get(K.mute, 0) ? 1 : 0;
     P.shakeOn = +store.get(K.shake, 1) ? 1 : 0;
     P.gem = Math.max(0, Math.floor(+store.get(K.gem, 0) || 0));
@@ -818,19 +902,53 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     }
   }
 
-  /* ───────── 영구 강화 ───────── */
-  const UPGS = [
-    { key: 'uBasic', grp: '등급별 영구 강화', tier: 'basic', name: '일반 수호수 강화', desc: '일반 5종 공격력 +10% (Lv당)', max: 5, storeKey: K.upgBasic },
-    { key: 'uFusion', grp: '등급별 영구 강화', tier: 'fusion', name: '융합 수호수 강화', desc: '융합 8종 공격력 +14% (Lv당)', max: 5, storeKey: K.upgFusion },
-    { key: 'uMyth', grp: '등급별 영구 강화', tier: 'mythic', name: '전설·히든 수호수 강화', desc: '전설·히든 공격력 +18% (Lv당)', max: 5, storeKey: K.upgMyth },
-    { key: 'atk', grp: '공용 강화', tier: 'common', name: '숲의 가호', desc: '모든 수호수 공격력 +10% (Lv당)', max: 5, storeKey: K.upgAtk },
-    { key: 'crit', grp: '공용 강화', tier: 'common', name: '매의 눈', desc: '모든 수호수 치명타 +4% (Lv당)', max: 5, storeKey: K.upgCrit },
-    { key: 'gold', grp: '유틸 · 골드/운빨', tier: 'util', name: '보물 주머니', desc: '시작 골드 +15G', max: 5, storeKey: K.upgGold },
-    { key: 'luck', grp: '유틸 · 골드/운빨', tier: 'util', name: '행운의 네잎', desc: '캡슐에서 에픽 확률 UP', max: 5, storeKey: K.upgLuck },
-  ];
-  const UPG_COST = [40, 75, 115, 160, 220];
-  const UPG_ICON = { gold: '#ic-coin', atk: '#ic-bolt', luck: '#ic-clover', crit: '#ic-star', uBasic: '#ic-star', uFusion: '#ic-bolt', uMyth: '#ic-crown' };
-  const PERM_GRADE_RATE = { basic: 0.10, fusion: 0.14, mythic: 0.18 };
+  /* 10차: 메타 업그레이드(강화 탭·전용 재화·영구 스탯 보정)는 완전히 삭제 — 난이도 4단계 모드로 대체 */
+
+  /* ============================================================
+     10차: 난이도 4단계 모드 — 초보 / 중급 / 고수 / 헬
+     · 클리어하면 다음 모드가 해금되고 클리어 배지가 남는다 (mondef_mode_clear_*)
+     · 초보모드만 처음부터 열려 있고, 초보 → 중급 → 고수 → 헬 순서로 해금
+     ============================================================ */
+  const MODE_ORDER = ['easy', 'normal', 'hard', 'hell'];
+  const MODES = {
+    easy: { id: 'easy', name: '초보모드', short: '초보', icon: '🌱', color: '#8fe7cf',
+      desc: '적이 약하고 목숨 6개! 보스도 부드러워 부담 없이 즐겨요',
+      hp: 1.25, boss: 1.10, speed: 0.90, gold: 1.20, lives: 6, startGold: 110 },
+    normal: { id: 'normal', name: '중급모드', short: '중급', icon: '🍀', color: '#ffd873',
+      desc: '기본 난이도 — 조합을 적극 활용하면 승산이 커져요',
+      hp: 2.70, boss: 2.60, speed: 1.00, gold: 1.00, lives: 5, startGold: 90 },
+    hard: { id: 'hard', name: '고수모드', short: '고수', icon: '🔥', color: '#ff9e8f',
+      desc: '적 체력·보스가 확 오릅니다 — 조합과 운용이 핵심',
+      hp: 4.90, boss: 5.30, speed: 1.15, gold: 1.00, lives: 4, startGold: 90 },
+    hell: { id: 'hell', name: '헬모드', short: '헬', icon: '💀', color: '#b39dff',
+      desc: '거대 보스와 몰려오는 적 떼 — 숙련자용 최고 난도',
+      hp: 5.30, boss: 6.00, speed: 1.18, gold: 1.00, lives: 4, startGold: 90 },
+  };
+  const clearKeyOf = (id) => 'clear' + id.charAt(0).toUpperCase() + id.slice(1);
+  function curMode() { return MODES[G.mode] || MODES[P.mode] || MODES.normal; }
+  function modeCleared(id) { return !!P[clearKeyOf(id)]; }
+  function modeUnlocked(id) {
+    const i = MODE_ORDER.indexOf(id);
+    if (i <= 0) return true;
+    return modeCleared(MODE_ORDER[i - 1]);
+  }
+  function selectMode(id) {
+    if (!MODES[id]) return false;
+    if (!modeUnlocked(id)) {
+      const prev = MODES[MODE_ORDER[MODE_ORDER.indexOf(id) - 1]];
+      toast(prev.name + '를 클리어하면 ' + MODES[id].name + '가 열려요!', 1800);
+      return false;
+    }
+    P.mode = id; store.set(K.mode, id);
+    sfx.card();
+    return true;
+  }
+  function markModeClear(id) {
+    if (!MODES[id] || modeCleared(id)) return false;
+    P[clearKeyOf(id)] = 1; store.set(K[clearKeyOf(id)], 1);
+    return true;
+  }
+
   /* 인게임(판당) 등급별 강화 — 라운드 중 골드로 구매 */
   const RUN_UPG = {
     basic:  { key: 'basic',  name: '일반 강화', short: '일반', scope: '일반 5종',  dmg: 0.12, rate: 0.03, base: 45,  step: 30,  max: 8, btn: '#upgBasicBtn',  lv: '#upgBasicLv',  sub: '#upgBasicSub',  cost: '#upgBasicCost' },
@@ -851,9 +969,9 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
 
   const BATTLE_PASS = [
     { wave: 5, freeKey: K.passFree5, vipKey: K.passVip5,
-      free: { type: 'star', n: 50, label: '스타 코인 50' }, vip: { type: 'gem', n: 60, label: '별보석 60' } },
+      free: { type: 'gem', n: 15, label: '별보석 15' }, vip: { type: 'gem', n: 60, label: '별보석 60' } },
     { wave: 10, freeKey: K.passFree10, vipKey: K.passVip10,
-      free: { type: 'star', n: 80, label: '스타 코인 80' }, vip: { type: 'prem', n: 2, label: '고급 캡슐 2장' } },
+      free: { type: 'gem', n: 25, label: '별보석 25' }, vip: { type: 'prem', n: 2, label: '고급 캡슐 2장' } },
     { wave: 15, freeKey: K.passFree15, vipKey: K.passVip15,
       free: { type: 'prem', n: 1, label: '고급 캡슐 1장' }, vip: { type: 'gem', n: 120, label: '별보석 120' } },
     { wave: 20, freeKey: K.passFree20, vipKey: K.passVip20,
@@ -861,17 +979,16 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   ];
 
   function addGems(n) { P.gem = Math.max(0, P.gem + n); store.set(K.gem, P.gem); }
-  function addStars(n) { P.star = Math.max(0, P.star + n); store.set(K.star, P.star); }
   function grantPremium(n) { P.premCaps = Math.max(0, P.premCaps + n); store.set(K.premCaps, P.premCaps); }
   function totalPrem() { return G.premiumToken + P.premCaps; }
-  function goldMul() { return 1 + G.bonus.gold + (P.removeAd ? 0.10 : 0); }
+  function goldMul() { return (1 + G.bonus.gold + (P.removeAd ? 0.10 : 0) + (G.goldBoost ? 0.25 : 0)) * curMode().gold; }
 
   /* 체험 결제(모의 IAP) 카탈로그 — 실제 스토어 SKU 로 교체 가능 */
   const IAP_PRODUCTS = [
     { sku: 'starter_pack', name: '초보자 스타터팩', price: 1900, priceLabel: '₩1,900', badge: '1회 한정 · 추천', best: true, once: true,
-      desc: '💎 120 + 고급 캡슐 2장 + 스타 코인 150 + 시작 골드 +30 (영구)',
+      desc: '💎 120 + 고급 캡슐 2장 + 시작 골드 +30 (영구)',
       owned: () => P.starterBought === 1,
-      grant() { P.starterBought = 1; store.set(K.starterBought, 1); addGems(120); grantPremium(2); addStars(150); } },
+      grant() { P.starterBought = 1; store.set(K.starterBought, 1); addGems(120); grantPremium(2); } },
     { sku: 'remove_ad', name: '광고 제거 패스', price: 3900, priceLabel: '₩3,900', badge: '영구 · 가성비', once: true,
       desc: '보상형 광고 버튼이 즉시 무료 수령으로 전환! + 골드 획득 +10%',
       owned: () => P.removeAd === 1,
@@ -893,9 +1010,9 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     prem_capsule: { name: '고급 캡슐 1장', cost: 40, desc: '에픽 이상 보장! 고급 캡슐 뽑기 1회분이에요.',
       check() { return null; },
       grant() { grantPremium(1); } },
-    star_boost: { name: '스타 코인 2배 부스터', cost: 20, desc: '이번 판 동안 획득하는 스타 코인이 2배가 돼요!',
-      check() { if (!inRunState()) return '라운드 중에 사용할 수 있어요'; if (G.starBoost > 1) return '이미 이번 판에 적용 중이에요'; return null; },
-      grant() { G.starBoost = 2; } },
+    gold_boost: { name: '풍요의 부적', cost: 20, desc: '이번 판 동안 획득하는 골드가 25% 늘어나요!',
+      check() { if (!inRunState()) return '라운드 중에 사용할 수 있어요'; if (G.goldBoost) return '이미 이번 판에 적용 중이에요'; return null; },
+      grant() { G.goldBoost = 1; } },
     reroll_token: { name: '리롤 토큰 1개', cost: 15, desc: '보너스 카드 3택1을 다시 뽑을 수 있어요.',
       check() { return null; },
       grant() { P.reroll += 1; store.set(K.reroll, P.reroll); } },
@@ -906,140 +1023,163 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     intern: {
       id: 'intern', name: '불씨여우', short: '불씨여우', ele: 'fire', eleColor: '#FF7A4D',
       role: '불꽃 연사 · 작은 폭발', rarity: 'normal', attack: 'ember',
-      dmg: 6, rate: 2.4, range: 1.65, splash: 0.5,
-      desc: '큰 뾰족 귀와 불꽃 꼬리의 작은 여우! 불티를 빠르게 연사해 옆 몬스터까지 살짝 데워요.',
+      dmg: 4.6, rate: 3.3, range: 1.7, splash: 0.45,
+      trait: '빠른 연사로 몰아치는 속공형',
+      desc: '큰 뾰족 귀와 불꽃 꼬리의 작은 여우! 불티를 아주 빠르게 연사해 옆 몬스터까지 살짝 데워요.',
     },
     dev: {
       id: 'dev', name: '물방울수달', short: '물방울수달', ele: 'water', eleColor: '#4FC3F7',
       role: '광역 물대포 · 슬로우', rarity: 'rare', attack: 'beam',
-      dmg: 13, rate: 0.95, range: 2.9, splash: 0.85, slow: 0.35, slowDur: 1.6,
-      desc: '물결 망토를 두른 물 정찰병! 물창에서 뿜는 물대포로 범위를 쓸고 1.6초 동안 느리게 만들어요.',
+      dmg: 14, rate: 0.85, range: 3.0, splash: 0.95, slow: 0.40, slowDur: 1.8,
+      trait: '넓게 적셔 늦추는 범위 슬로우',
+      desc: '물결 망토를 두른 물 정찰병! 물대포로 넓게 쓸어 1.8초 동안 느리게 만들어요.',
     },
     sales: {
       id: 'sales', name: '잎사귀곰', short: '잎사귀곰', ele: 'grass', eleColor: '#7ED957',
       role: '잎 부메랑 · 넉백 · 골드', rarity: 'rare', attack: 'leaf',
-      dmg: 15, rate: 0.9, range: 2.3, splash: 0.5, knock: 0.38, goldBonus: 2,
-      desc: '잎 갑옷의 숲 수호 정령! 잎사귀 부메랑을 날려 밀어내고, 처치하면 골드 +2 보너스!',
+      dmg: 24, rate: 0.72, range: 2.3, splash: 0.55, knock: 0.5, goldBonus: 3,
+      trait: '잎 부메랑으로 밀쳐내는 넉백 · 골드 +3',
+      desc: '잎 갑옷의 숲 수호 정령! 잎사귀 부메랑을 날려 밀어내고, 처치하면 골드 +3 보너스!',
     },
     designer: {
       id: 'designer', name: '번개표범', short: '번개표범', ele: 'electric', eleColor: '#4FE0C0',
       role: '전기 구슬 광역 폭발', rarity: 'epic', attack: 'orb',
-      dmg: 24, rate: 1.35, range: 3.1, splash: 1.0,
+      dmg: 36, rate: 1.05, range: 3.2, splash: 1.15,
+      trait: '전기 구슬 광역 폭발로 여럿을 한 번에',
       desc: '번개 갈기를 세운 표범! 번개 꼬리에서 전기 구슬을 던져 도착 지점에 넓게 펑! 범위 피해를 줘요.',
     },
     cs: {
       id: 'cs', name: '강철부엉', short: '강철부엉', ele: 'rock', eleColor: '#E3B978',
       role: '초장거리 강철 빔 · 치명타', rarity: 'epic', attack: 'rock',
-      dmg: 42, rate: 1.55, range: 4.6, critBonus: 0.5, critMult: 2.6,
-      desc: '강철 날개와 투구의 부엉이 기사! 초장거리 강철 빔은 사거리가 가장 길고 치명타가 잘 터져요.',
+      dmg: 48, rate: 0.72, range: 5.0, critBonus: 0.55, critMult: 2.8,
+      trait: '한 방이 묵직한 단일 치명 저격',
+      desc: '강철 날개와 투구의 부엉이 기사! 초장거리 강철 빔은 사거리가 가장 길고, 느리지만 묵직한 치명타가 잘 터져요.',
     },
     retire: {
       id: 'retire', name: '홍염드래곤', short: '홍염드래곤', ele: 'fire', eleColor: '#FFB03A',
       role: '전설 · 초광역 화염 폭격', rarity: 'legend', attack: 'flame',
-      dmg: 17, rate: 1.7, range: 3.9, splash: 1.55, knock: 0.5, goldBonus: 3,
+      dmg: 34, rate: 1.75, range: 3.9, splash: 1.55, knock: 0.5, goldBonus: 3,
+      trait: '초광역 화염으로 쓸어내는 전설의 폭격형',
       desc: '크림슨 날개를 활짝 펼친 이족보행 화염 드래곤! 초광역 화염으로 넓게 밀어내고 처치 시 골드 +3.',
     },
     wfh: {
       id: 'wfh', name: '별빛해룡', short: '별빛해룡', ele: 'star', eleColor: '#B39DFF',
       role: '전설 · 전맵 별똥별 + 아군 버프', rarity: 'legend', attack: 'starlight',
-      dmg: 9, rate: 2.2, range: 99, slow: 0.4, slowDur: 2.0, aura: 2.4, auraRate: 1.25,
+      dmg: 72, rate: 2.25, range: 99, slow: 0.4, slowDur: 2.0, aura: 2.4, auraRate: 1.25,
+      trait: '전맵에 별똥별을 떨어뜨리는 광역 지원형',
       desc: '천상의 별빛 해룡! 전맵 별똥별을 떨어뜨려 느리게 만들고, 주변 아군 공격속도 +25%!',
     },
     raijuu: {
       id: 'raijuu', name: '뇌염수', short: '뇌염수', ele: 'fire', eleColor: '#FF8A3D',
       role: '융합 · 연쇄 뇌염 폭발', rarity: 'fusion', attack: 'storm',
-      dmg: 13, rate: 1.25, range: 3.4, splash: 1.05, chain: 3, chainMul: 0.65, critBonus: 0.1, critMult: 2.2,
+      dmg: 40, rate: 1.6, range: 3.4, splash: 1.05, chain: 3, chainMul: 0.65, critBonus: 0.1, critMult: 2.2,
+      trait: '번개가 연쇄로 튀는 광역 폭발형',
       desc: '불꽃과 번개가 뒤섞인 뇌염수! 착탄 지점에서 펑 터진 뒤 가까운 적 3마리에게 연쇄 번개가 튀어요.',
     },
     frostowl: {
       id: 'frostowl', name: '서리매기사', short: '서리매', ele: 'water', eleColor: '#7FE0FF',
       role: '융합 · 빙결 관통 빔', rarity: 'fusion', attack: 'frost',
-      dmg: 16, rate: 1.15, range: 4.8, splash: 0.7, slow: 0.45, slowDur: 2.2, critBonus: 0.35, critMult: 2.5,
+      dmg: 62, rate: 1.25, range: 4.8, splash: 0.7, slow: 0.45, slowDur: 2.2, critBonus: 0.35, critMult: 2.5,
+      trait: '일직선을 꿰뚫어 얼리는 관통 빙결 빔',
       desc: '얼음 결정 날개의 매기사! 관통하는 서리 빔으로 일직선의 적들을 꿰뚫고 2.2초 동안 얼려요.',
     },
     volcan: {
       id: 'volcan', name: '화산골렘', short: '화산골렘', ele: 'fire', eleColor: '#FF7A2E',
       role: '융합 · 용암 포격 · 넉백', rarity: 'fusion', attack: 'lava',
-      dmg: 16, rate: 1.15, range: 2.9, splash: 1.35, knock: 0.5, goldBonus: 2,
+      dmg: 34, rate: 1.3, range: 2.9, splash: 1.35, knock: 0.5, goldBonus: 2,
+      trait: '용암을 퍼붓고 크게 밀어내는 포격형',
       desc: '대지가 끓어오른 화산 거신! 용암 덩이를 포격해 넓게 퍼붓고 크게 밀어내며, 처치 시 골드 +2.',
     },
     tempest: {
       id: 'tempest', name: '폭풍그리폰', short: '폭풍그리폰', ele: 'electric', eleColor: '#7FF2D8',
       role: '융합 · 폭풍 칼날 3연발', rarity: 'fusion', attack: 'fan',
-      dmg: 10, rate: 1.0, range: 3.2, splash: 0.45, knock: 0.25, critBonus: 0.15, goldBonus: 1,
+      dmg: 20, rate: 1.3, range: 3.2, splash: 0.65, knock: 0.25, critBonus: 0.15, goldBonus: 1,
+      trait: '폭풍 칼날 3연발을 부채꼴로 날리는 연타형',
       desc: '번개 날개를 펼친 그리폰! 폭풍의 칼날 3발을 부채꼴로 날려 밀어내고, 처치 시 골드 +1!',
     },
     cosmos: {
       id: 'cosmos', name: '성운의 신룡', short: '성운신룡', ele: 'star', eleColor: '#FF9ED8',
       role: '히든 · 전맵 성운 메테오 + 아군 버프', rarity: 'hidden', attack: 'meteor',
-      dmg: 57, rate: 1.5, range: 99, splash: 1.2, slow: 0.5, slowDur: 2.4, aura: 2.8, auraRate: 1.4, auraCrit: 0.15,
+      dmg: 135, rate: 2.25, range: 99, splash: 1.2, slow: 0.5, slowDur: 2.4, aura: 2.8, auraRate: 1.4, auraCrit: 0.15,
+      trait: '전맵 성운 메테오로 쓸어버리는 히든의 신룡',
       desc: '홍염과 별빛이 하나 된 성운의 신룡! 전맵에 성운 메테오를 퍼붓고 느리게 만들며, 주변 아군 공속 +40%·치명타 +15%!',
     },
     forestking: {
       id: 'forestking', name: '숲의 패왕', short: '숲의 패왕', ele: 'grass', eleColor: '#8FE06A',
       role: '히든 · 초광역 패왕의 포효', rarity: 'hidden', attack: 'kingroar',
-      dmg: 72, rate: 1.1, range: 3.6, splash: 1.9, knock: 0.8, goldBonus: 5,
+      dmg: 160, rate: 1.3, range: 3.6, splash: 1.9, knock: 0.8, goldBonus: 5,
+      trait: '초광역 포효로 적을 쓸어내는 히든의 패왕',
       desc: '다섯 수호수가 하나 될 때 깨어나는 숲의 패왕! 초광역 포효로 적들을 쓸어내리고 처치 시 골드 +5!',
     },
     twinbolt: {
       id: 'twinbolt', name: '쌍뢰제왕', short: '쌍뢰제왕', ele: 'electric', eleColor: '#FFE066',
       role: '히든 · 쌍둥이 뇌격', rarity: 'hidden', attack: 'dualbolt',
-      dmg: 47, rate: 1.6, range: 3.8, splash: 0.65, critBonus: 0.35, critMult: 2.8,
+      dmg: 56, rate: 1.25, range: 3.8, splash: 0.65, critBonus: 0.35, critMult: 2.8,
+      trait: '두 갈래 뇌격을 동시에 내리치는 쌍격형',
       desc: '두 마리 번개표범의 힘이 합쳐진 쌍뢰제왕! 두 갈래 뇌격을 동시에 내리쳐 치명타로 꿰뚫어요.',
     },
     /* ── 9차 신규 조합 몬스터 9종 (융합 4 · 전설 2 · 히든 3) ── */
     lotus: {
       id: 'lotus', name: '연꽃거북', short: '연꽃거북', ele: 'water', eleColor: '#5FD9C8',
       role: '융합 · 연꽃 물결 정화', rarity: 'fusion', attack: 'beam',
-      dmg: 16, rate: 1.05, range: 2.9, splash: 0.95, slow: 0.4, slowDur: 1.8,
+      dmg: 34, rate: 1.38, range: 2.9, splash: 1.1, slow: 0.4, slowDur: 1.8,
+      trait: '연못 물줄기로 넓게 늦추는 정화형',
       desc: '등껍질에 연꽃이 피어난 물의 수호거북! 연못 물줄기를 뿜어 넓게 적셔 1.8초 동안 느리게 만들어요.',
     },
     thundershark: {
       id: 'thundershark', name: '뇌전상어', short: '뇌전상어', ele: 'electric', eleColor: '#66E0FF',
       role: '융합 · 연쇄 뇌전 폭발', rarity: 'fusion', attack: 'storm',
-      dmg: 14, rate: 1.2, range: 3.3, splash: 1.0, chain: 4, chainMul: 0.6, critBonus: 0.1, critMult: 2.2,
+      dmg: 38, rate: 1.6, range: 3.3, splash: 1.0, chain: 4, chainMul: 0.6, critBonus: 0.1, critMult: 2.2,
+      trait: '물어 던진 번개가 4마리로 연쇄하는 폭발형',
       desc: '번개 지느러미를 세운 바다의 사냥꾼! 번개를 물어 던져 터뜨리고 적 4마리에게 연쇄 전류를 흘려요.',
     },
     steelleopard: {
       id: 'steelleopard', name: '강철표범', short: '강철표범', ele: 'electric', eleColor: '#FFD24D',
       role: '융합 · 강철 번개 구슬', rarity: 'fusion', attack: 'orb',
-      dmg: 30, rate: 1.35, range: 3.2, splash: 1.1, critBonus: 0.2, critMult: 2.4,
+      dmg: 78, rate: 1.5, range: 3.2, splash: 1.1, critBonus: 0.2, critMult: 2.4,
+      trait: '강철 번개 구슬로 넓게 터지는 치명 폭발형',
       desc: '강철 갑옷과 번개가 하나 된 표범! 강철 번개 구슬을 던져 착탄 지점을 넓게 펑 터뜨려요.',
     },
     mossgolem: {
       id: 'mossgolem', name: '이끼골렘', short: '이끼골렘', ele: 'grass', eleColor: '#9AD66B',
       role: '융합 · 이끼 바위 포격 · 넉백', rarity: 'fusion', attack: 'lava',
-      dmg: 17, rate: 1.1, range: 2.7, splash: 1.3, knock: 0.5, goldBonus: 2, lavaTint: '#8FD65C',
+      dmg: 88, rate: 1.4, range: 2.7, splash: 1.3, knock: 0.5, goldBonus: 2, lavaTint: '#8FD65C',
+      trait: '이끼 바위를 포격해 밀어내는 중화력형',
       desc: '이끼와 들꽃이 자라는 돌 거인! 이끼 낀 바위를 포격해 넓게 밀어내며 처치 시 골드 +2.',
     },
     blaze: {
       id: 'blaze', name: '폭염사자', short: '폭염사자', ele: 'fire', eleColor: '#FF8A3D',
       role: '전설 · 폭염 갈기 화염 폭격', rarity: 'legend', attack: 'flame',
-      dmg: 17, rate: 1.6, range: 3.7, splash: 1.4, knock: 0.45, goldBonus: 3,
+      dmg: 52, rate: 1.8, range: 3.7, splash: 1.4, knock: 0.45, goldBonus: 3,
+      trait: '폭염 갈기를 터뜨리는 광역 화력형',
       desc: '타오르는 갈기를 세운 불꽃의 사자! 폭염 덩이를 퍼붓고 넓게 밀어내며 처치 시 골드 +3.',
     },
     thunderlord: {
       id: 'thunderlord', name: '뇌제신룡', short: '뇌제신룡', ele: 'electric', eleColor: '#FFE066',
       role: '전설 · 쌍갈래 뇌격', rarity: 'legend', attack: 'dualbolt',
-      dmg: 38, rate: 1.5, range: 3.8, splash: 0.75, critBonus: 0.3, critMult: 2.6,
+      dmg: 112, rate: 1.8, range: 3.8, splash: 0.75, critBonus: 0.3, critMult: 2.6,
+      trait: '두 갈래 황금 뇌격을 내리치는 전설의 쌍격형',
       desc: '뇌전상어와 강철표범이 빚어낸 뇌제! 황금 뇌격 두 갈래를 내리쳐 치명타로 꿰뚫고 주변까지 번져요.',
     },
     phoenix: {
       id: 'phoenix', name: '홍련불사조', short: '홍련불사조', ele: 'fire', eleColor: '#FF6B4A',
       role: '히든 · 불사 화염 폭격 + 아군 버프', rarity: 'hidden', attack: 'flame',
-      dmg: 60, rate: 1.45, range: 4.0, splash: 2.0, knock: 0.5, goldBonus: 4, aura: 2.6, auraRate: 1.3,
+      dmg: 120, rate: 1.75, range: 4.0, splash: 2.0, knock: 0.5, goldBonus: 4, aura: 2.6, auraRate: 1.3,
+      trait: '초광역 불꽃 폭격과 아군 가속을 겸비한 불사조',
       desc: '홍염과 폭염이 한 날개가 되어 깨어난 불사조! 초광역 불꽃을 퍼붓고 주변 아군 공격속도 +30%!',
     },
     kraken: {
       id: 'kraken', name: '심해왕 크라켄', short: '심해크라켄', ele: 'water', eleColor: '#5AB8F0',
       role: '히든 · 심해 관통 빙류 빔', rarity: 'hidden', attack: 'frost',
-      dmg: 54, rate: 1.25, range: 5.2, splash: 1.0, slow: 0.5, slowDur: 2.6, critBonus: 0.3, critMult: 2.6,
+      dmg: 120, rate: 1.6, range: 5.2, splash: 1.0, slow: 0.5, slowDur: 2.6, critBonus: 0.35, critMult: 2.6,
+      trait: '심해 빙류 빔으로 일직선을 꿰뚫는 히든의 왕',
       desc: '연꽃거북과 별빛해룡이 부른 심해의 왕! 냉랭한 심해 빔으로 일직선 적들을 꿰뚫고 2.6초 동안 얼려요.',
     },
     colossus: {
       id: 'colossus', name: '대지거신', short: '대지거신', ele: 'grass', eleColor: '#8FE06A',
       role: '히든 · 초광역 대지 포효', rarity: 'hidden', attack: 'kingroar',
-      dmg: 66, rate: 1.1, range: 3.5, splash: 1.85, knock: 0.7, goldBonus: 4,
+      dmg: 230, rate: 1.7, range: 3.5, splash: 1.85, knock: 0.7, goldBonus: 4,
+      trait: '대지가 울리는 초광역 포효로 쓸어내는 거신',
       desc: '이끼골렘과 강철표범이 합쳐진 대지의 거신! 대지가 울리는 포효로 적들을 쓸어내리고 처치 시 골드 +4!',
     },
   };
@@ -1131,6 +1271,18 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     return out;
   }
 
+  /* 10차: 아군 스프라이트 시인성 확대(칸 여백을 해치지 않는 선에서 ×1.3) · 큰 보스만 축소 */
+  const TOWER_ART_SCALE = 1.30;
+  const BOSS_ART_MUL = { golem: 2.45, mushking: 2.4, stormhawk: 2.3, abyss: 2.18, golden: 2.3 };
+  const bossArtMul = (e) => (e.isGolden ? BOSS_ART_MUL.golden : (BOSS_ART_MUL[e.kind] || 2.35));
+  const enemyArtBox = (e) => {
+    const S = e.isBoss ? e.r * bossArtMul(e) : e.r * 2.65;
+    const dy = -S / 2 - e.r * (e.isBoss ? 0.10 : 0.08);
+    let x0 = e.x - S / 2, y0 = e.y + dy;
+    if (x0 < 0.05) x0 = 0.05; else if (x0 + S > W - 0.05) x0 = W - 0.05 - S;
+    if (y0 < 0.05) y0 = 0.05; else if (y0 + S > H - 0.05) y0 = H - 0.05 - S;
+    return { S, x0, y0 };
+  };
   const STAR_MUL = [1, 1.7, 2.8, 4.5, 7.0];     // 1~5성 공격력 배수
   const STAR_RATE = [1, 1.06, 1.12, 1.20, 1.28]; // 1~5성 공속 배수
   const STAR_RANGE = [0, 0.12, 0.25, 0.4, 0.6];  // 1~5성 추가 사거리
@@ -1210,13 +1362,29 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   const goldenHp = (callIndex) => {
     const w = Math.max(1, G.wave);
     const n = Math.max(0, callIndex || 0);
-    return Math.round((90 + 70 * w + 8 * w * w) * Math.pow(GOLDEN_HP_SCALE, n));
+    return Math.round((90 + 70 * w + 8 * w * w) * Math.pow(GOLDEN_HP_SCALE, n) * curMode().boss);
   };
-  const goldenGold = (callIndex) => Math.max(GOLDEN_GOLD_MIN, Math.round(GOLDEN_GOLD_BASE * Math.pow(GOLDEN_GOLD_DECAY, Math.max(0, callIndex || 0))));
+  const goldenGold = (callIndex) => Math.max(GOLDEN_GOLD_MIN, Math.round(GOLDEN_GOLD_BASE * Math.pow(GOLDEN_GOLD_DECAY, Math.max(0, callIndex || 0)) * curMode().gold));
   /* 8차: 알파 킹 버튼 보조줄 안내 — 이번 호출 회차의 실제 체력과 놓침 페널티 */
   const bossHintText = () => '이번 체력 ' + goldenHp(Math.max(0, G.bossCallCount || 0)) + ' · 놓치면 목숨 -' + GOLDEN_MISS_LIVES;
   /* 라운드 단계적 개방 (7차) — 1R 핵심만, 운빨·도발·강화 2R, 황금 알파 킹 3R */
   const UNLOCK_ROUND = { luck: 2, corp: 2, upg: 2, boss: 3 };
+  /* 10차: 각 도박 버튼이 처음 열리는 라운드에 한 줄 설명을 띄운다 */
+  const UNLOCK_TEXT = {
+    luck: '🍀 운빨 캡슐 개방: 40G 한 방 — 꽝 42%·70G 35%·에픽 17%·전설 6%!',
+    corp: '야생 도발: 적 속도·수 2배, 보상 +105G!',
+    boss: '황금 알파 킹: 잡으면 대량 골드, 놓치면 목숨 -2!',
+  };
+  function queueUnlockNotices(n) {
+    if (!G.notices) G.notices = [];
+    if (!G.unlockNoticed) G.unlockNoticed = {};
+    for (const k of ['luck', 'corp', 'boss']) {
+      if (UNLOCK_ROUND[k] === n && !G.unlockNoticed[k]) {
+        G.unlockNoticed[k] = 1;
+        G.notices.push(UNLOCK_TEXT[k]);
+      }
+    }
+  }
   function roundNo() { return Math.max(1, G.wave || 1); }
   function lockedNow(kind) { return roundNo() < (UNLOCK_ROUND[kind] || 1); }
   /* 화면 흔들림 강도 (7차): 기존 대비 40% 수준으로 축소 + ON/OFF 토글(P.shakeOn) */
@@ -1248,12 +1416,12 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     return ev;
   }
 
-  /* ───────── 경로(잔디 패드 5×4 둘레 한 바퀴 흙길) ───────── */
+  /* ───────── 경로(잔디 패드 6×5 둘레 한 바퀴 흙길) ───────── */
   const TX = (c) => 1.5 + c;
   const TY = (r) => 1.5 + r;
   let PATH = null;
   function buildPath() {
-    const r = 0.45, x0 = 0.55, y0 = 0.55, x1 = 6.45, y1 = 5.45;
+    const r = 0.45, x0 = 0.55, y0 = 0.55, x1 = W - 0.55, y1 = H - 0.55;
     const pts = [];
     const add = (x, y) => pts.push([x, y]);
     const N = 12;
@@ -1270,7 +1438,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const cum = [0];
     for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     const L = cum[cum.length - 1] + Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]);
-    PATH = { pts, cum, L, START: 3.5 - (x0 + r), EXIT: cum[exitIdx] };
+    PATH = { pts, cum, L, START: W / 2 - (x0 + r), EXIT: cum[exitIdx] };
   }
   function pathAt(d) {
     const L = PATH.L, cum = PATH.cum, pts = PATH.pts;
@@ -1287,7 +1455,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   const G = {
     state: 'start',              // start | playing | paused | card | revive | over | win
     wave: 0, wavesCleared: 0, waveActive: false, waveTime: 0, plan: [], spawnIdx: 0, restT: 0,
-    gold: 90, lives: 5, maxLives: 5, kills: 0, starGain: 0, newBest: false,
+    gold: 90, lives: 5, maxLives: 5, kills: 0, newBest: false, mode: 'normal',
     bonus: { atk: 0, range: 0, spd: 0, gold: 0, crit: 0, slow: 0, splash: 0, cost: 0 },
     towers: [], enemies: [], projs: [], parts: [], pops: [], beams: [], rings: [], pillars: [],
     uid: 1, selected: null, drag: null,
@@ -1300,7 +1468,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     cardChoices: [], mythReady: null, _mythKey: '',
     lastTs: 0,
     // ── 소프트 과금(판당 상태) ──
-    adGoldUsed: 0, adCapsuleUsed: 0, reviveUsed: 0, starBoost: 1, clearStarDoubled: 0, reviveByAd: 0,
+    adGoldUsed: 0, adCapsuleUsed: 0, reviveUsed: 0, goldBoost: 0, reviveByAd: 0,
+    notices: [], noticeT: 0, unlockNoticed: {},
   };
 
   /* ───────── 아트 이미지 ───────── */
@@ -1436,9 +1605,9 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const hud = $('#hud');
     const bottom = $('#bottom');
     const vh = window.innerHeight || 720;
-    const usedH = (hud ? hud.offsetHeight : 120) + 26 + (bottom ? bottom.offsetHeight : 140) + 30;
+    const usedH = (hud ? hud.offsetHeight : 120) + 12 + (bottom ? bottom.offsetHeight : 140) + 12;
     const availH = Math.max(200, vh - usedH);
-    let cssW = Math.min(availW, Math.round(availH * 7 / 6));
+    let cssW = Math.min(availW, Math.round(availH * W / H));
     cssW = Math.max(260, cssW);
     const cssH = Math.round(cssW * H / W);
     DPR = Math.min(window.devicePixelRatio || 1, 3);
@@ -1510,7 +1679,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     rr(c, 0, 0, W, H, 0.34); c.fillStyle = '#D9A066'; c.fill();
     c.save(); rr(c, 0, 0, W, H, 0.34); c.clip();
     c.strokeStyle = '#C68B52'; c.lineWidth = 0.05; c.lineCap = 'round';
-    const grains = [[0.38, 1.6, 6.5, 1.2], [0.5, 4.3, 6.5, 4.0], [1.2, 0.1, 5.8, 0.2], [0.09, 2.5, 0.12, 4.7], [6.86, 1.2, 6.9, 3.6], [0.5, 5.9, 6.0, 5.86]];
+    const grains = [[0.38, 1.6, W - 0.5, 1.2], [0.5, 4.3, W - 0.5, 4.0], [1.2, 0.1, W - 1.2, 0.2], [0.09, 2.5, 0.12, 4.7], [W - 0.14, 1.2, W - 0.1, 3.6], [0.5, H - 0.1, W - 1.0, H - 0.14]];
     for (const g of grains) { c.beginPath(); c.moveTo(g[0], g[1]); c.quadraticCurveTo((g[0] + g[2]) / 2, (g[1] + g[3]) / 2 + 0.12, g[2], g[3]); c.stroke(); }
     c.restore();
     rr(c, 0.04, 0.04, W - 0.08, H - 0.08, 0.32); c.strokeStyle = INK; c.lineWidth = 0.085; c.stroke();
@@ -1520,12 +1689,12 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     c.strokeStyle = INK; c.lineWidth = 0.06; c.stroke();
     // 잔디 결 점
     c.fillStyle = 'rgba(104,158,74,.22)';
-    for (let i = 0; i < 10; i++) for (let j = 0; j < 9; j++) { c.beginPath(); c.arc(0.4 + i * 0.68, 0.42 + j * 0.62, 0.028, 0, 6.283); c.fill(); }
+    for (let i = 0; i < 12; i++) for (let j = 0; j < 11; j++) { c.beginPath(); c.arc(0.4 + i * 0.68, 0.42 + j * 0.62, 0.028, 0, 6.283); c.fill(); }
 
     // 흙길 트랙 (둥근 사각형 한 바퀴)
-    rr(c, 0.55, 0.55, 5.9, 4.9, 0.45); c.strokeStyle = INK; c.lineWidth = 0.86; c.stroke();
+    rr(c, 0.55, 0.55, W - 1.1, H - 1.1, 0.45); c.strokeStyle = INK; c.lineWidth = 0.86; c.stroke();
     c.strokeStyle = '#EBCB98'; c.lineWidth = 0.70; c.stroke();
-    c.save(); c.setLineDash([0.14, 0.22]); c.strokeStyle = 'rgba(255,255,255,.78)'; c.lineWidth = 0.055; rr(c, 0.55, 0.55, 5.9, 4.9, 0.45); c.stroke(); c.restore();
+    c.save(); c.setLineDash([0.14, 0.22]); c.strokeStyle = 'rgba(255,255,255,.78)'; c.lineWidth = 0.055; rr(c, 0.55, 0.55, W - 1.1, H - 1.1, 0.45); c.stroke(); c.restore();
     // 흙길 가장자리 자갈 점
     c.fillStyle = 'rgba(180,140,90,.55)';
     for (let d = 0.4; d < PATH.L; d += 1.05) {
@@ -1541,7 +1710,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       c.restore();
     }
 
-    // 잔디 패드 20칸
+    // 잔디 패드 30칸 (6×5)
     for (let r = 0; r < ROWS; r++) {
       for (let col = 0; col < COLS; col++) {
         const x = 1 + col, y = 1 + r;
@@ -1561,13 +1730,13 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     drawBush(c, 0.36, 0.36, 0.16, ['#6FC35A', '#9BE07C']);
     drawFlower(c, 0.19, 0.25, 0.035, '#FFE9F0');
     // 모서리 장식 2: 오른쪽 위 — 동그란 나무
-    c.save(); c.translate(6.6, 0.42);
+    c.save(); c.translate(W - 0.4, 0.42);
     rr(c, -0.045, -0.02, 0.09, 0.24, 0.035); c.fillStyle = '#A9713E'; c.fill(); c.strokeStyle = INK; c.lineWidth = 0.04; c.stroke();
     drawBush(c, 0, -0.12, 0.23, ['#5DB84F', '#88D568']);
     drawFlower(c, -0.3, 0.42, 0.04, '#FFD0DC');
     c.restore();
     // 모서리 장식 3: 왼쪽 아래 — 작은 연못
-    c.save(); c.translate(0.38, 5.6);
+    c.save(); c.translate(0.38, H - 0.4);
     c.beginPath(); c.ellipse(0, 0, 0.33, 0.21, 0, 0, 6.283); c.fillStyle = '#EAD9B0'; c.fill(); c.strokeStyle = INK; c.lineWidth = 0.045; c.stroke();
     c.beginPath(); c.ellipse(0, 0, 0.26, 0.155, 0, 0, 6.283); c.fillStyle = '#8FD8F0'; c.fill();
     c.strokeStyle = '#D4F3FB'; c.lineWidth = 0.03; c.lineCap = 'round';
@@ -1576,7 +1745,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     c.beginPath(); c.moveTo(0.12, -0.03); c.lineTo(0.18, -0.06); c.strokeStyle = '#7ED957'; c.lineWidth = 0.035; c.stroke();
     c.restore();
     // 모서리 장식 4: 오른쪽 아래 — 바위와 꽃
-    c.save(); c.translate(6.59, 5.6);
+    c.save(); c.translate(W - 0.41, H - 0.4);
     c.beginPath(); c.ellipse(-0.06, 0.03, 0.15, 0.12, 0, 0, 6.283); c.fillStyle = '#B8BEC8'; c.fill(); c.strokeStyle = INK; c.lineWidth = 0.045; c.stroke();
     c.beginPath(); c.ellipse(0.12, 0.09, 0.09, 0.07, 0, 0, 6.283); c.fillStyle = '#A7AEB9'; c.fill(); c.stroke();
     c.beginPath(); c.arc(-0.1, 0, 0.04, 0, 6.283); c.fillStyle = '#DDE2E8'; c.fill();
@@ -1584,8 +1753,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     drawFlower(c, 0.22, -0.2, 0.034, '#FFF3A8');
     c.restore();
 
-    // 풀숲 포탈 (출발 지점 · 위쪽 가운데 3.5, 0.55)
-    c.save(); c.translate(3.5, 0.55);
+    // 풀숲 포탈 (출발 지점 · 위쪽 가운데 W/2, 0.55)
+    c.save(); c.translate(W / 2, 0.55);
     const portalLeaves = [[-0.34, 0.02, 0.16], [0.34, 0.02, 0.16], [-0.18, -0.12, 0.15], [0.18, -0.12, 0.15], [0, -0.18, 0.15]];
     c.strokeStyle = INK; c.lineWidth = 0.06;
     for (const l of portalLeaves) { c.beginPath(); c.arc(l[0], l[1], l[2], 0, 6.283); c.fillStyle = '#5DB84F'; c.fill(); c.stroke(); }
@@ -2317,8 +2486,10 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const img = EIMGS[e.kind];
     const hasImg = !!(img && img.ready);
     const flip = e.ang !== undefined && Math.cos(e.ang) < -0.15 ? -1 : 1;
-    const S = e.isBoss ? R * 2.95 : R * 2.65;                 // 적 스프라이트 한 변(월드 단위)
-    const dy = -S / 2 - R * (e.isBoss ? 0.10 : 0.08);
+    const box = enemyArtBox(e);
+    const S = box.S;                                          // 적 스프라이트 한 변(월드 단위 · 10차 보스 축소 + 보드 안 클램프)
+    c.translate(box.x0 + S / 2 - e.x, box.y0 + S / 2 - e.y);
+    const dy = -S / 2;
     if (hasImg) {
       c.save(); c.scale(flip, 1);
       c.drawImage(img, -S / 2, dy, S, S);
@@ -2368,6 +2539,54 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     c.restore();
   }
 
+  /* ───────── 10차: 적 역할 배지 · 체력바 — 항상 최상단 레이어 ─────────
+     · 빠름/튼튼/보스/황금/보통 역할 배지로 어떤 적인지 한눈에 구분
+     · 대미지 숫자·투사체·광선 이펙트보다 나중에(최상단) 그려 적이 뭉쳐도 체력·마릿수를 읽을 수 있게 */
+  function enemyRoleTag(e) {
+    const def = ENEMIES[e.kind] || {};
+    if (e.isGolden) return { t: '황금', col: '#E0A000' };
+    if (def.boss) return { t: '보스', col: '#C0392B' };
+    if ((def.speed || 0) >= 0.7) return { t: '빠름', col: '#2E86DE' };
+    if ((def.hp || 0) >= 40) return { t: '튼튼', col: '#D98E04' };
+    return { t: '보통', col: '#7A7490' };
+  }
+  function enemyHudPos(e) {
+    const box = enemyArtBox(e);
+    const cx = clamp(box.x0 + box.S / 2, 0.42, W - 0.42);
+    const top = box.y0;
+    const bw = clamp(e.r * (e.isBoss ? 2.3 : 2.0), 0.46, 1.05);
+    const by = Math.max(0.38, top - 0.085);
+    const yTag = Math.max(0.16, by - 0.17);
+    return { cx, bw, by, yTag };
+  }
+  function drawEnemyHud(c, T) {
+    for (const e of G.enemies) {
+      if (e.dead) continue;
+      const p = enemyHudPos(e);
+      // ── 체력바 ──
+      const ratio = clamp(e.hp / Math.max(1, e.maxHp), 0, 1);
+      const bh = e.isBoss ? 0.105 : 0.07;
+      rr(c, p.cx - p.bw / 2, p.by, p.bw, bh + 0.045, 0.08);
+      c.fillStyle = 'rgba(43,35,41,.82)'; c.fill();
+      const col = ratio > 0.55 ? '#5BD07A' : ratio > 0.28 ? '#FFC83D' : '#FF5A6E';
+      const iw = Math.max(0, (p.bw - 0.05) * ratio);
+      if (iw > 0.01) {
+        rr(c, p.cx - p.bw / 2 + 0.025, p.by + 0.022, iw, bh, 0.05);
+        c.fillStyle = col; c.fill();
+      }
+      // ── 역할 배지 ──
+      const tag = enemyRoleTag(e);
+      c.font = '700 0.19px ' + F_DISP;
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      const tw = Math.max(0.36, c.measureText(tag.t).width + 0.16);
+      rr(c, p.cx - tw / 2, p.yTag - 0.115, tw, 0.23, 0.115);
+      c.fillStyle = tag.col; c.fill();
+      c.strokeStyle = 'rgba(43,35,41,.9)'; c.lineWidth = 0.032; c.stroke();
+      c.fillStyle = '#fffdf5';
+      c.fillText(tag.t, p.cx, p.yTag + 0.01);
+    }
+  }
+
   /* ───────── 타워(수호 몬스터) 그리기 ───────── */
   function drawTower(c, t, T) {
     const cdef = CHARS[t.cid];
@@ -2377,8 +2596,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const scaleIn = 0.4 + 0.6 * pop;
     const bob = Math.sin(T * 2.4 + t.bob) * 0.02;
     const atkPop = 1 + 0.05 * t.atkAnim;
-    // 칸 안 여백 확보: 기존 1.04 대비 ×0.865 (13.5% 축소) — 발밑 그림자·배지·왕관도 비율에 맞춤
-    const size = 0.90 * (1 + 0.07 * (star - 1)) * scaleIn * atkPop;
+    // 10차: 아군 시인성 확대 — 9차 0.90 기준 ×1.30 (칸 여백 유지, 성급 증가폭은 완만하게)
+    const size = 0.90 * TOWER_ART_SCALE * (1 + 0.035 * (star - 1)) * scaleIn * atkPop;
 
     // 황금 오라 스킨(꾸미기 · 능력치 변화 없음)
     if (P.skinGoldOn) {
@@ -2400,11 +2619,11 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       const col = cdef.eleColor || '#FFD24D';
       const pulse = 0.5 + 0.5 * Math.sin(T * 3 + t.bob);
       if (c.createRadialGradient) {
-        const g = c.createRadialGradient(cx, cy, 0.1, cx, cy, 0.68);
+        const g = c.createRadialGradient(cx, cy, 0.1, cx, cy, 0.72);
         g.addColorStop(0, hexA(col, 0.55));
         g.addColorStop(1, hexA(col, 0));
         c.fillStyle = g;
-        c.beginPath(); c.arc(cx, cy, 0.68 + 0.05 * pulse, 0, 6.283); c.fill();
+        c.beginPath(); c.arc(cx, cy, 0.72 + 0.05 * pulse, 0, 6.283); c.fill();
       }
       c.save(); c.translate(cx, cy); c.rotate(T * 1.2 + t.bob);
       c.strokeStyle = hexA(col, 0.85); c.lineWidth = 0.045; c.setLineDash([0.16, 0.14]);
@@ -2431,7 +2650,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       c.strokeStyle = INK; c.lineWidth = 0.02; c.setLineDash([0.09, 0.09]); c.stroke(); c.setLineDash([]);
     }
     // 그림자
-    c.beginPath(); c.ellipse(cx, cy + 0.33, 0.28 * scaleIn, 0.088 * scaleIn, 0, 0, 6.283); c.fillStyle = 'rgba(43,35,41,.16)'; c.fill();
+    c.beginPath(); c.ellipse(cx, cy + 0.35, 0.32 * scaleIn, 0.095 * scaleIn, 0, 0, 6.283); c.fillStyle = 'rgba(43,35,41,.16)'; c.fill();
 
     const img = IMGS[t.cid];
     const dx = cx - size / 2, dy = cy - size / 2 - 0.04 + bob;
@@ -2461,7 +2680,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     for (let i = 0; i < star; i++) drawStar(c, bx0 + i * (bw + gap), by, 0.06, '#FFD24D');
 
     // 5성 왕관
-    if (star >= 5) drawCrown(c, cx, dy + 0.02, 0.20, '#FFD24D');
+    if (star >= 5) drawCrown(c, cx, dy + 0.06, 0.20, '#FFD24D');
 
     // 전설 표식 (반짝이는 별)
     if (cdef.rarity === 'legend') {
@@ -2678,7 +2897,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
         ctx.strokeStyle = INK; ctx.lineWidth = 0.085; ctx.stroke();
         ctx.strokeStyle = CHARS[t.cid].eleColor || '#7FE3C0'; ctx.lineWidth = 0.05; ctx.stroke(); ctx.restore();
       } else {
-        rr(ctx, 0.2, 0.2, 6.6, 5.6, 0.3);
+        rr(ctx, 0.2, 0.2, W - 0.4, H - 0.4, 0.3);
         ctx.strokeStyle = '#7FE3C0'; ctx.lineWidth = 0.07; ctx.stroke();
       }
       rr(ctx, 1 + t.col + 0.02, 1 + t.row + 0.02, 0.96, 0.96, 0.22);
@@ -2703,9 +2922,11 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     // 타워 (합성 가능 타일은 은은한 반짝임·화살표 배지로 표시)
     const mergeable = mergeableSet();
     const guidePair = !!(G.guide && G.guide.step === 'pair' && (G.state === 'playing' || G.state === 'paused'));
+    // 10차: 30칸이 모두 찼으면 합칠 수 있는 같은 몬스터 쌍을 강하게 강조
+    const boardFullNow = G.towers.length >= COLS * ROWS;
     for (const t of G.towers) {
       drawTower(ctx, t, T);
-      if (mergeable[t.uid]) drawMergeHint(ctx, t, T, guidePair);
+      if (mergeable[t.uid]) drawMergeHint(ctx, t, T, guidePair || boardFullNow);
     }
 
     drawProjs(ctx);
@@ -2714,13 +2935,15 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     drawPillars(ctx);
     drawParts(ctx);
     drawPops(ctx);
+    // 10차: 적 체력바·역할 배지는 대미지 숫자·투사체·광선 위(최상단 레이어)에 항상 표시
+    drawEnemyHud(ctx, T);
 
     // 드래그 고스트
     if (G.drag && G.drag.tower) {
       const img = IMGS[G.drag.tower.cid];
       if (img && img.ready) {
         ctx.save(); ctx.globalAlpha = 0.85;
-        ctx.drawImage(img, G.drag.wx - 0.52, G.drag.wy - 0.56, 1.04, 1.04);
+        ctx.drawImage(img, G.drag.wx - 0.62, G.drag.wy - 0.66, 1.24, 1.24);
         ctx.restore();
       }
     }
@@ -2741,7 +2964,6 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   }
   function runUpgLv(tier) { return (G.upg && G.upg[tier]) || 0; }
   function runUpgCost(tier) { const u = RUN_UPG[tier]; return u.base + u.step * runUpgLv(tier); }
-  function permGradeLv(tier) { return tier === 'basic' ? P.uBasic : tier === 'fusion' ? P.uFusion : P.uMyth; }
   function runUpgBonus(tier) { const u = RUN_UPG[tier]; const l = runUpgLv(tier); return { dmg: u.dmg * l, rate: u.rate * l }; }
   function towerStats(t, buffRate, buffCrit) {
     const c = CHARS[t.cid];
@@ -2749,11 +2971,10 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const tier = tierOfChar(c);
     const ru = RUN_UPG[tier];
     const rlv = runUpgLv(tier);
-    const permAtk = 1 + PERM_GRADE_RATE[tier] * permGradeLv(tier);
-    const atk = c.dmg * STAR_MUL[st - 1] * (1 + G.bonus.atk + 0.10 * P.atk) * (1 + ru.dmg * rlv) * permAtk;
+    const atk = c.dmg * STAR_MUL[st - 1] * (1 + G.bonus.atk) * (1 + ru.dmg * rlv);
     const range = c.range >= 90 ? c.range : (c.range + STAR_RANGE[st - 1]) * (1 + G.bonus.range);
     const rate = c.rate * STAR_RATE[st - 1] * (1 + G.bonus.spd) * (1 + ru.rate * rlv) * (buffRate || 1);
-    const crit = clamp((c.critBonus || 0) + 0.05 + G.bonus.crit + 0.04 * P.crit + (buffCrit || 0), 0, 0.95);
+    const crit = clamp((c.critBonus || 0) + 0.05 + G.bonus.crit + (buffCrit || 0), 0, 0.95);
     const splash = (c.splash || 0) * (1 + G.bonus.splash);
     const slow = Math.min(0.85, (c.slow || 0) * (1 + G.bonus.slow));
     const slowDur = (c.slowDur || 0) + (G.bonus.slow > 0 ? 0.5 : 0);
@@ -2773,7 +2994,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     G.upg[tier] = lv + 1;
     sfx.merge(); sfx.coin();
     showBanner(u.name + ' Lv.' + (lv + 2) + '! ' + u.scope + ' 공격력 +' + Math.round(u.dmg * 100) + '% · 공속 +' + Math.round(u.rate * 100) + '%', 'gold', 1.7);
-    G.pops.push({ x: 3.5, y: 2.7, vy: -0.6, text: u.short + ' 강화 Lv.' + (lv + 2), life: 1.0, max: 1.0, crit: true, color: '#FFE066' });
+    G.pops.push({ x: W / 2, y: H / 2 - 0.3, vy: -0.6, text: u.short + ' 강화 Lv.' + (lv + 2), life: 1.0, max: 1.0, crit: true, color: '#FFE066' });
     updateHUD(); updateControls();
     if (G.selected) renderSheet();
     return true;
@@ -3140,12 +3361,13 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const def = ENEMIES[kind];
     const isGolden = kind === 'golden';
     const gCall = isGolden ? Math.max(0, (opt && opt.callIndex) || 0) : 0;
-    const maxHp = isGolden ? goldenHp(gCall) : Math.round(def.hp * hpScale(wave));
+    const md = curMode();
+    const maxHp = isGolden ? goldenHp(gCall) : Math.round(def.hp * hpScale(wave) * (def.boss ? md.boss : md.hp));
     const e = {
       uid: G.uid++, kind, name: isGolden ? '황금 알파 킹' : def.name,
       isBoss: !!def.boss, isGolden, r: isGolden ? 0.56 : def.r,
       hp: maxHp, maxHp,
-      baseSpeed: (isGolden ? 0.16 : def.speed) * (isGolden ? 1 : 1 + WAVE_SPEED_STEP * (Math.max(1, wave) - 1)),
+      baseSpeed: (isGolden ? 0.16 : def.speed * md.speed) * (isGolden ? 1 : 1 + WAVE_SPEED_STEP * (Math.max(1, wave) - 1)),
       dist: PATH.START, x: 0, y: 0, ang: 0,
       slowT: 0, slowAmt: 0, kbResist: 0, hitFlash: 0, wob: Math.random() * 6.28, dead: false,
       gold: isGolden ? goldenGold(gCall) : def.gold, leak: isGolden ? 0 : def.leak, goldenCall: gCall,
@@ -3164,17 +3386,19 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     else showBanner('라운드 ' + n + ' 시작!', 'info', 1.1);
     if (n === 1 && !G.hintShown) {
       G.hintShown = 1;
-      toast('💡 1라운드! 빛나는 캡슐 뽑기 버튼 → 같은 몬스터 둘을 탭해서 진화!', 5200);
+      toast('💡 1라운드! 빛나는 캡슐 뽑기 버튼 → 같은 몬스터 둘을 탭해서 진화!', 3400);
     }
+    queueUnlockNotices(n);
     sfx.wave();
     updateHUD();
   }
   function waveCleared(n) {
     G.waveActive = false;
     G.wavesCleared = n;
-    const bonus = Math.round((18 + n * 2) * (1 + (P.removeAd ? 0.10 : 0)));
+    hideToast();   // 10차: 라운드가 넘어가면 이전 안내 문구가 남지 않게 즉시 정리
+    const bonus = Math.round((18 + n * 2) * goldMul());
     G.gold += bonus;
-    G.pops.push({ x: 3.5, y: 3.0, vy: -0.5, text: '+' + bonus + 'G', life: 1.0, max: 1.0, color: '#FFD24D', crit: true });
+    G.pops.push({ x: W / 2, y: H / 2, vy: -0.5, text: '+' + bonus + 'G', life: 1.0, max: 1.0, color: '#FFD24D', crit: true });
     G.selected = null; hideSheet();
     if (n === 20) { winRun(); return; }
     if (n % 5 === 0) { sfx.card(); openBonusCards(); return; }
@@ -3362,13 +3586,12 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   function rollPull(premium) {
     if (premium) return Math.random() < 0.25 ? 'cs' : 'designer';
     if (G.pity >= 9) { G.pity = 0; return Math.random() < 0.5 ? 'designer' : 'cs'; }
-    const luck = P.luck;
     const w = [
-      ['intern', Math.max(20, 55 - 2.5 * luck)],
+      ['intern', 55],
       ['dev', 22],
       ['sales', 15],
-      ['designer', 6.5 + 1.2 * luck],
-      ['cs', 1.5 + 1.3 * luck],
+      ['designer', 6.5],
+      ['cs', 1.5],
     ];
     const tot = w.reduce((s, x) => s + x[1], 0);
     let r = Math.random() * tot;
@@ -3421,10 +3644,10 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     return t;
   }
 
-  /* ───────── 운빨 캡슐 (40G 고위험 뽑기: 꽝 44% · 70G 35% · 에픽 17% · 전설 4%) ─────────
-     8차: 전설 8% → 4%로 낮추고, 줄인 4%는 꽝에 더함 (44/35/17/4 = 합 100%) */
+  /* ───────── 운빨 캡슐 (40G 고위험 뽑기: 꽝 42% · 70G 35% · 에픽 17% · 전설 6%) ─────────
+     10차: 전설 확률을 2%p 올려 6%로, 늘어난 2%p는 꽝에서 빼 42%로 조정 (42/35/17/6 = 합 100%) */
   const LUCK_COST = 40;
-  const LUCK_ODDS = { none: 44, gold: 35, epic: 17, legend: 4 };
+  const LUCK_ODDS = { none: 42, gold: 35, epic: 17, legend: 6 };
   function rollLuckOut() {
     const r = Math.random();
     const c1 = LUCK_ODDS.none / 100;
@@ -3521,8 +3744,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const ctl = $('#controls'), sh = $('#sheet');
     if (ctl) ctl.classList.add('hidden');
     if (sh) sh.classList.remove('hidden');
-    // 7차: 몬스터 상세 패널을 읽는 동안 게임 자동 일시정지 (닫으면 바로 이어짐)
-    if (G.state === 'playing') { G.state = 'paused'; pausedByPanel = true; }
+    // 10차: 캐릭터 상세창을 열어도 게임을 멈추지 않는다 (전체 화면 모달만 일시정지)
   }
   function deselect() {
     G.selected = null;
@@ -3532,13 +3754,6 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const sh = $('#sheet'), ct = $('#controls');
     if (sh) sh.classList.add('hidden');
     if (ct) ct.classList.remove('hidden');
-    if (pausedByPanel) {
-      pausedByPanel = false;
-      if (G.state === 'paused' && !screenStack.length) {
-        G.state = 'playing';
-        updateMythBtn(); updateHUD(); updateControls();
-      }
-    }
   }
   function renderSheet() {
     const t = G.selected;
@@ -3555,6 +3770,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     setTxt('#shRange', st.range >= 90 ? '전맵' : st.range.toFixed(1));
     setTxt('#shRate', st.rate.toFixed(1) + '/초');
     setTxt('#shCrit', Math.round(st.crit * 100) + '%');
+    setTxt('#shTrait', '특성 · ' + (c.trait || ''));
     setTxt('#shDesc', c.desc);
     setTxt('#shSell', '보내기 +' + sellValue(t) + 'G');
     const cand = (t.star < 5) ? G.towers.find((o) => o.uid !== t.uid && o.cid === t.cid && o.star === t.star) : null;
@@ -3703,8 +3919,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
         if (have) rem[id] -= 1;
         ok = have > 0;
       }
-      return '<span class="need-chip' + (inRun ? (ok ? ' ok' : ' lack') : '') + '"><img src="' + svgUri(id) + '" alt=""><b>' + CHARS[id].short + '</b><i>' + rc.minStar + '성+</i>' +
-        (inRun ? '<em class="need-cnt">' + have + '/1</em>' : '') + '</span>';
+      return '<button class="need-chip tap' + (inRun ? (ok ? ' ok' : ' lack') : '') + '" data-act="dexMat" data-cid="' + id + '" aria-label="' + CHARS[id].short + ' 상위 조합 보기"><img src="' + svgUri(id) + '" alt=""><b>' + CHARS[id].short + '</b><i>' + rc.minStar + '성+</i>' +
+        (inRun ? '<em class="need-cnt">' + have + '/1</em>' : '') + '</button>';
     }).join('<span class="plus">+</span>');
   }
   function updateMythBtn() {
@@ -3718,6 +3934,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const key = show ? all.map((r) => r.rc.id).join(',') : '';
     if (key === G._mythKey) return;
     G._mythKey = key;
+    const wasHidden = !G._mythShown;
     if (show) {
       btn.classList.remove('hidden');
       btn.classList.toggle('myth-hidden', hiddenList.length > 0);
@@ -3733,15 +3950,39 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       btn.classList.add('hidden');
       btn.classList.remove('myth-hidden');
     }
+    G._mythShown = show;
+    if (wasHidden !== show) resize();
   }
+  /* 10차: 조합 버튼 → 여러 개면 항상 선택 창, 실행 전 확인 창을 거친다 */
   function onMythBtn() {
-    if (!(G.state === 'playing' || (G.state === 'paused' && pausedByPanel))) return;
+    if (G.state !== 'playing') return;
     const all = readyRecipes();
     if (!all.length) return;
-    const hidden = all.find((r) => r.rc.kind === 'hidden');
-    if (hidden) { summonMyth(hidden.rc.id); return; }
-    if (all.length === 1) { summonMyth(all[0].rc.id); return; }
-    pushScreen('dex');
+    if (all.length === 1) { requestCombine(all[0].rc.id); return; }
+    pushScreen('combine');
+  }
+  let pendingMix = null;
+  function requestCombine(rcId) {
+    if (!(G.state === 'playing' || G.state === 'paused')) return false;
+    const rc = RECIPES.find((x) => x.id === rcId || x.out === rcId);
+    if (!rc) return false;
+    const picks = findPicks(rc);
+    if (!picks) { toast('재료가 모자라요'); return false; }
+    pendingMix = { rcId: rc.id };
+    pushScreen('mix');
+    return true;
+  }
+  function confirmMix() {
+    const pm = pendingMix; pendingMix = null;
+    if (!pm) return false;
+    if (screenStack[screenStack.length - 1] === 'mix') popScreen();
+    const ok = combineFromPanel(pm.rcId);
+    if (ok && screenStack[screenStack.length - 1] === 'combine') popScreen();
+    return ok;
+  }
+  function cancelMix() {
+    pendingMix = null;
+    if (screenStack[screenStack.length - 1] === 'mix') popScreen();
   }
   function summonMyth(rcId) {
     if (G.state !== 'playing' && G.state !== 'paused') return false;
@@ -3895,8 +4136,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     G.state = 'playing';
     G.flash = Math.max(G.flash, 0.6);
     G.shake = Math.max(G.shake, 0.35);
-    G.rings.push({ x: 3.5, y: 3, r0: 0.2, r1: 3.2, life: 0.7, max: 0.7, color: '#FFD24D', w: 0.12 });
-    starBurst(3.5, 3, 24, '#FFD24D');
+    G.rings.push({ x: W / 2, y: H / 2, r0: 0.2, r1: 3.2, life: 0.7, max: 0.7, color: '#FFD24D', w: 0.12 });
+    starBurst(W / 2, H / 2, 24, '#FFD24D');
     showBanner('황금 부활! 목숨 +3 · 몬스터 밀쳐내기!', 'gold', 2.2);
     sfx.myth();
     updateHUD(); updateControls(); updateMythBtn();
@@ -3921,12 +4162,17 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     G.state = win ? 'win' : 'over';
     G.waveActive = false;
     G.selected = null; hideSheet();
-    let gain = G.wavesCleared * 10 + Math.floor(G.kills / 4) + (win ? 80 : 0) + Math.max(0, G.lives) * 2;
-    if (G.starBoost > 1) gain = Math.round(gain * G.starBoost);
-    G.starGain = gain;
-    addStars(gain);
     G.newBest = false;
     if (G.wavesCleared > P.best) { P.best = G.wavesCleared; store.set(K.best, P.best); G.newBest = true; }
+    // 10차: 모드 클리어 → 다음 모드 해금 + 클리어 배지
+    G.modeUnlockedNow = '';
+    if (win) {
+      const unlockedBefore = modeUnlocked(MODE_ORDER[MODE_ORDER.indexOf(G.mode) + 1]);
+      const firstClear = markModeClear(G.mode);
+      G.modeFirstClear = firstClear;
+      const ni = MODE_ORDER.indexOf(G.mode) + 1;
+      if (ni < MODE_ORDER.length && !unlockedBefore && modeUnlocked(MODE_ORDER[ni])) G.modeUnlockedNow = MODE_ORDER[ni];
+    } else G.modeFirstClear = false;
     updateHUD(); updateControls();
     if (win) sfx.win(); else sfx.fail();
     if (finishRun._t) clearTimeout(finishRun._t);
@@ -3947,24 +4193,25 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   /* ───────── 화면(오버레이) 스택 내비게이션 ───────── */
   let screenStack = [];
   let pausedByScreen = false;
-  let pausedByPanel = false;   // 7차: 몬스터 상세 패널 열림으로 인한 일시정지
   let pendingConfirm = null;
   let overlayMsg = '';
   let adWatch = null;
 
-  function openOverlay(html) {
+  function openOverlay(html, cardCls) {
     const ov = $('#overlay');
     if (!ov) return;
-    ov.innerHTML = '<div class="ov-card">' + html + '</div>';
+    ov.innerHTML = '<div class="ov-card' + (cardCls ? ' ' + cardCls : '') + '">' + html + '</div>';
     ov.classList.remove('hidden');
+    if (ov.classList.toggle) ov.classList.toggle('dex-ov', cardCls === 'dex-card-wrap');
   }
   function closeOverlay() {
     const ov = $('#overlay');
     if (!ov) return;
     ov.classList.add('hidden');
+    ov.classList.remove('dex-ov');
     ov.innerHTML = '';
   }
-  function resetScreens() { screenStack = []; pausedByScreen = false; pausedByPanel = false; }
+  function resetScreens() { screenStack = []; pausedByScreen = false; }
   function pushScreen(id) {
     if (!screenStack.length && G.state === 'playing') { G.state = 'paused'; pausedByScreen = true; }
     screenStack.push(id);
@@ -3979,8 +4226,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
         pausedByScreen = false;
         G.state = 'playing';
         updateMythBtn(); updateHUD(); updateControls();
-      } else if (G.state === 'paused' && !pausedByPanel) {
-        // 7차: 패널과 함께 열려 있던 일시정지가 풀렸으면(예: 상세 패널에서 도감→조합 후 닫기) 바로 재개
+      } else if (G.state === 'paused') {
         G.state = 'playing';
         updateMythBtn(); updateHUD(); updateControls();
       }
@@ -3992,23 +4238,35 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   function renderScreen(id) {
     const msg = overlayMsg ? '<div class="ov-msg">' + overlayMsg + '</div>' : '';
     overlayMsg = '';
-    let html = '';
+    let html = '', cls = '';
     if (id === 'start') html = startHtml();
     else if (id === 'result') html = resultHtml(G.state === 'win');
     else if (id === 'revive') html = reviveHtml();
     else if (id === 'shop') html = shopHtml();
     else if (id === 'pass') html = passHtml();
-    else if (id === 'dex') html = dexHtml();
-    else if (id === 'upg') html = upgHtml();
+    else if (id === 'dex') { html = dexHtml(); cls = 'dex-card-wrap'; }
+    else if (id === 'dexmat') { html = dexMatHtml(dexMatCid); cls = 'dex-card-wrap'; }
+    else if (id === 'combine') { html = combineSelectHtml(); cls = 'dex-card-wrap'; }
+    else if (id === 'mix') html = mixHtml();
     else if (id === 'cards') html = cardsHtml();
     else if (id === 'confirm') html = confirmHtml();
     else if (id === 'ad') html = adHtml();
-    openOverlay(msg + html);
+    openOverlay(msg + html, cls);
     if (id === 'ad') startAdTimer();
+  }
+  let dexMatCid = null;
+  /* 10차: 오버레이 바깥 여백(배경)을 탭하면 모달을 바로 닫는다 */
+  function closeByBackdrop() {
+    const t = screenStack.length ? screenStack[screenStack.length - 1] : '';
+    if (!t) return false;
+    if (t === 'dex' || t === 'dexmat' || t === 'combine' || t === 'shop' || t === 'pass') { closeModal(); return true; }
+    if (t === 'mix') { cancelMix(); return true; }
+    if (t === 'confirm' && pendingConfirm && pendingConfirm.bgClose) { confirmCancel(); return true; }
+    return false;
   }
   function openModal(kind) {
     if (G.state === 'card') return;
-    if (kind !== 'dex' && kind !== 'upg' && kind !== 'shop' && kind !== 'pass') return;
+    if (kind !== 'dex' && kind !== 'shop' && kind !== 'pass') return;
     pushScreen(kind);
   }
   function closeModal() { popScreen(); }
@@ -4118,21 +4376,6 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       },
       reward() { doRevive(); },
     },
-    clear2x: {
-      label: '클리어 스타 코인 2배 받기',
-      check() {
-        if (G.state !== 'win') return '클리어 후에 받을 수 있어요';
-        if (G.clearStarDoubled) return '이미 2배로 받았어요';
-        return null;
-      },
-      reward() {
-        G.clearStarDoubled = 1;
-        addStars(G.starGain);
-        sfx.coin(); sfx.fanfare();
-        overlayMsg = '📺 스타 코인 +' + fmtNum(G.starGain) + ' 2배 지급!';
-        updateHUD(); renderTop();
-      },
-    },
   };
 
   /* ───────── 구매·사용 확인 시트 ───────── */
@@ -4236,8 +4479,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   /* ───────── 배틀패스 ───────── */
   function passWave() { return Math.max(P.best || 0, G.wavesCleared || 0); }
   function grantReward(rw) {
-    if (rw.type === 'star') addStars(rw.n);
-    else if (rw.type === 'gem') addGems(rw.n);
+    if (rw.type === 'gem') addGems(rw.n);
     else if (rw.type === 'prem') grantPremium(rw.n);
     else if (rw.type === 'skin') {
       if (!P.skinGold) { P.skinGold = 1; P.skinGoldOn = 1; store.set(K.skinGold, 1); store.set(K.skinGoldOn, 1); }
@@ -4268,41 +4510,60 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   }
 
   /* ───────── 화면 HTML ───────── */
+  function modeCardHtml(id) {
+    const m = MODES[id];
+    const unlocked = modeUnlocked(id);
+    const cleared = modeCleared(id);
+    const sel = P.mode === id;
+    const badge = cleared ? '<span class="mode-badge clear">🏆 클리어</span>'
+      : unlocked ? '' : '<span class="mode-badge lock">🔒 ' + MODES[MODE_ORDER[MODE_ORDER.indexOf(id) - 1]].short + ' 클리어 시</span>';
+    return '<button class="mode-card' + (sel ? ' sel' : '') + (unlocked ? '' : ' locked') + (cleared ? ' cleared' : '') + '" data-act="mode" data-mode="' + id + '"' +
+      ' style="--mc:' + m.color + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
+      '<span class="mode-ic">' + (unlocked ? m.icon : '🔒') + '</span>' +
+      '<b>' + m.name + '</b>' +
+      (cleared ? '<span class="mode-badge clear">🏆 클리어</span>' : (unlocked ? '<span class="mode-sub">20R 클리어</span>' : '<span class="mode-badge lock">' + MODES[MODE_ORDER[MODE_ORDER.indexOf(id) - 1]].short + ' 클리어 시</span>')) +
+    '</button>';
+  }
   function startHtml() {
     const gift = freeGemAvailable()
       ? '<button class="start-gift" data-act="shop">🎁 오늘의 무료 별보석 +10 받기</button>'
       : '';
+    const cur = MODES[P.mode] || MODES.normal;
     return '<div class="start">' +
       '<div class="logo-wrap">' +
         '<div class="logo-badge"><svg class="logo-emblem"><use href="#ic-crown"/></svg>초원 숲 수호대</div>' +
         '<h1 class="logo-title">몬스터 숲 디펜스</h1>' +
       '</div>' +
       '<p class="start-lede">캡슐로 수호 몬스터를 뽑아 같은 몬스터를 합치고,<br>조합으로 전설을 깨워 <b>20라운드</b> 동안 숲을 지켜요!</p>' +
-      '<div class="res-btns"><button class="sticker-btn btn-mint big start-cta" data-act="start">숲으로 출발 (시작)</button></div>' +
+      '<div class="mode-select">' +
+        '<div class="mode-head"><b>난이도 모드</b><span>클리어하면 다음 모드가 열려요</span></div>' +
+        '<div class="mode-grid">' + MODE_ORDER.map(modeCardHtml).join('') + '</div>' +
+        '<p class="mode-desc"><b>' + cur.icon + ' ' + cur.name + '</b> · ' + cur.desc + '</p>' +
+      '</div>' +
+      '<div class="res-btns"><button class="sticker-btn btn-mint big start-cta" data-act="start">숲으로 출발 (' + cur.name + ')</button></div>' +
       '<ul class="howto">' +
         '<li>캡슐 뽑기 → 같은 몬스터를 탭해서 <b>진화</b> → 재료가 되면 <b>조합</b>! (드래그는 자리 이동·바꾸기)</li>' +
-        '<li>조합 12종 + 숨겨진 히든 6종! 재료가 모이면 <b>조합</b> 배지가 반짝여요.</li>' +
+        '<li>조합 12종 + 숨겨진 히든 6종! 재료가 모이면 <b>조합</b> 버튼이 반짝여요.</li>' +
         '<li>운빨 캡슐·야생 도발·<b>황금 알파 킹</b>은 <b>고위험 고보상</b> 도박! (2R·3R 개방)</li>' +
       '</ul>' +
-      '<div class="start-meta"><span>최고 라운드 <b>' + P.best + '/20</b></span><span>스타 코인 <b>' + fmtNum(P.star) + '</b></span><span>별보석 <b>' + fmtNum(P.gem) + '</b></span></div>' +
-      '<div class="res-btns two start-mini"><button class="sticker-btn" data-act="dex">조합 도감</button><button class="sticker-btn btn-gold" data-act="upg">영구 강화</button></div>' +
-      '<div class="res-btns two start-mini"><button class="sticker-btn" data-act="shop">🛒 상점</button><button class="sticker-btn" data-act="pass">🎟️ 배틀패스</button></div>' +
+      '<div class="start-meta"><span>최고 라운드 <b>' + P.best + '/20</b></span><span>별보석 <b>' + fmtNum(P.gem) + '</b></span></div>' +
+      '<div class="res-btns two start-mini"><button class="sticker-btn" data-act="dex">조합 도감</button><button class="sticker-btn" data-act="shop">🛒 상점</button></div>' +
+      '<div class="res-btns two start-mini"><button class="sticker-btn" data-act="pass">🎟️ 배틀패스</button><button class="sticker-btn" data-act="toStart">🔄 모드 고르기</button></div>' +
       gift +
     '</div>';
   }
 
   function resultHtml(win) {
+    const cur = MODES[G.mode] || MODES.normal;
     const title = win ? '숲 수호 완료!' : '방어선 돌파!';
     const sub = win ? '20라운드 끝, 숲에 다시 햇살이 가득해요!' : '몬스터가 숲 게이트를 지나갔어요… 한 판만 더!';
     const rank = rankTitle(G.wavesCleared);
-    const shownGain = G.starGain * (G.clearStarDoubled ? 2 : 1);
     let extra = '';
     if (win) {
-      if (!G.clearStarDoubled) {
-        extra += '<div class="res-btns"><button class="sticker-btn btn-gold" data-act="watchAd" data-ad="clear2x">' +
-          (P.removeAd ? '✨ 스타 코인 2배 받기 (무료)' : '📺 스타 코인 2배 받기 (광고)') + '</button></div>';
-      } else {
-        extra += '<div class="best-chip">✅ 스타 코인 2배 수령 완료!</div>';
+      extra += '<div class="mode-clear-chip">' + cur.icon + ' <b>' + cur.name + '</b> 클리어!' +
+        (P[clearKeyOf(cur.id)] ? ' 🏆' : '') + '</div>';
+      if (G.modeUnlockedNow) {
+        extra += '<div class="mode-unlock-chip">🔓 ' + MODES[G.modeUnlockedNow].name + ' 해금!</div>';
       }
       const vipOwned = !!P.passVip;
       extra += '<div class="win-pass' + (vipOwned ? ' open' : '') + '">' +
@@ -4310,7 +4571,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
         '<div class="win-pass-r">💎 60 · 고급 캡슐 2장 · 💎 120 · 황금 오라 스킨</div>' +
         '<button class="shop-buy' + (vipOwned ? ' gold' : '') + '" data-act="pass">배틀패스 보기</button></div>';
     } else if (!P.starterBought) {
-      extra += '<div class="nudge-banner"><div><b>💡 초보자 스타터팩 ₩1,900 (1회 한정)</b><span>💎120 + 고급 캡슐 2장 + 스타 코인 150 + 시작 골드 +30</span></div>' +
+      extra += '<div class="nudge-banner"><div><b>💡 초보자 스타터팩 ₩1,900 (1회 한정)</b><span>💎120 + 고급 캡슐 2장 + 시작 골드 +30</span></div>' +
         '<button class="shop-buy gold" data-act="buySku" data-sku="starter_pack">보기</button></div>';
     }
     const bestBlock = '<div class="best-big' + (G.newBest ? ' new' : '') + '">' +
@@ -4318,18 +4579,18 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     return '<div class="result ' + (win ? 'win' : 'lose') + '">' +
       '<div class="res-badge">' + (win ? '수호' : '돌파') + '</div>' +
       '<h2>' + title + '</h2>' +
-      '<p class="res-sub">' + sub + '</p>' +
+      '<p class="res-sub">' + cur.icon + ' ' + cur.name + ' · ' + sub + '</p>' +
       '<div class="rank-chip">오늘의 칭호 · <b>' + rank + '</b></div>' +
       '<div class="res-stats">' +
         '<div><b>' + G.wavesCleared + '/20</b><span>도달 라운드</span></div>' +
         '<div><b>' + fmtNum(G.kills) + '</b><span>물리친 몬스터</span></div>' +
         '<div><b>' + Math.max(0, G.lives) + '</b><span>남은 목숨</span></div>' +
-        '<div><b>+' + fmtNum(shownGain) + '</b><span>스타 코인 적립' + (G.clearStarDoubled ? ' (×2)' : '') + '</span></div>' +
+        '<div><b>' + cur.short + '</b><span>난이도 모드</span></div>' +
       '</div>' +
       bestBlock +
       extra +
       '<div class="res-btns"><button class="sticker-btn btn-mint big" data-act="restart">' + (win ? '다시 수호' : '다시 도전!') + '</button></div>' +
-      '<div class="res-btns two"><button class="sticker-btn" data-act="dex">조합 도감</button><button class="sticker-btn btn-gold" data-act="upg">강화 (' + fmtNum(P.star) + '코인)</button></div>' +
+      '<div class="res-btns two"><button class="sticker-btn" data-act="dex">조합 도감</button><button class="sticker-btn btn-gold" data-act="toStart">모드 · 시작 화면</button></div>' +
       '<div class="res-btns two"><button class="sticker-btn" data-act="shop">🛒 상점</button><button class="sticker-btn" data-act="pass">🎟️ 배틀패스</button></div>' +
     '</div>';
   }
@@ -4348,7 +4609,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       '<div class="res-btns"><button class="sticker-btn btn-gold big" data-act="reviveAd">' + adTxt + '</button></div>' +
       '<div class="res-btns"><button class="sticker-btn btn-mint" data-act="reviveGem">💎 30으로 부활 (목숨 +3)' + (gemOk ? '' : ' · 별보석 부족') + '</button></div>' +
       '<p class="revive-hint">부활하면 목숨 +3과 함께 몬스터들이 뒤로 밀려나요! (1판 1회)</p>' +
-      (P.starterBought ? '' : '<div class="nudge-banner"><div><b>💡 초보자 스타터팩 ₩1,900 (1회 한정)</b><span>💎120 + 고급 캡슐 2장 + 스타 코인 150 + 시작 골드 +30</span></div><button class="shop-buy gold" data-act="buySku" data-sku="starter_pack">보기</button></div>') +
+      (P.starterBought ? '' : '<div class="nudge-banner"><div><b>💡 초보자 스타터팩 ₩1,900 (1회 한정)</b><span>💎120 + 고급 캡슐 2장 + 시작 골드 +30</span></div><button class="shop-buy gold" data-act="buySku" data-sku="starter_pack">보기</button></div>') +
       '<div class="res-btns two"><button class="sticker-btn" data-act="reviveGiveUp">포기하고 결과 보기</button><button class="sticker-btn" data-act="shop">🛒 상점</button></div>' +
     '</div>';
   }
@@ -4392,9 +4653,9 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     h += '<div class="shop-sec"><b>별보석 사용처</b><span>있으면 더 편리하게!</span></div>';
     h += '<div class="ad-row"><div class="ad-info"><b>고급 캡슐 1장</b><span>에픽 이상 보장' + (prem > 0 ? ' · 보유 ×' + prem : '') + '</span></div>' +
       '<button class="shop-buy' + (P.gem >= 40 ? '' : ' off') + '" data-act="spendItem" data-item="prem_capsule">💎 40</button></div>';
-    h += '<div class="ad-row"><div class="ad-info"><b>스타 코인 2배 부스터</b><span>' +
-      (G.starBoost > 1 ? '이번 판 적용 중!' : (inRun ? '이번 판 동안 획득 스타 코인 2배' : '라운드 중에 사용할 수 있어요')) + '</span></div>' +
-      '<button class="shop-buy' + (P.gem >= 20 && inRun && G.starBoost <= 1 ? '' : ' off') + '" data-act="spendItem" data-item="star_boost">💎 20</button></div>';
+    h += '<div class="ad-row"><div class="ad-info"><b>풍요의 부적</b><span>' +
+      (G.goldBoost ? '이번 판 적용 중!' : (inRun ? '이번 판 동안 획득 골드 +25%' : '라운드 중에 사용할 수 있어요')) + '</span></div>' +
+      '<button class="shop-buy' + (P.gem >= 20 && inRun && !G.goldBoost ? '' : ' off') + '" data-act="spendItem" data-item="gold_boost">💎 20</button></div>';
     h += '<div class="ad-row"><div class="ad-info"><b>리롤 토큰 1개</b><span>보너스 카드 3택1 다시 뽑기 · 보유 ' + P.reroll + '개</span></div>' +
       '<button class="shop-buy' + (P.gem >= 15 ? '' : ' off') + '" data-act="spendItem" data-item="reroll_token">💎 15</button></div>';
     if (P.skinGold) {
@@ -4476,6 +4737,27 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     '</div>';
   }
 
+  /* 조합 도감 정렬 키: 지금 가능(0) → 재료 일부 모임(1) → 나머지(2) · 같은 등급이면 재료 많이 모인 순 */
+  function recipeProgress(rc) {
+    if (G.state !== 'playing' && G.state !== 'paused') return { ready: false, have: 0, total: rc.need.length };
+    const picks = findPicks(rc);
+    if (picks) return { ready: true, have: rc.need.length, total: rc.need.length };
+    return { ready: false, have: heldNeedCount(rc), total: rc.need.length };
+  }
+  function dexSortList(list) {
+    const inRun = (G.state === 'playing' || G.state === 'paused');
+    if (!inRun) return list.slice();
+    const idx = {};
+    list.forEach((rc, i) => { idx[rc.id] = i; });
+    return list.slice().sort((a, b) => {
+      const pa = recipeProgress(a), pb = recipeProgress(b);
+      const ka = pa.ready ? 0 : pa.have > 0 ? 1 : 2;
+      const kb = pb.ready ? 0 : pb.have > 0 ? 1 : 2;
+      if (ka !== kb) return ka - kb;
+      if (pa.have !== pb.have) return pb.have - pa.have;
+      return idx[a.id] - idx[b.id];
+    });
+  }
   function dexHtml() {
     const inRun = (G.state === 'playing' || G.state === 'paused');
     const readyMap = {};
@@ -4483,12 +4765,13 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const cardHtml = (rc) => {
       const c = CHARS[rc.out];
       const owned = recipeOwned(rc);
-      const revealed = !rc.hidden || owned;
-      const rarName = rc.kind === 'hidden' ? '히든' : rc.kind === 'fusion' ? '융합' : '전설';
       const ready = !!readyMap[rc.id] && inRun;
+      // 히든은 발견 전 비공개 — 단, 지금 재료가 다 모여 바로 조합 가능해진 순간에는 공개
+      const revealed = !rc.hidden || owned || ready;
+      const rarName = rc.kind === 'hidden' ? '히든' : rc.kind === 'fusion' ? '융합' : '전설';
       if (!revealed) {
         const react = inRun ? heldNeedCount(rc) : 0;
-        return '<div class="dex-card hidden-dex locked' + (react > 0 ? ' reacting' : '') + '">' +
+        return '<div class="dex-card hidden-dex locked' + (react > 0 ? ' reacting' : '') + '" data-rec="' + rc.id + '">' +
           '<div class="dex-art"><img src="' + svgUri(rc.out) + '" alt="???"></div>' +
           '<div class="dex-info">' +
             '<div class="dex-rar hidden">??? 히든</div>' +
@@ -4502,13 +4785,13 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       const btn = ready
         ? '<div class="dex-btn-row"><button class="dex-combine' + (rc.kind === 'hidden' ? ' hidden-comb' : '') + '" data-act="combineRecipe" data-rec="' + rc.id + '">★ 조합하기</button></div>'
         : '';
-      return '<div class="dex-card ' + (owned ? 'owned' : 'locked') + (rc.kind === 'hidden' ? ' hidden-dex found' : '') + '">' +
+      return '<div class="dex-card ' + (owned ? 'owned' : 'locked') + (rc.kind === 'hidden' ? ' hidden-dex found' : '') + (ready ? ' ready' : '') + '" data-rec="' + rc.id + '">' +
         '<div class="dex-art"><img src="' + svgUri(rc.out) + '" alt="' + c.name + '"></div>' +
         '<div class="dex-info">' +
-          '<div class="dex-rar ' + rc.kind + '">' + rarName + (owned ? ' · 발견' : '') + '</div>' +
+          '<div class="dex-rar ' + rc.kind + '">' + rarName + (owned ? ' · 발견' : '') + (ready ? '<span class="dex-ready-badge">지금 가능</span>' : '') + '</div>' +
           '<b class="dex-name">' + c.name + '</b>' +
           '<p>' + c.desc + '</p>' +
-          '<div class="dex-recipe"><span class="dex-rl">재료 (각 ' + rc.minStar + '성↑ · 높을수록 더 강해요)</span><div class="needs">' + recipeNeedsHtml(rc) + '</div></div>' +
+          '<div class="dex-recipe"><span class="dex-rl">재료 (각 ' + rc.minStar + '성↑ · 재료를 누르면 상위 조합을 보여줘요)</span><div class="needs">' + recipeNeedsHtml(rc) + '</div></div>' +
           btn +
         '</div>' +
       '</div>';
@@ -4516,59 +4799,130 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const normal = RECIPES.filter((rc) => !rc.hidden);
     const hidden = RECIPES.filter((rc) => rc.hidden);
     const totalFound = normal.filter(recipeOwned).length + hidden.filter(recipeOwned).length;
-    return '<div class="modal">' +
-      '<div class="modal-top"><h3>조합 도감</h3><div class="dex-count">' + totalFound + ' / ' + RECIPES.length + '</div></div>' +
-      '<p class="modal-sub">재료가 모이면 화면 아래 <b>조합</b> 배지가 반짝여요! 여기서 <b>조합하기</b>를 바로 눌러도 돼요.</p>' +
-      '<div class="dex-sec">일반 조합 <span>전설 ' + normal.filter((r) => r.kind === 'legend').length + ' + 융합 ' + normal.filter((r) => r.kind === 'fusion').length + '</span></div>' +
-      '<div class="dex-list">' + normal.map(cardHtml).join('') + '</div>' +
-      '<div class="dex-sec hidden-sec">히든 조합 <span>발견 ' + hidden.filter(recipeOwned).length + '/' + hidden.length + ' · 조건은 비밀!</span></div>' +
-      '<div class="dex-list">' + hidden.map(cardHtml).join('') + '</div>' +
-      '<button class="sticker-btn" data-act="modalClose">닫기</button>' +
-    '</div>';
-  }
-
-  function upgHtml() {
-    const groups = [];
-    for (const u of UPGS) {
-      let g = groups.find((x) => x.name === u.grp);
-      if (!g) { g = { name: u.grp, items: [] }; groups.push(g); }
-      g.items.push(u);
+    let body = '';
+    if (inRun) {
+      // 10차: '지금 가능' 맨 위 → 재료 일부 모인 항목 → 나머지 (동적 정렬)
+      const allSorted = dexSortList(RECIPES.filter((rc) => !rc.hidden || recipeOwned(rc) || readyMap[rc.id]));
+      const readyList = allSorted.filter((rc) => readyMap[rc.id]);
+      const restNormal = allSorted.filter((rc) => !readyMap[rc.id] && !rc.hidden);
+      const restHidden = allSorted.filter((rc) => !readyMap[rc.id] && rc.hidden);
+      const restHiddenLocked = hidden.filter((rc) => !recipeOwned(rc) && !readyMap[rc.id]);
+      if (readyList.length) {
+        body += '<div class="dex-sec ready-sec">지금 가능 <span>' + readyList.length + '종 · 재료가 다 모였어요!</span></div>' +
+          '<div class="dex-list">' + readyList.map(cardHtml).join('') + '</div>';
+      }
+      body += '<div class="dex-sec">일반 조합 <span>전설 ' + normal.filter((r) => r.kind === 'legend').length + ' + 융합 ' + normal.filter((r) => r.kind === 'fusion').length + '</span></div>' +
+        '<div class="dex-list">' + restNormal.map(cardHtml).join('') + '</div>' +
+        '<div class="dex-sec hidden-sec">히든 조합 <span>발견 ' + hidden.filter(recipeOwned).length + '/' + hidden.length + ' · 조건은 비밀!</span></div>' +
+        '<div class="dex-list">' + restHidden.map(cardHtml).join('') + restHiddenLocked.map(cardHtml).join('') + '</div>';
+    } else {
+      body += '<div class="dex-sec">일반 조합 <span>전설 ' + normal.filter((r) => r.kind === 'legend').length + ' + 융합 ' + normal.filter((r) => r.kind === 'fusion').length + '</span></div>' +
+        '<div class="dex-list">' + normal.map(cardHtml).join('') + '</div>' +
+        '<div class="dex-sec hidden-sec">히든 조합 <span>발견 ' + hidden.filter(recipeOwned).length + '/' + hidden.length + ' · 조건은 비밀!</span></div>' +
+        '<div class="dex-list">' + hidden.map(cardHtml).join('') + '</div>';
     }
-    const rowHtml = (u) => {
-      const lv = P[u.key];
-      const maxed = lv >= u.max;
-      const cost = UPG_COST[lv];
-      const can = !maxed && P.star >= cost;
-      return '<div class="upg-row tier-' + (u.tier || 'util') + '">' +
-        '<div class="upg-ic"><svg class="ic"><use href="' + UPG_ICON[u.key] + '"/></svg></div>' +
-        '<div class="upg-info"><b>' + u.name + '</b><span>' + u.desc + '</span>' +
-          '<div class="pips">' + '●'.repeat(lv) + '○'.repeat(u.max - lv) + '</div></div>' +
-        '<button class="upg-buy" data-act="buyUpg" data-key="' + u.key + '" ' + (can ? '' : 'disabled') + '>' + (maxed ? 'MAX' : cost + '코인') + '</button>' +
-      '</div>';
-    };
-    const secHtml = groups.map((g) => '<div class="upg-sec">' + g.name + '</div><div class="upg-list">' + g.items.map(rowHtml).join('') + '</div>').join('');
-    return '<div class="modal">' +
-      '<div class="modal-top"><h3>영구 강화</h3><div class="star-chip">스타 코인 <b>' + fmtNum(P.star) + '</b></div></div>' +
-      '<p class="modal-sub">게임이 끝날 때마다 적립되는 스타 코인으로 영구 강화! <b>등급별 강화</b>는 해당 등급 수호수에게만 적용돼요.</p>' +
-      secHtml +
+    return '<div class="modal dex-modal">' +
+      '<div class="modal-top"><h3>조합 도감</h3><div class="dex-count">' + totalFound + ' / ' + RECIPES.length + '</div></div>' +
+      '<p class="modal-sub">재료가 모이면 화면 아래 <b>조합</b> 버튼이 반짝여요! 여기서 <b>조합하기</b>를 바로 눌러도 돼요.</p>' +
+      body +
       '<button class="sticker-btn" data-act="modalClose">닫기</button>' +
     '</div>';
   }
 
-  function buyUpg(key) {
-    const u = UPGS.find((x) => x.key === key);
-    if (!u) return;
-    const lv = P[key];
-    if (lv >= u.max) return;
-    const cost = UPG_COST[lv];
-    if (P.star < cost) return;
-    P.star -= cost;
-    P[key] = lv + 1;
-    store.set(K.star, P.star);
-    store.set(u.storeKey, P[key]);
-    sfx.coin();
-    updateHUD();
-    renderTop();
+  /* 10차: 도감에서 재료를 누르면 → 이 재료로 갈 수 있는 상위 조합 미리보기 (히든은 ???) */
+  function supersOf(cid) {
+    const out = [];
+    for (const rc of RECIPES) {
+      if (rc.need.indexOf(cid) < 0) continue;
+      out.push(rc);
+    }
+    return dexSortList(out);
+  }
+  function dexMatHtml(cid) {
+    const c = CHARS[cid];
+    const list = supersOf(cid);
+    const inRun = (G.state === 'playing' || G.state === 'paused');
+    const rows = list.map((rc) => {
+      const revealed = !rc.hidden || recipeOwned(rc);
+      const prog = recipeProgress(rc);
+      const first = CHARS[rc.out];
+      if (!revealed) {
+        const react = inRun ? heldNeedCount(rc) : 0;
+        return '<div class="dexmat-row locked">' +
+          '<img src="' + svgUri(rc.out) + '" alt="???">' +
+          '<div class="dm-t"><b>??? (히든 조합)</b><span>조건 비공개 · ' + c.short + ' 재료 포함' + (react > 0 ? ' · ✨ 반응 중 ' + react + '/' + rc.need.length : '') + '</span></div>' +
+          '<span class="dm-tag no">???</span></div>';
+      }
+      const needTxt = rc.need.map((id) => CHARS[id].short + ' ' + rc.minStar + '성+').join(' + ');
+      const tag = prog.ready ? '<span class="dm-tag">지금 가능</span>' : '<span class="dm-tag no">' + prog.have + '/' + prog.total + '</span>';
+      return '<div class="dexmat-row' + (prog.ready ? ' ready' : '') + '">' +
+        '<img src="' + svgUri(rc.out) + '" alt="' + first.name + '">' +
+        '<div class="dm-t"><b>' + first.name + ' · ' + (rc.kind === 'fusion' ? '융합' : '전설') + '</b><span>' + (rc.minStar) + '성+: ' + needTxt + '</span></div>' +
+        tag + '</div>';
+    }).join('');
+    return '<div class="modal dexmat-modal">' +
+      '<div class="modal-top"><h3>' + c.short + '의 상위 조합</h3><div class="dex-count">' + list.length + '종</div></div>' +
+      '<p class="modal-sub">이 몬스터를 <b>아끼면</b> 갈 수 있는 다음 조합이에요. 히든 조합은 발견 전까지 <b>???</b>로만 보여요.</p>' +
+      '<div class="dexmat-list">' + (rows || '<p class="sh-hint">이 재료로 만드는 상위 조합은 없어요.</p>') + '</div>' +
+      '<button class="sticker-btn" data-act="back">← 도감으로</button>' +
+    '</div>';
+  }
+
+  /* 10차: 여러 조합이 가능할 때 고르는 선택 창 */
+  function combineSelectHtml() {
+    const all = readyRecipes();
+    const items = all.map(({ rc, picks }) => {
+      const out = CHARS[rc.out];
+      const rar = rc.kind === 'hidden' ? '히든' : rc.kind === 'fusion' ? '융합' : '전설';
+      const mats = picks.map((p) => CHARS[p.cid].short + ' ' + '★'.repeat(p.star)).join(' + ');
+      return '<button class="mix-item" data-act="mixPick" data-rec="' + rc.id + '">' +
+        '<img src="' + svgUri(rc.out) + '" alt="' + out.name + '">' +
+        '<span class="mi-t"><b>' + out.name + ' <em class="dex-rar ' + rc.kind + '">' + rar + '</em></b><span>재료: ' + mats + ' → ' + '★'.repeat(Math.max(2, Math.min.apply(null, picks.map((p) => p.star)))) + '</span></span>' +
+        '<span class="mi-go">고르기 →</span></button>';
+    }).join('');
+    return '<div class="modal combine-modal">' +
+      '<div class="modal-top"><h3>어떤 조합을 할까요?</h3><div class="dex-count">' + all.length + '종 가능</div></div>' +
+      '<p class="modal-sub">가능한 조합이 여러 개예요! 합칠 <b>조합을 고르면</b> 재료·결과를 미리 보여주는 확인 창이 떠요.</p>' +
+      '<div class="mix-list">' + items + '</div>' +
+      '<button class="sticker-btn" data-act="modalClose">닫기</button>' +
+    '</div>';
+  }
+
+  /* 10차: 조합 실행 전 확인 창 — 사용될 재료 개체(이름·성급) → 결과 & 생성 위치 */
+  function mixHtml() {
+    const pm = pendingMix;
+    if (!pm) return '<div class="confirm"><p>조합 정보가 없어요.</p></div>';
+    const rc = RECIPES.find((x) => x.id === pm.rcId);
+    const picks = rc ? findPicks(rc) : null;
+    if (!rc || !picks) {
+      return '<div class="confirm mix-confirm"><h3>재료가 부족해요</h3>' +
+        '<p class="confirm-desc">재료가 바뀌어서 지금은 조합할 수 없어요.</p>' +
+        '<div class="res-btns two"><button class="sticker-btn btn-mint" data-act="mixCancel">닫기</button></div></div>';
+    }
+    const out = CHARS[rc.out];
+    const rar = rc.kind === 'hidden' ? '히든' : rc.kind === 'fusion' ? '융합' : '전설';
+    const star = clamp(Math.min.apply(null, picks.map((p) => p.star)), 2, 5);
+    const cell = { c: picks[0].col, r: picks[0].row };
+    const mats = picks.map((p) => {
+      const cc = CHARS[p.cid];
+      return '<span class="mix-chip"><img src="' + svgUri(p.cid) + '" alt="' + cc.name + '"><b>' + cc.short + '</b><i>' + '★'.repeat(p.star) + ' (' + p.star + '성)</i></span>';
+    }).join('<span class="plus">+</span>');
+    return '<div class="confirm mix-confirm">' +
+      '<div class="confirm-ic">★</div>' +
+      '<h3>조합 확인</h3>' +
+      '<div class="mix-row">' +
+        '<div class="mix-mats">' + mats + '</div>' +
+        '<div class="mix-arrow">→</div>' +
+        '<span class="mix-chip out"><img src="' + svgUri(rc.out) + '" alt="' + out.name + '"><b>' + out.short + '</b><i>' + '★'.repeat(star) + ' (' + star + '성)</i></span>' +
+      '</div>' +
+      '<div class="mix-where">생성 위치: ' + (cell.c + 1) + '열 ' + (cell.r + 1) + '행 (첫 재료 칸)' + (rc.kind === 'hidden' ? ' · <b>히든 ' + rar + '</b>' : ' · ' + rar) + '</div>' +
+      '<p class="confirm-desc">' + out.name + ' ' + '★'.repeat(star) + '이(가) 만들어져요.</p>' +
+      '<p class="demo-note">재료 ' + picks.length + '마리가 소모되고, 되돌릴 수 없어요.</p>' +
+      '<div class="res-btns two">' +
+        '<button class="sticker-btn" data-act="mixCancel">취소</button>' +
+        '<button class="sticker-btn btn-mint" data-act="mixOk">조합하기</button>' +
+      '</div>' +
+    '</div>';
   }
 
   /* ───────── HUD · 배너 · 토스트 ───────── */
@@ -4584,7 +4938,6 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       if (hp._h !== h) { hp._h = h; hp.innerHTML = h; }
     }
     setText($('#goldVal'), String(G.gold));
-    setText($('#starVal'), String(P.star));
     setText($('#gemVal'), String(P.gem));
     const dot = $('#shopDot');
     if (dot) {
@@ -4620,14 +4973,14 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     setText($('#clockDigits'), pad2(mm) + ':' + pad2(ss));
     const fill = $('#clockFill');
     if (fill) { const w = (cs.prog / 20 * 100).toFixed(1) + '%'; if (fill._w !== w) { fill._w = w; fill.style.width = w; } }
-    setText($('#waveLabel'), '라운드 ' + (G.wave || 0) + '/20');
+    setText($('#waveLabel'), curMode().short + ' · 라운드 ' + (G.wave || 0) + '/20');
     let info;
     if (G.state === 'start') info = '숲으로 출발하면 라운드가 시작돼요!';
     else if (G.state === 'win') info = '20라운드 완료 · 숲 수호 성공!';
     else if (G.state === 'over') info = '방어선 돌파… 다시 도전!';
     else if (G.state === 'card') info = '보너스 카드를 골라 주세요!';
     else if (G.state === 'revive') info = '방어선 돌파! 부활할까요?';
-    else if (G.state === 'paused') info = pausedByPanel ? '일시정지 · 설명 패널을 닫으면 이어져요' : '일시정지';
+    else if (G.state === 'paused') info = '일시정지';
     else info = '남은 시간 ' + mm + '분 ' + ss + '초' + (G.waveActive ? ' · 남은 몬스터 ' + G.enemies.length : (G.wave > 0 && G.wave < 20 ? ' · 다음 라운드 준비' : ''));
     setText($('#waveInfo'), info);
   }
@@ -4656,7 +5009,11 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     setText($('#pullCost'), cost + 'G');
     setText($('#luckCost'), LUCK_COST + 'G');
     const pullBtn = $('#btnPull');
-    if (pullBtn) pullBtn.classList.toggle('disabled', G.gold < cost || G.towers.length >= COLS * ROWS);
+    const boardFull = G.towers.length >= COLS * ROWS;
+    if (pullBtn) {
+      pullBtn.classList.toggle('disabled', G.gold < cost || boardFull);
+      pullBtn.classList.toggle('full', boardFull);
+    }
     // 7차: 초반 버튼 단계적 개방 (운빨·도발·강화 2R, 황금 알파 킹 3R)
     const luckLock = lockedNow('luck'), corpLock = lockedNow('corp'), bossLock = lockedNow('boss'), upgLock = lockedNow('upg');
     const luckBtn = $('#btnLuck');
@@ -4772,21 +5129,45 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
 
   /* 룰렛 문구(실시간) */
   let cycAcc = 0, cycIdx = 0;
+  function hideToast() {
+    const el = $('#toast');
+    if (el) el.classList.remove('show');
+    if (toastT) { clearTimeout(toastT); toastT = null; }
+  }
+  function pumpNotices(raw) {
+    if (G.noticeT > 0) { G.noticeT -= raw; return; }
+    if (G.notices && G.notices.length) {
+      const tx = G.notices.shift();
+      toast(tx, 3600);
+      G.noticeT = 3.7;
+    }
+  }
   function updateRealtime(raw) {
-    // 캡슐 룰렛
+    // 10차: 보장 카운터는 캡슐 버튼에 '고정' — 룰렛 이름/안내 문구로 바뀌지 않는다
     const sub = $('#pullSub');
     const btn = $('#btnPull');
+    setText(sub, '에픽 보장까지 ' + Math.max(1, 10 - G.pity) + '뽑');
+    const reelP = $('#pullReel');
     if (G.pull) {
       if (btn) btn.classList.add('spinning');
       cycAcc += raw;
-      if (cycAcc > 0.055) { cycAcc = 0; cycIdx++; setText(sub, CHARS[PULL_ORDER[cycIdx % PULL_ORDER.length]].name + '…'); }
+      if (cycAcc > 0.055) { cycAcc = 0; cycIdx++; if (reelP) setText(reelP, CHARS[PULL_ORDER[cycIdx % PULL_ORDER.length]].name + '…'); }
+      if (reelP) reelP.classList.remove('hidden');
     } else {
       if (btn) btn.classList.remove('spinning');
-      const def = G.premiumToken > 0 ? '고급 캡슐 버튼이 열렸어요!' : ('10뽑마다 에픽 보장 (' + (10 - G.pity) + '/10)');
-      if (G.guide && G.guide.step === 'pull' && (G.state === 'playing' || G.state === 'paused')) setText(sub, '① 캡슐 뽑기 버튼을 눌러 몬스터를 뽑아요!');
-      else if (G.guide && G.guide.step === 'pair' && (G.state === 'playing' || G.state === 'paused')) setText(sub, '② 빛나는 같은 몬스터 둘을 탭해서 진화!');
-      else setText(sub, def);
+      if (reelP) reelP.classList.add('hidden');
     }
+    // 시작 안내 문구는 버튼이 아니라 보드 위 안내 띠(#guideInfo)에 표시
+    const gi = $('#guideInfo');
+    if (gi) {
+      let gt = '';
+      if (G.guide && (G.state === 'playing' || G.state === 'paused')) {
+        if (G.guide.step === 'pull') gt = '① 캡슐 뽑기 버튼을 눌러 몬스터를 뽑아요!';
+        else if (G.guide.step === 'pair') gt = '② 빛나는 같은 몬스터 둘을 탭해서 진화!';
+      }
+      if (gt) { setText(gi, gt); gi.classList.remove('hidden'); } else gi.classList.add('hidden');
+    }
+    pumpNotices(raw);
     // 운빨 캡슐 릴
     const reel = $('#luckReel');
     if (reel) {
@@ -4816,7 +5197,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   }
   function onDown(e) {
     sfx.unlock();
-    if (!(G.state === 'playing' || (G.state === 'paused' && pausedByPanel))) return;
+    if (G.state !== 'playing') return;
     if (G.selected && G.towers.indexOf(G.selected) < 0) G.selected = null;
     const w = cssToWorld(e);
     ptr.down = true; ptr.id = e.pointerId; ptr.x0 = e.clientX; ptr.y0 = e.clientY; ptr.wx = w.x; ptr.wy = w.y; ptr.moved = false;
@@ -4895,7 +5276,6 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     });
     on('#btnShake', toggleShake);
     on('#btnDex', () => openModal('dex'));
-    on('#btnUpg', () => openModal('upg'));
     on('#btnShop', () => openModal('shop'));
     on('#shClose', deselect);
     on('#shClose2', deselect);
@@ -4911,18 +5291,26 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     if (ov) {
       ov.addEventListener('click', (e) => {
         const b = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
-        if (!b) return;
+        if (!b) {
+          // 10차: 바깥 여백(오버레이 배경) 탭 → 닫기
+          if (e.target === ov) closeByBackdrop();
+          return;
+        }
         if (b.disabled) return;
         const act = b.getAttribute('data-act');
         sfx.unlock();
         if (act === 'start' || act === 'restart') { startGame(); }
+        else if (act === 'toStart') { showStart(); }
+        else if (act === 'mode') { if (selectMode(b.getAttribute('data-mode'))) { renderTop(); } else { renderTop(); } }
         else if (act === 'dex') openModal('dex');
-        else if (act === 'upg') openModal('upg');
         else if (act === 'shop') openModal('shop');
         else if (act === 'pass') openModal('pass');
         else if (act === 'back' || act === 'modalClose') closeModal();
-        else if (act === 'buyUpg') buyUpg(b.getAttribute('data-key'));
-        else if (act === 'combineRecipe') combineFromPanel(b.getAttribute('data-rec'));
+        else if (act === 'combineRecipe') requestCombine(b.getAttribute('data-rec'));
+        else if (act === 'dexMat') { dexMatCid = b.getAttribute('data-cid'); pushScreen('dexmat'); }
+        else if (act === 'mixPick') requestCombine(b.getAttribute('data-rec'));
+        else if (act === 'mixOk') confirmMix();
+        else if (act === 'mixCancel') cancelMix();
         else if (act === 'pickCard') pickCard(+b.getAttribute('data-idx'));
         else if (act === 'rerollCard') rerollCard();
         else if (act === 'claimDaily') claimDailyFree();
@@ -4950,9 +5338,13 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     closeOverlay();
     G.state = 'playing';
     G.wave = 0; G.wavesCleared = 0; G.waveActive = false; G.waveTime = 0; G.plan = []; G.spawnIdx = 0; G.restT = 1.5;
-    G.gold = 90 + 15 * P.gold + (P.starterBought ? 30 : 0);
-    G.lives = 5; G.maxLives = 5; G.kills = 0; G.starGain = 0; G.newBest = false;
-    G.adGoldUsed = 0; G.adCapsuleUsed = 0; G.reviveUsed = 0; G.starBoost = 1; G.clearStarDoubled = 0; G.reviveByAd = 0;
+    G.mode = (P.mode && MODES[P.mode] && modeUnlocked(P.mode)) ? P.mode : 'easy';
+    const md0 = curMode();
+    G.gold = md0.startGold + (P.starterBought ? 30 : 0);
+    G.lives = md0.lives; G.maxLives = md0.lives; G.kills = 0; G.newBest = false;
+    G.modeUnlockedNow = ''; G.modeFirstClear = false;
+    G.adGoldUsed = 0; G.adCapsuleUsed = 0; G.reviveUsed = 0; G.goldBoost = 0; G.reviveByAd = 0;
+    G.notices = []; G.noticeT = 0; G.unlockNoticed = {};
     G.bonus = { atk: 0, range: 0, spd: 0, gold: 0, crit: 0, slow: 0, splash: 0, cost: 0 };
     G.towers = []; G.enemies = []; G.projs = []; G.parts = []; G.pops = []; G.beams = []; G.rings = []; G.pillars = [];
     G.selected = null; G.drag = null;
@@ -5007,12 +5399,14 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
 
   // 디버그/검증용 최소 노출
   window.__mondef = {
-    G, P, K, CHARS, ENEMIES, RECIPES, CARDS, UPG_COST, UPGS, RUN_UPG, IAP_PRODUCTS, BATTLE_PASS, GEM_ITEMS, IAP,
+    G, P, K, CHARS, ENEMIES, RECIPES, CARDS, RUN_UPG, IAP_PRODUCTS, BATTLE_PASS, GEM_ITEMS, IAP,
+    MODES, MODE_ORDER, curMode, modeUnlocked, modeCleared, selectMode, markModeClear, clearKeyOf,
     EIMGS, enemyUri, IMGS, svgUri, ENEMY_ART: (typeof ENEMY_ART !== 'undefined' ? ENEMY_ART : {}),
     wavePlan, towerStats, tierOfChar, hpScale, pathAt, PATH: () => PATH, init, startGame, doPull, doLuck, doCorp, doGolden, bossHintText,
-    summonMyth, combineFromPanel, readyRecipes, findPicks, buyRunUpg, runUpgCost, runUpgLv, permGradeLv, showCutin,
+    summonMyth, combineFromPanel, readyRecipes, findPicks, buyRunUpg, runUpgCost, runUpgLv, showCutin,
     step, draw, updateHUD, findMythReady, mergeTowers, sellTower, moveTower, addTower, pickEmptyCell,
     spawnEnemy, finishPull, resolveLuck, finishRun, openBonusCards, pickCard, rerollCard, updateMythBtn, drawEnemy, onMythBtn,
+    drawEnemyHud, enemyRoleTag, enemyArtBox, TOWER_ART_SCALE, BOSS_ART_MUL, W, H, COLS, ROWS,
     // 밸런스· 넉백 내성·도발·운빨 캡슐·UI 검증용
     applyDamage, KB_CONST: { STEP: KB_RESIST_STEP, DECAY: KB_RESIST_DECAY },
     CORP_CONST: { GOLD: CORP_GOLD, SPD: CORP_SPD, SPAWN: CORP_SPAWN, CD: CORP_CD, DUR: CORP_DUR },
@@ -5020,17 +5414,19 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     startHtml, resultHtml, cardsHtml, heldNeedCount, hiddenReactCount, mergeableSet, toast, beginWave,
     // 소프트 과금 검증용
     claimDailyFree, freeGemAvailable, todayStr, requestAdReward, completeAd, cancelAd, getAdWatch: () => adWatch,
-    openConfirm, confirmOk, confirmCancel, trySpendItem, buySkinGold, toggleSkin, buyUpg,
+    openConfirm, confirmOk, confirmCancel, trySpendItem, buySkinGold, toggleSkin,
     claimPass, passWave, requestReviveGem, reviveGiveUp, doRevive, onDefeat, goldMul, totalPrem, adCountToday,
     openModal, closeModal, showResult, renderTop, getScreenStack: () => screenStack.slice(),
-    dexHtml, upgHtml, recipeNeedsHtml,
+    dexHtml, recipeNeedsHtml, startModeCard: modeCardHtml, dexMatHtml, combineSelectHtml, mixHtml, supersOf, recipeProgress, dexSortList,
+    requestCombine, confirmMix, cancelMix, getPendingMix: () => pendingMix, closeByBackdrop, updateRealtime, queueUnlockNotices, UNLOCK_TEXT, hideToast,
+    isBoardFull: () => G.towers.length >= COLS * ROWS, tileOfWorld, TX, TY, drawTower, drawBoard, drawMergeHint, drawPops, drawProjs, updateMythBtn, updateControls,
     // 공격 모션 검증용
     ANIM_KIND, ANIM_SPEC, towerAnimSpec, towerMotion, startTowerAnim, cancelTowerAnim,
     // 7차 통합: 드래그 스왑 · 흔들림 · 황금 알파 킹 스케일링 · 라운드 개방 · 시작 안내 · 패널 일시정지 · 보내기 확인
     swapTowers, resolveDrop, sellValue, requestSell, toggleShake, updateGuide, selectTower, deselect,
     UNLOCK_ROUND, lockedNow, roundNo, goldenHp, goldenGold,
     GOLDEN: { HP_SCALE: GOLDEN_HP_SCALE, GOLD_DECAY: GOLDEN_GOLD_DECAY, GOLD_BASE: GOLDEN_GOLD_BASE, GOLD_MIN: GOLDEN_GOLD_MIN, MISS_LIVES: GOLDEN_MISS_LIVES },
-    SHAKE_SCALE, SHAKE_DECAY, shakeAmount, isPausedByPanel: () => pausedByPanel,
+    SHAKE_SCALE, SHAKE_DECAY, shakeAmount, isPausedByPanel: () => false,
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
