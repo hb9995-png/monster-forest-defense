@@ -244,7 +244,9 @@ em{
   font-family:"Pretendard",sans-serif;font-size:10px;font-weight:700;color:#5f5546;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
+#bossSub{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2;}
 @media (max-width:400px){
+  #bossSub{font-size:8.5px;}
   .bt{font-size:13.5px;letter-spacing:-0.4px;}
   .btn-ic{width:18px;height:18px;}
   em{font-size:10.5px;padding:1px 5px;}
@@ -274,9 +276,15 @@ em{
 .btn-premium .bt{font-size:15px;}
 
 .sheet{
-  background:#fffdf5;border:3px solid #2b2329;border-radius:20px;box-shadow:0 6px 0 #2b2329;
-  padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:50;
+  width:min(100%,600px);
+  max-height:min(86dvh,calc(100dvh - 24px));overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  background:#fffdf5;border:3px solid #2b2329;border-radius:20px 20px 0 0;
+  box-shadow:0 -6px 24px rgba(43,35,41,.28);
+  padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;
 }
+.sheet > *{flex:0 0 auto;}
 .sh-head{display:flex;align-items:center;gap:10px;}
 .sh-head img{
   width:56px;height:56px;border:3px solid #2b2329;border-radius:14px;background:#f1f8e4;
@@ -638,9 +646,9 @@ em{
           <span class="c-top"><svg class="btn-ic"><use href="#ic-howl"/></svg><span class="bt">야생 도발</span><em id="corpGold">+105G</em></span>
           <small id="corpSub">10초 동안 이동·스폰 2.2배 · +105G</small>
         </button>
-        <button id="btnBoss" class="sticker-btn c-boss" data-lock="3R">
-          <span class="c-top"><svg class="btn-ic"><use href="#ic-paw"/></svg><span class="bt">알파 킹</span><em>도박</em></span>
-          <small id="bossSub">12초 안에 격파 시 +250G·고급 캡슐</small>
+        <button id="btnBoss" class="sticker-btn c-boss" data-lock="3R" title="고위험 도박: 12초 안에 격파하면 +250G·고급 캡슐, 놓치면 목숨 -2">
+          <span class="c-top"><svg class="btn-ic"><use href="#ic-paw"/></svg><span class="bt">알파 킹</span><em id="bossGold">+250G</em></span>
+          <small id="bossSub">이번 체력 168 · 놓치면 목숨 -2</small>
         </button>
       </div>
       <div class="run-upg-bar">
@@ -1116,6 +1124,8 @@ const CHAR_ART = {"intern": "data:image/webp;base64,UklGRqIyAABXRUJQVlA4WAoAAAAQ
     return Math.round((90 + 70 * w + 8 * w * w) * Math.pow(GOLDEN_HP_SCALE, n));
   };
   const goldenGold = (callIndex) => Math.max(GOLDEN_GOLD_MIN, Math.round(GOLDEN_GOLD_BASE * Math.pow(GOLDEN_GOLD_DECAY, Math.max(0, callIndex || 0))));
+  /* 8차: 알파 킹 버튼 보조줄 안내 — 이번 호출 회차의 실제 체력과 놓침 페널티 */
+  const bossHintText = () => '이번 체력 ' + goldenHp(Math.max(0, G.bossCallCount || 0)) + ' · 놓치면 목숨 -' + GOLDEN_MISS_LIVES;
   /* 라운드 단계적 개방 (7차) — 1R 핵심만, 운빨·도발·강화 2R, 황금 알파 킹 3R */
   const UNLOCK_ROUND = { luck: 2, corp: 2, upg: 2, boss: 3 };
   function roundNo() { return Math.max(1, G.wave || 1); }
@@ -3248,13 +3258,18 @@ const CHAR_ART = {"intern": "data:image/webp;base64,UklGRqIyAABXRUJQVlA4WAoAAAAQ
     return t;
   }
 
-  /* ───────── 운빨 캡슐 (40G 고위험 뽑기: 꽝 40% · 70G 35% · 에픽 17% · 전설 8%) ───────── */
+  /* ───────── 운빨 캡슐 (40G 고위험 뽑기: 꽝 44% · 70G 35% · 에픽 17% · 전설 4%) ─────────
+     8차: 전설 8% → 4%로 낮추고, 줄인 4%는 꽝에 더함 (44/35/17/4 = 합 100%) */
   const LUCK_COST = 40;
+  const LUCK_ODDS = { none: 44, gold: 35, epic: 17, legend: 4 };
   function rollLuckOut() {
     const r = Math.random();
-    if (r < 0.40) return { type: 'none', gold: 10 };
-    if (r < 0.75) return { type: 'gold', gold: 70 };
-    if (r < 0.92) return { type: 'char', cid: 'designer' };
+    const c1 = LUCK_ODDS.none / 100;
+    const c2 = (LUCK_ODDS.none + LUCK_ODDS.gold) / 100;
+    const c3 = (LUCK_ODDS.none + LUCK_ODDS.gold + LUCK_ODDS.epic) / 100;
+    if (r < c1) return { type: 'none', gold: 10 };
+    if (r < c2) return { type: 'gold', gold: 70 };
+    if (r < c3) return { type: 'char', cid: 'designer' };
     return { type: 'char', cid: Math.random() < 0.5 ? 'retire' : 'wfh' };
   }
   function doLuck() {
@@ -4507,16 +4522,17 @@ const CHAR_ART = {"intern": "data:image/webp;base64,UklGRqIyAABXRUJQVlA4WAoAAAAQ
     if (corpActive) setText($('#corpSub'), '야생 폭주 중! ' + Math.max(0, G.corpUntil - G.time).toFixed(1) + '초');
     else if (G.corpCd > 0) setText($('#corpSub'), '재사용까지 ' + Math.ceil(G.corpCd) + '초');
     else setText($('#corpSub'), '10초 동안 이동·스폰 ' + CORP_SPD + '배 · +' + CORP_GOLD + 'G');
-    // 황금 알파 킹 부르기
+    // 황금 알파 킹 부르기 (8차: 보조줄에 이번 체력·놓치면 목숨 -2 항상 표시)
     const bossBtn = $('#btnBoss');
     const goldenAlive = G.enemies.some((e) => e.isGolden && !e.dead);
     if (bossBtn) {
       bossBtn.classList.toggle('locked', bossLock);
       bossBtn.classList.toggle('disabled', bossLock || goldenAlive || G.bossCallCd > 0);
     }
-    if (goldenAlive) setText($('#bossSub'), '황금 알파 킹 출현 중! 12초 안에!');
-    else if (G.bossCallCd > 0) setText($('#bossSub'), '재소환까지 ' + Math.ceil(G.bossCallCd) + '초');
-    else setText($('#bossSub'), '12초 안에 격파 시 +' + goldenGold(G.bossCallCount || 0) + 'G·고급 캡슐');
+    setText($('#bossGold'), '+' + goldenGold(G.bossCallCount || 0) + 'G');
+    if (goldenAlive) setText($('#bossSub'), '황금 알파 킹 출현 중! 12초 안에! · 놓치면 목숨 -' + GOLDEN_MISS_LIVES);
+    else if (G.bossCallCd > 0) setText($('#bossSub'), '재소환까지 ' + Math.ceil(G.bossCallCd) + '초 · 놓치면 목숨 -' + GOLDEN_MISS_LIVES);
+    else setText($('#bossSub'), bossHintText());
     // 야생 도발 연출
     const glow = $('#corpGlow');
     if (glow) glow.classList.toggle('hidden', !corpActive);
@@ -4829,14 +4845,14 @@ const CHAR_ART = {"intern": "data:image/webp;base64,UklGRqIyAABXRUJQVlA4WAoAAAAQ
   // 디버그/검증용 최소 노출
   window.__mondef = {
     G, P, K, CHARS, ENEMIES, RECIPES, CARDS, UPG_COST, UPGS, RUN_UPG, IAP_PRODUCTS, BATTLE_PASS, GEM_ITEMS, IAP,
-    wavePlan, towerStats, tierOfChar, hpScale, pathAt, PATH: () => PATH, init, startGame, doPull, doLuck, doCorp, doGolden,
+    wavePlan, towerStats, tierOfChar, hpScale, pathAt, PATH: () => PATH, init, startGame, doPull, doLuck, doCorp, doGolden, bossHintText,
     summonMyth, combineFromPanel, readyRecipes, findPicks, buyRunUpg, runUpgCost, runUpgLv, permGradeLv, showCutin,
     step, draw, updateHUD, findMythReady, mergeTowers, sellTower, moveTower, addTower, pickEmptyCell,
     spawnEnemy, finishPull, resolveLuck, finishRun, openBonusCards, pickCard, rerollCard, updateMythBtn, drawEnemy, onMythBtn,
     // 밸런스· 넉백 내성·도발·운빨 캡슐·UI 검증용
     applyDamage, KB_CONST: { STEP: KB_RESIST_STEP, DECAY: KB_RESIST_DECAY },
     CORP_CONST: { GOLD: CORP_GOLD, SPD: CORP_SPD, SPAWN: CORP_SPAWN, CD: CORP_CD, DUR: CORP_DUR },
-    LUCK_COST, rollLuckOut, WAVE_SPEED_STEP, hpScaleConst: { LIN: WAVE_HP_LIN, QUAD: WAVE_HP_QUAD, CUBE: WAVE_HP_CUBE },
+    LUCK_COST, LUCK_ODDS, rollLuckOut, WAVE_SPEED_STEP, hpScaleConst: { LIN: WAVE_HP_LIN, QUAD: WAVE_HP_QUAD, CUBE: WAVE_HP_CUBE },
     startHtml, resultHtml, cardsHtml, heldNeedCount, hiddenReactCount, mergeableSet, toast, beginWave,
     // 소프트 과금 검증용
     claimDailyFree, freeGemAvailable, todayStr, requestAdReward, completeAd, cancelAd, getAdWatch: () => adWatch,
