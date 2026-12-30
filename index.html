@@ -529,10 +529,6 @@ em{
 .ad-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#ffd24d,#7fe3c0);}
 .ad-sub{font-size:11.5px;font-weight:700;color:#6c6250;margin:0;}
 .revive-hint{font-size:11px;font-weight:700;color:#7b6f5c;margin:6px 0 2px;}
-.nudge-banner{display:flex;align-items:center;gap:8px;background:#fff3b8;border:2.5px solid #2b2329;border-radius:14px;padding:7px 9px;margin-top:8px;text-align:left;}
-.nudge-banner > div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
-.nudge-banner b{font-family:"Jua",sans-serif;font-size:13px;}
-.nudge-banner span{font-size:10px;font-weight:700;color:#5d5446;line-height:1.3;}
 .win-pass{background:#f4fbf6;border:2.5px solid #2b2329;border-radius:14px;padding:8px 10px;margin-top:8px;display:flex;flex-direction:column;gap:4px;align-items:center;}
 .win-pass.open{background:#fff3d6;}
 .win-pass-h{font-family:"Jua",sans-serif;font-size:13.5px;}
@@ -563,9 +559,27 @@ em{
 .sticker-btn.full{filter:grayscale(.8);opacity:.5;}
 .sticker-btn.full .bt::after{content:" · 꽉 참";}
 
-/* ───────── 10차: 조합 도감 컴팩트 ───────── */
-.overlay.dex-ov{padding:8px 8px calc(8px + env(safe-area-inset-bottom));}
-.ov-card.dex-card-wrap{padding:10px;border-radius:18px;box-shadow:0 5px 0 #2b2329;}
+/* ───────── 10차: 조합 도감 컴팩트 · 11차: 모달 70dvh · 상단 고정 헤더/X · 안쪽만 스크롤 ───────── */
+.overlay.dex-ov{padding:15px 12px calc(15px + env(safe-area-inset-bottom));}
+.ov-card.dex-card-wrap, .ov-card.tall-card{
+  display:flex;flex-direction:column;overflow:hidden;padding:0;
+  width:min(100%,430px);max-height:70vh;max-height:70dvh;
+}
+.ov-card.dex-card-wrap{border-radius:18px;box-shadow:0 5px 0 #2b2329;}
+.dex-card-wrap > .dex-modal, .tall-card > .modal, .tall-card > .shop, .tall-card > .bp{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;max-height:100%;}
+.dex-card-wrap > .ov-msg, .tall-card > .ov-msg{flex:0 0 auto;margin:8px 12px 0;}
+.modal-top.modal-sticky{
+  flex:0 0 auto;position:sticky;top:0;z-index:4;margin:0;padding:10px 12px 8px;
+  background:#fffdf5;border-bottom:2px dashed rgba(43,35,41,.22);gap:6px;
+}
+.modal-top.modal-sticky h3{flex:1 1 auto;min-width:0;}
+.modal-x{width:38px;height:38px;min-width:38px;border-radius:12px;background:#fff3b8;box-shadow:0 2px 0 #2b2329;}
+.modal-x .ic{width:20px;height:20px;}
+.modal-scroll{
+  flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:8px 12px calc(12px + env(safe-area-inset-bottom));
+}
+.dex-card-wrap .modal-scroll{padding:6px 10px calc(10px + env(safe-area-inset-bottom));}
 .dex-card-wrap .modal-top h3{font-size:18px;}
 .dex-card-wrap .modal-sub{font-size:10.5px;margin:2px 0 6px;line-height:1.3;}
 .dex-card-wrap .dex-sec{font-size:12.5px;margin:4px 2px 4px;}
@@ -832,7 +846,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     dexBlaze: 'mondef_dex_blaze', dexThunderlord: 'mondef_dex_thunderlord',
     hidPhoenix: 'mondef_hidden_phoenix', hidKraken: 'mondef_hidden_kraken', hidColossus: 'mondef_hidden_colossus',
     // ── 소프트 과금(상점·패스·광고·스킨) 저장 키 ──
-    gem: 'mondef_gem', starterBought: 'mondef_starter_bought', removeAd: 'mondef_remove_ad',
+    gem: 'mondef_gem', removeAd: 'mondef_remove_ad',
     passVip: 'mondef_pass_vip',
     passFree5: 'mondef_pass_free_5', passFree10: 'mondef_pass_free_10', passFree15: 'mondef_pass_free_15', passFree20: 'mondef_pass_free_20',
     passVip5: 'mondef_pass_vip_5', passVip10: 'mondef_pass_vip_10', passVip15: 'mondef_pass_vip_15', passVip20: 'mondef_pass_vip_20',
@@ -851,7 +865,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     hidCosmos: 0, hidForest: 0, hidTwin: 0,
     dexLotus: 0, dexThundershark: 0, dexSteelleopard: 0, dexMossgolem: 0, dexBlaze: 0, dexThunderlord: 0,
     hidPhoenix: 0, hidKraken: 0, hidColossus: 0,
-    gem: 0, starterBought: 0, removeAd: 0, passVip: 0, skinGold: 0, skinGoldOn: 0, premCaps: 0, reroll: 0,
+    gem: 0, removeAd: 0, passVip: 0, skinGold: 0, skinGoldOn: 0, premCaps: 0, reroll: 0,
     adWatchCount: 0, adDay: '', lastFreeGem: '',
     passFree: [0, 0, 0, 0], passVipClaim: [0, 0, 0, 0],
   };
@@ -885,7 +899,6 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     P.mute = +store.get(K.mute, 0) ? 1 : 0;
     P.shakeOn = +store.get(K.shake, 1) ? 1 : 0;
     P.gem = Math.max(0, Math.floor(+store.get(K.gem, 0) || 0));
-    P.starterBought = +store.get(K.starterBought, 0) ? 1 : 0;
     P.removeAd = +store.get(K.removeAd, 0) ? 1 : 0;
     P.passVip = +store.get(K.passVip, 0) ? 1 : 0;
     P.skinGold = +store.get(K.skinGold, 0) ? 1 : 0;
@@ -913,16 +926,16 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   const MODES = {
     easy: { id: 'easy', name: '초보모드', short: '초보', icon: '🌱', color: '#8fe7cf',
       desc: '적이 약하고 목숨 6개! 보스도 부드러워 부담 없이 즐겨요',
-      hp: 1.25, boss: 1.10, speed: 0.90, gold: 1.20, lives: 6, startGold: 110 },
+      hp: 0.90, boss: 0.30, speed: 0.80, gold: 1.20, lives: 6, startGold: 110 },
     normal: { id: 'normal', name: '중급모드', short: '중급', icon: '🍀', color: '#ffd873',
       desc: '기본 난이도 — 조합을 적극 활용하면 승산이 커져요',
-      hp: 2.70, boss: 2.60, speed: 1.00, gold: 1.00, lives: 5, startGold: 90 },
+      hp: 2.70, boss: 0.80, speed: 1.00, gold: 1.00, lives: 5, startGold: 90 },
     hard: { id: 'hard', name: '고수모드', short: '고수', icon: '🔥', color: '#ff9e8f',
       desc: '적 체력·보스가 확 오릅니다 — 조합과 운용이 핵심',
-      hp: 4.90, boss: 5.30, speed: 1.15, gold: 1.00, lives: 4, startGold: 90 },
+      hp: 3.80, boss: 0.90, speed: 1.15, gold: 1.00, lives: 4, startGold: 90 },
     hell: { id: 'hell', name: '헬모드', short: '헬', icon: '💀', color: '#b39dff',
       desc: '거대 보스와 몰려오는 적 떼 — 숙련자용 최고 난도',
-      hp: 5.30, boss: 6.00, speed: 1.18, gold: 1.00, lives: 4, startGold: 90 },
+      hp: 5.40, boss: 1.20, speed: 1.18, gold: 1.00, lives: 4, startGold: 90 },
   };
   const clearKeyOf = (id) => 'clear' + id.charAt(0).toUpperCase() + id.slice(1);
   function curMode() { return MODES[G.mode] || MODES[P.mode] || MODES.normal; }
@@ -983,12 +996,9 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   function totalPrem() { return G.premiumToken + P.premCaps; }
   function goldMul() { return (1 + G.bonus.gold + (P.removeAd ? 0.10 : 0) + (G.goldBoost ? 0.25 : 0)) * curMode().gold; }
 
-  /* 체험 결제(모의 IAP) 카탈로그 — 실제 스토어 SKU 로 교체 가능 */
+  /* 체험 결제(모의 IAP) 카탈로그 — 실제 스토어 SKU 로 교체 가능
+     11차: 패배 결과 화면의 유료 유도 배너와 시작 골드 보너스 영구 혜택 상품은 완전히 삭제 */
   const IAP_PRODUCTS = [
-    { sku: 'starter_pack', name: '초보자 스타터팩', price: 1900, priceLabel: '₩1,900', badge: '1회 한정 · 추천', best: true, once: true,
-      desc: '💎 120 + 고급 캡슐 2장 + 시작 골드 +30 (영구)',
-      owned: () => P.starterBought === 1,
-      grant() { P.starterBought = 1; store.set(K.starterBought, 1); addGems(120); grantPremium(2); } },
     { sku: 'remove_ad', name: '광고 제거 패스', price: 3900, priceLabel: '₩3,900', badge: '영구 · 가성비', once: true,
       desc: '보상형 광고 버튼이 즉시 무료 수령으로 전환! + 골드 획득 +10%',
       owned: () => P.removeAd === 1,
@@ -1353,8 +1363,19 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   const hpScale = (n) => { const k = Math.max(0, Math.max(1, n) - 1); return 1 + WAVE_HP_LIN * k + WAVE_HP_QUAD * k * k + WAVE_HP_CUBE * k * k * k; };
   /* ───────── 넉백 내성 (연속 넉백 감쇠 → 면역으로 무한 밀림 방지) ─────────
      · 넉백을 맞을 때마다 내성 +0.5 (최대 1 = 밀리지 않음)
-     · 시간이 지나면 초당 0.8씩 줄어 다시 밀려나기 시작 */
+     · 시간이 지나면 초당 0.35씩 줄어 다시 밀려나기 시작
+     · 11차: 보스(웨이브 보스 + 황금 알파 킹)는 종류를 불문하고 넉백을 아예 받지 않는다 */
   const KB_RESIST_STEP = 0.5, KB_RESIST_DECAY = 0.35;
+  /* ───────── 11차: 슬로우 이동속도 하한 · 120초 초과 라운드 가속(광폭화) ─────────
+     · 슬로우가 겹쳐도 기본 속도의 40% 밑으로는 느려지지 않는다
+     · 한 라운드가 120초를 넘으면 10초마다 이동속도 ×1.22 (최대 ×4.0) → 보스가 묶여도 라운드가 반드시 끝난다 */
+  const SLOW_FLOOR = 0.40;
+  const RAGE_START = 120, RAGE_STEP = 10, RAGE_GROW = 1.22, RAGE_MAX = 4.0;
+  const rageMul = (waveTime) => {
+    const over = (waveTime || 0) - RAGE_START;
+    if (over <= 0) return 1;
+    return Math.min(RAGE_MAX, Math.pow(RAGE_GROW, Math.floor(over / RAGE_STEP) + 1));
+  };
   /* ───────── 황금 알파 킹 반복 호출 스케일링 (7차) ─────────
      · 부를 때마다(판 내 호출 횟수 n) 체력 ×1.38^n, 처치 골드 250 → ×0.78^n (최소 60G)
      · 놓쳤을 때 목숨 차감 -3 → -2 (초보 함정 완화) */
@@ -3092,9 +3113,13 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       e.slowAmt = Math.max(e.slowAmt, o.slow);
     }
     if (o.knock) {
-      const eff = o.knock * (e.isBoss ? 0.55 : 1) * Math.max(0, 1 - (e.kbResist || 0));
-      if (eff > 0.004) e.dist = Math.max(PATH.START, e.dist - eff);
-      e.kbResist = Math.min(1, (e.kbResist || 0) + KB_RESIST_STEP);
+      if (e.isBoss) {
+        e.kbResist = 1;   // 11차: 보스는 넉백 완전 면역(밀리지 않음)
+      } else {
+        const eff = o.knock * Math.max(0, 1 - (e.kbResist || 0));
+        if (eff > 0.004) e.dist = Math.max(PATH.START, e.dist - eff);
+        e.kbResist = Math.min(1, (e.kbResist || 0) + KB_RESIST_STEP);
+      }
     }
     G.pops.push({ x: e.x + rnd(-0.08, 0.08), y: e.y - e.r - 0.05, vy: -1.25, text: (o.crit ? '★' : '') + dmg, crit: !!o.crit, life: 0.7, max: 0.7 });
     if (o.crit) { G.shake = Math.max(G.shake, 0.12); sfx.crit(); } else sfx.hit();
@@ -3379,7 +3404,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     return e;
   }
   function beginWave(n) {
-    G.wave = n; G.waveActive = true; G.waveTime = 0; G.spawnIdx = 0;
+    G.wave = n; G.waveActive = true; G.waveTime = 0; G.spawnIdx = 0; G.rageAnnounced = 0;
     G.plan = wavePlan(n);
     const bossKind = BOSS_BY_WAVE[n];
     if (bossKind) showBanner('라운드 ' + n + ' · ' + ENEMIES[bossKind].name + ' 등장!', 'bad', 2.0);
@@ -3445,11 +3470,13 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   }
   function updateEnemies(dt) {
     const corp = G.time < G.corpUntil;
+    const rage = rageMul(G.waveTime);   // 11차: 120초 초과 라운드 광폭화(이동속도 가속)
     for (const e of G.enemies) {
       if (e.dead) continue;
       if (e.slowT > 0) { e.slowT -= dt; if (e.slowT <= 0) { e.slowT = 0; e.slowAmt = 0; } }
       if (e.kbResist > 0) e.kbResist = Math.max(0, e.kbResist - KB_RESIST_DECAY * dt);
-      const sp = e.baseSpeed * (1 - e.slowAmt) * (corp ? CORP_SPD : 1);
+      const slowMul = Math.max(SLOW_FLOOR, 1 - e.slowAmt);   // 11차: 슬로우 하한(최소 40% 속도)
+      const sp = e.baseSpeed * slowMul * (corp ? CORP_SPD : 1) * rage;
       e.dist += sp * dt;
       if (e.isGolden) {
         e.timer -= dt;
@@ -3561,6 +3588,10 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     }
     if (G.waveActive) {
       G.waveTime += dt * (corp ? CORP_SPAWN : 1);
+      if (G.waveTime > RAGE_START && !G.rageAnnounced) {
+        G.rageAnnounced = 1;
+        showBanner('⏱️ 라운드 2분 초과! 몬스터가 광폭화해요!', 'bad', 2.0);
+      }
       while (G.spawnIdx < G.plan.length && G.plan[G.spawnIdx].t <= G.waveTime) {
         const ev = G.plan[G.spawnIdx++];
         spawnEnemy(ev.kind, G.wave);
@@ -4202,7 +4233,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     if (!ov) return;
     ov.innerHTML = '<div class="ov-card' + (cardCls ? ' ' + cardCls : '') + '">' + html + '</div>';
     ov.classList.remove('hidden');
-    if (ov.classList.toggle) ov.classList.toggle('dex-ov', cardCls === 'dex-card-wrap');
+    if (ov.classList.toggle) ov.classList.toggle('dex-ov', cardCls === 'dex-card-wrap' || cardCls === 'tall-card');
   }
   function closeOverlay() {
     const ov = $('#overlay');
@@ -4242,8 +4273,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     if (id === 'start') html = startHtml();
     else if (id === 'result') html = resultHtml(G.state === 'win');
     else if (id === 'revive') html = reviveHtml();
-    else if (id === 'shop') html = shopHtml();
-    else if (id === 'pass') html = passHtml();
+    else if (id === 'shop') { html = shopHtml(); cls = 'tall-card'; }
+    else if (id === 'pass') { html = passHtml(); cls = 'tall-card'; }
     else if (id === 'dex') { html = dexHtml(); cls = 'dex-card-wrap'; }
     else if (id === 'dexmat') { html = dexMatHtml(dexMatCid); cls = 'dex-card-wrap'; }
     else if (id === 'combine') { html = combineSelectHtml(); cls = 'dex-card-wrap'; }
@@ -4570,9 +4601,6 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
         '<div class="win-pass-h">' + (vipOwned ? '🎟️ 프리미엄 배틀패스 보상이 열렸어요!' : '🔒 프리미엄 배틀패스 보상 미리보기') + '</div>' +
         '<div class="win-pass-r">💎 60 · 고급 캡슐 2장 · 💎 120 · 황금 오라 스킨</div>' +
         '<button class="shop-buy' + (vipOwned ? ' gold' : '') + '" data-act="pass">배틀패스 보기</button></div>';
-    } else if (!P.starterBought) {
-      extra += '<div class="nudge-banner"><div><b>💡 초보자 스타터팩 ₩1,900 (1회 한정)</b><span>💎120 + 고급 캡슐 2장 + 시작 골드 +30</span></div>' +
-        '<button class="shop-buy gold" data-act="buySku" data-sku="starter_pack">보기</button></div>';
     }
     const bestBlock = '<div class="best-big' + (G.newBest ? ' new' : '') + '">' +
       (G.newBest ? '★ 최고 기록 갱신! ' : '최고 라운드 기록 ') + '<b>' + P.best + '</b>/20</div>';
@@ -4609,7 +4637,6 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       '<div class="res-btns"><button class="sticker-btn btn-gold big" data-act="reviveAd">' + adTxt + '</button></div>' +
       '<div class="res-btns"><button class="sticker-btn btn-mint" data-act="reviveGem">💎 30으로 부활 (목숨 +3)' + (gemOk ? '' : ' · 별보석 부족') + '</button></div>' +
       '<p class="revive-hint">부활하면 목숨 +3과 함께 몬스터들이 뒤로 밀려나요! (1판 1회)</p>' +
-      (P.starterBought ? '' : '<div class="nudge-banner"><div><b>💡 초보자 스타터팩 ₩1,900 (1회 한정)</b><span>💎120 + 고급 캡슐 2장 + 시작 골드 +30</span></div><button class="shop-buy gold" data-act="buySku" data-sku="starter_pack">보기</button></div>') +
       '<div class="res-btns two"><button class="sticker-btn" data-act="reviveGiveUp">포기하고 결과 보기</button><button class="sticker-btn" data-act="shop">🛒 상점</button></div>' +
     '</div>';
   }
@@ -4637,7 +4664,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const p = (sku) => IAP_PRODUCTS.find((x) => x.sku === sku);
     const prem = totalPrem();
     let h = '<div class="shop">';
-    h += '<div class="modal-top"><h3>🛒 숲 상점</h3><div class="gem-chip"><svg class="ic"><use href="#ic-gem"/></svg><b>' + fmtNum(P.gem) + '</b></div></div>';
+    h += modalTop('🛒 숲 상점', '<div class="gem-chip"><svg class="ic"><use href="#ic-gem"/></svg><b>' + fmtNum(P.gem) + '</b></div>');
+    h += '<div class="modal-scroll shop-scroll">';
     h += '<p class="modal-sub" style="margin:0 0 2px">무과금으로도 20라운드 완주 가능! 상점 상품은 플레이를 더 편하게 해 주는 보너스예요.</p>';
     h += '<button class="daily-gift' + (daily ? '' : ' done') + '" data-act="claimDaily"' + (daily ? '' : ' disabled') + '>' +
       (daily ? '🎁 오늘의 무료 별보석 <b>+' + DAILY_FREE_GEM + '</b> 받기' : '✅ 오늘의 무료 별보석 받음 · 내일 또 +' + DAILY_FREE_GEM) + '</button>';
@@ -4667,11 +4695,12 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     }
 
     h += '<div class="shop-sec"><b>추천 상품</b><span>체험 결제 (데모)</span></div>';
-    h += prodCard(p('starter_pack')) + prodCard(p('remove_ad')) + prodCard(p('battle_pass'));
+    h += prodCard(p('remove_ad')) + prodCard(p('battle_pass'));
     h += '<div class="shop-sec"><b>별보석 묶음</b><span>체험 결제 (데모)</span></div>';
     h += prodCard(p('gem_60')) + prodCard(p('gem_330')) + prodCard(p('gem_750'));
     h += '<p class="demo-note">' + DEMO_NOTE + '</p>';
     h += '<button class="sticker-btn" data-act="back">닫기</button>';
+    h += '</div>';
     h += '</div>';
     return h;
   }
@@ -4679,7 +4708,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   function passHtml() {
     const pw = passWave();
     let h = '<div class="bp">';
-    h += '<div class="modal-top"><h3>🎟️ 배틀패스</h3><div class="bp-prog">최고 웨이브 <b>' + pw + '</b>/20</div></div>';
+    h += modalTop('🎟️ 배틀패스', '<div class="bp-prog">최고 웨이브 <b>' + pw + '</b>/20</div>');
+    h += '<div class="modal-scroll bp-scroll">';
     h += '<p class="modal-sub">웨이브를 달성하면 <b>무료 트랙</b> 보상을 받을 수 있어요. 프리미엄 배틀패스를 켜면 <b>아래 트랙</b> 보상까지 열려요!</p>';
     if (!P.passVip) {
       h += prodCard(IAP_PRODUCTS.find((x) => x.sku === 'battle_pass'));
@@ -4705,6 +4735,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     });
     h += '</div>';
     h += '<button class="sticker-btn" data-act="back">닫기</button>';
+    h += '</div>';
     h += '</div>';
     return h;
   }
@@ -4757,6 +4788,11 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       if (pa.have !== pb.have) return pb.have - pa.have;
       return idx[a.id] - idx[b.id];
     });
+  }
+  /* 11차: 모달 공통 상단 고정 헤더 — 제목 + (선택) 카운터 칩 + 항상 보이는 닫기 X */
+  function modalTop(title, right) {
+    return '<div class="modal-top modal-sticky"><h3>' + title + '</h3>' + (right || '') +
+      '<button class="icon-btn modal-x" data-act="modalClose" aria-label="닫기"><svg class="ic"><use href="#ic-x"/></svg></button></div>';
   }
   function dexHtml() {
     const inRun = (G.state === 'playing' || G.state === 'paused');
@@ -4822,10 +4858,12 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
         '<div class="dex-list">' + hidden.map(cardHtml).join('') + '</div>';
     }
     return '<div class="modal dex-modal">' +
-      '<div class="modal-top"><h3>조합 도감</h3><div class="dex-count">' + totalFound + ' / ' + RECIPES.length + '</div></div>' +
+      modalTop('조합 도감', '<div class="dex-count">' + totalFound + ' / ' + RECIPES.length + '</div>') +
+      '<div class="modal-scroll dex-scroll">' +
       '<p class="modal-sub">재료가 모이면 화면 아래 <b>조합</b> 버튼이 반짝여요! 여기서 <b>조합하기</b>를 바로 눌러도 돼요.</p>' +
       body +
       '<button class="sticker-btn" data-act="modalClose">닫기</button>' +
+      '</div>' +
     '</div>';
   }
 
@@ -4861,10 +4899,12 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
         tag + '</div>';
     }).join('');
     return '<div class="modal dexmat-modal">' +
-      '<div class="modal-top"><h3>' + c.short + '의 상위 조합</h3><div class="dex-count">' + list.length + '종</div></div>' +
+      modalTop(c.short + '의 상위 조합', '<div class="dex-count">' + list.length + '종</div>') +
+      '<div class="modal-scroll dex-scroll">' +
       '<p class="modal-sub">이 몬스터를 <b>아끼면</b> 갈 수 있는 다음 조합이에요. 히든 조합은 발견 전까지 <b>???</b>로만 보여요.</p>' +
       '<div class="dexmat-list">' + (rows || '<p class="sh-hint">이 재료로 만드는 상위 조합은 없어요.</p>') + '</div>' +
       '<button class="sticker-btn" data-act="back">← 도감으로</button>' +
+      '</div>' +
     '</div>';
   }
 
@@ -4881,10 +4921,12 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
         '<span class="mi-go">고르기 →</span></button>';
     }).join('');
     return '<div class="modal combine-modal">' +
-      '<div class="modal-top"><h3>어떤 조합을 할까요?</h3><div class="dex-count">' + all.length + '종 가능</div></div>' +
+      modalTop('어떤 조합을 할까요?', '<div class="dex-count">' + all.length + '종 가능</div>') +
+      '<div class="modal-scroll dex-scroll">' +
       '<p class="modal-sub">가능한 조합이 여러 개예요! 합칠 <b>조합을 고르면</b> 재료·결과를 미리 보여주는 확인 창이 떠요.</p>' +
       '<div class="mix-list">' + items + '</div>' +
       '<button class="sticker-btn" data-act="modalClose">닫기</button>' +
+      '</div>' +
     '</div>';
   }
 
@@ -5340,7 +5382,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     G.wave = 0; G.wavesCleared = 0; G.waveActive = false; G.waveTime = 0; G.plan = []; G.spawnIdx = 0; G.restT = 1.5;
     G.mode = (P.mode && MODES[P.mode] && modeUnlocked(P.mode)) ? P.mode : 'easy';
     const md0 = curMode();
-    G.gold = md0.startGold + (P.starterBought ? 30 : 0);
+    G.gold = md0.startGold;
     G.lives = md0.lives; G.maxLives = md0.lives; G.kills = 0; G.newBest = false;
     G.modeUnlockedNow = ''; G.modeFirstClear = false;
     G.adGoldUsed = 0; G.adCapsuleUsed = 0; G.reviveUsed = 0; G.goldBoost = 0; G.reviveByAd = 0;
@@ -5409,9 +5451,10 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     drawEnemyHud, enemyRoleTag, enemyArtBox, TOWER_ART_SCALE, BOSS_ART_MUL, W, H, COLS, ROWS,
     // 밸런스· 넉백 내성·도발·운빨 캡슐·UI 검증용
     applyDamage, KB_CONST: { STEP: KB_RESIST_STEP, DECAY: KB_RESIST_DECAY },
+    SLOW_FLOOR, RAGE: { START: RAGE_START, STEP: RAGE_STEP, GROW: RAGE_GROW, MAX: RAGE_MAX }, rageMul,
     CORP_CONST: { GOLD: CORP_GOLD, SPD: CORP_SPD, SPAWN: CORP_SPAWN, CD: CORP_CD, DUR: CORP_DUR },
     LUCK_COST, LUCK_ODDS, rollLuckOut, WAVE_SPEED_STEP, hpScaleConst: { LIN: WAVE_HP_LIN, QUAD: WAVE_HP_QUAD, CUBE: WAVE_HP_CUBE },
-    startHtml, resultHtml, cardsHtml, heldNeedCount, hiddenReactCount, mergeableSet, toast, beginWave,
+    startHtml, resultHtml, cardsHtml, reviveHtml, shopHtml, passHtml, heldNeedCount, hiddenReactCount, mergeableSet, toast, beginWave,
     // 소프트 과금 검증용
     claimDailyFree, freeGemAvailable, todayStr, requestAdReward, completeAd, cancelAd, getAdWatch: () => adWatch,
     openConfirm, confirmOk, confirmCancel, trySpendItem, buySkinGold, toggleSkin,
