@@ -324,7 +324,7 @@ em{
 .overlay{
   position:fixed;inset:0;z-index:60;background:rgba(43,35,41,.55);display:flex;align-items:center;
   justify-content:center;padding:14px 14px calc(14px + env(safe-area-inset-bottom));overflow:auto;
-  -webkit-overflow-scrolling:touch;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y;
 }
 .ov-card{
   width:min(100%,430px);background:#fffdf5;border:3px solid #2b2329;border-radius:24px;
@@ -529,10 +529,6 @@ em{
 .ad-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#ffd24d,#7fe3c0);}
 .ad-sub{font-size:11.5px;font-weight:700;color:#6c6250;margin:0;}
 .revive-hint{font-size:11px;font-weight:700;color:#7b6f5c;margin:6px 0 2px;}
-.win-pass{background:#f4fbf6;border:2.5px solid #2b2329;border-radius:14px;padding:8px 10px;margin-top:8px;display:flex;flex-direction:column;gap:4px;align-items:center;}
-.win-pass.open{background:#fff3d6;}
-.win-pass-h{font-family:"Jua",sans-serif;font-size:13.5px;}
-.win-pass-r{font-size:11px;font-weight:800;color:#6c6250;}
 
 /* ───────── 10차: 난이도 4단계 모드 선택 ───────── */
 .mode-select{margin:4px 0 8px;background:#f2f8e6;border:2.5px solid #2b2329;border-radius:16px;padding:7px 7px 6px;box-shadow:0 3px 0 #2b2329;}
@@ -566,7 +562,7 @@ em{
   width:min(100%,430px);max-height:70vh;max-height:70dvh;
 }
 .ov-card.dex-card-wrap{border-radius:18px;box-shadow:0 5px 0 #2b2329;}
-.dex-card-wrap > .dex-modal, .tall-card > .modal, .tall-card > .shop, .tall-card > .bp{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;max-height:100%;}
+.dex-card-wrap > .dex-modal, .tall-card > .modal, .tall-card > .shop, .tall-card > .bp{display:flex;flex-direction:column;flex:1 1 0;min-height:0;max-height:100%;overflow:hidden;}
 .dex-card-wrap > .ov-msg, .tall-card > .ov-msg{flex:0 0 auto;margin:8px 12px 0;}
 .modal-top.modal-sticky{
   flex:0 0 auto;position:sticky;top:0;z-index:4;margin:0;padding:10px 12px 8px;
@@ -575,11 +571,20 @@ em{
 .modal-top.modal-sticky h3{flex:1 1 auto;min-width:0;}
 .modal-x{width:38px;height:38px;min-width:38px;border-radius:12px;background:#fff3b8;box-shadow:0 2px 0 #2b2329;}
 .modal-x .ic{width:20px;height:20px;}
+/* 13차: 조합 도감·선택·상점·패스 본문 스크롤 보강
+   · flex:1 1 0 + min-height:0 으로 남은 높이만 차지하고 본문만 세로 스크롤
+   · touch-action:pan-y (모바일 터치 세로 드래그 허용) · 스크롤바를 보이게 해서 더 내려갈 수 있음을 표시 */
 .modal-scroll{
-  flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-  padding:8px 12px calc(12px + env(safe-area-inset-bottom));
+  flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:rgba(43,35,41,.58) rgba(43,35,41,.10);
+  padding:8px 12px calc(18px + env(safe-area-inset-bottom));
 }
-.dex-card-wrap .modal-scroll{padding:6px 10px calc(10px + env(safe-area-inset-bottom));}
+.modal-scroll::-webkit-scrollbar{width:8px;height:8px;}
+.modal-scroll::-webkit-scrollbar-track{background:rgba(43,35,41,.10);border-radius:99px;}
+.modal-scroll::-webkit-scrollbar-thumb{background:rgba(43,35,41,.58);border-radius:99px;border:2px solid #fffdf5;}
+.modal-scroll::-webkit-scrollbar-thumb:active{background:#2b2329;}
+.dex-card-wrap .modal-scroll{padding:6px 10px calc(20px + env(safe-area-inset-bottom));}
 .dex-card-wrap .modal-top h3{font-size:18px;}
 .dex-card-wrap .modal-sub{font-size:10.5px;margin:2px 0 6px;line-height:1.3;}
 .dex-card-wrap .dex-sec{font-size:12.5px;margin:4px 2px 4px;}
@@ -636,6 +641,39 @@ em{
 .dexmat-row.locked .dm-t span{color:#c4b6e0;}
 .dexmat-row .dm-tag{font-family:"Jua",sans-serif;font-size:10px;border:2px solid #2b2329;border-radius:99px;padding:1px 7px;background:#8fe7cf;white-space:nowrap;}
 .dexmat-row .dm-tag.no{background:#f0ece2;color:#8a7f6c;}
+
+/* ───────── 13차: 360×640 컴팩트 모드 ─────────
+   뷰포트 높이가 낮을 때(max-height:700px) 보스 바·조합 버튼·고급 캡슐 줄이 뜨면 #app.compact 가 붙어
+   #bottom(뽑기·도박·강화 버튼)의 패딩·최소높이·간격과 보스 바 높이를 줄여 #stage 높이를 더 확보한다.
+   (클래스: #app.has-boss · #app.has-combo · #app.has-premium → 셋 중 하나라도 있으면 #app.compact) */
+@media (max-height:700px){
+  #app.compact #bossbar{margin:1px 10px 2px;padding:2px 8px;border-width:2px;border-radius:11px;box-shadow:0 2px 0 #2b2329;}
+  #app.compact #bossbar .ic{width:15px;height:15px;}
+  #app.compact #bossName,#app.compact #bossHp,#app.compact #bossTimer{font-size:11px;line-height:1.1;}
+  #app.compact .boss-track{height:10px;border-width:1.5px;}
+  #app.compact #bottom{padding-top:2px;padding-bottom:calc(4px + env(safe-area-inset-bottom));gap:2px;}
+  #app.compact .ctl-pull .sticker-btn{min-height:40px;padding:3px 10px;gap:0;border-width:2px;box-shadow:0 3px 0 #2b2329;}
+  #app.compact .ctl-pull .btn-ic{width:15px;height:15px;}
+  #app.compact .ctl-pull .bt{font-size:13px;}
+  #app.compact .ctl-pull small{font-size:8px;line-height:1.05;}
+  #app.compact .ctl-gamble{margin-top:2px;padding-top:2px;border-top-width:1px;}
+  #app.compact .gamble-label{display:none;}
+  #app.compact .ctl-grid{gap:4px;}
+  #app.compact .g-btn{min-height:44px;padding:2px 4px;gap:0;border-width:2px;box-shadow:0 3px 0 #2b2329;}
+  #app.compact .g-btn .c-top{gap:2px;}
+  #app.compact .g-btn .btn-ic{width:14px;height:14px;}
+  #app.compact .g-btn .bt{font-size:12px;}
+  #app.compact .g-btn small{font-size:7.5px;line-height:1.05;}
+  #app.compact .g-btn em{font-size:9.5px;padding:0 5px;border-width:1.5px;}
+  #app.compact .run-upg-bar{margin-top:2px;gap:4px;}
+  #app.compact .run-upg{min-height:40px;padding:1px 3px;gap:0;border-width:2px;box-shadow:0 3px 0 #2b2329;}
+  #app.compact .run-upg .ru-top{font-size:11px;}
+  #app.compact .run-upg .ru-top em{font-size:9px;padding:0 4px;border-width:1px;}
+  #app.compact .run-upg small{font-size:7.5px;line-height:1.05;}
+  #app.compact .run-upg .ru-cost{font-size:9.5px;padding:0 5px;}
+  #app.compact #mythBtn{font-size:13px;padding:3px 10px;border-width:2px;box-shadow:0 3px 0 #2b2329;}
+  #app.compact #premiumRow .sticker-btn{min-height:40px;padding:3px 10px;}
+}
 </style>
 </head>
 <body>
@@ -927,15 +965,17 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     easy: { id: 'easy', name: '초보모드', short: '초보', icon: '🌱', color: '#8fe7cf',
       desc: '적이 약하고 목숨 6개! 보스도 부드러워 부담 없이 즐겨요',
       hp: 0.90, boss: 0.30, speed: 0.80, gold: 1.20, lives: 6, startGold: 110 },
+    // 13차: 무료 부활(판마다 1회)을 사용한 판을 기준으로 목표 승률에 맞춰 적 체력·보스 배율을 올림
+    //       중급 45~60% · 고수 20~40% · 헬 5~15% (balance_sim.js --revive=1)
     normal: { id: 'normal', name: '중급모드', short: '중급', icon: '🍀', color: '#ffd873',
       desc: '기본 난이도 — 조합을 적극 활용하면 승산이 커져요',
-      hp: 2.70, boss: 0.80, speed: 1.00, gold: 1.00, lives: 5, startGold: 90 },
+      hp: 5.00, boss: 1.05, speed: 1.00, gold: 1.00, lives: 5, startGold: 90 },
     hard: { id: 'hard', name: '고수모드', short: '고수', icon: '🔥', color: '#ff9e8f',
       desc: '적 체력·보스가 확 오릅니다 — 조합과 운용이 핵심',
-      hp: 3.80, boss: 0.90, speed: 1.15, gold: 1.00, lives: 4, startGold: 90 },
+      hp: 5.05, boss: 1.25, speed: 1.15, gold: 1.00, lives: 4, startGold: 90 },
     hell: { id: 'hell', name: '헬모드', short: '헬', icon: '💀', color: '#b39dff',
       desc: '거대 보스와 몰려오는 적 떼 — 숙련자용 최고 난도',
-      hp: 5.40, boss: 1.20, speed: 1.18, gold: 1.00, lives: 4, startGold: 90 },
+      hp: 6.80, boss: 1.80, speed: 1.18, gold: 1.00, lives: 4, startGold: 90 },
   };
   const clearKeyOf = (id) => 'clear' + id.charAt(0).toUpperCase() + id.slice(1);
   function curMode() { return MODES[G.mode] || MODES[P.mode] || MODES.normal; }
@@ -1391,8 +1431,9 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   /* 라운드 단계적 개방 (7차) — 1R 핵심만, 운빨·도발·강화 2R, 황금 알파 킹 3R */
   const UNLOCK_ROUND = { luck: 2, corp: 2, upg: 2, boss: 3 };
   /* 10차: 각 도박 버튼이 처음 열리는 라운드에 한 줄 설명을 띄운다 */
+  /* 13차: 안내 문구 확률은 LUCK_ODDS(48/29/17/6)와 일치 — LUCK_ODDS 선언 직후 실제 값으로 다시 생성한다 */
   const UNLOCK_TEXT = {
-    luck: '🍀 운빨 캡슐 개방: 40G 한 방 — 꽝 42%·70G 35%·에픽 17%·전설 6%!',
+    luck: '🍀 운빨 캡슐 개방: 40G 한 방 — 꽝 48%·70G 29%·에픽 17%·전설 6%!',
     corp: '야생 도발: 적 속도·수 2배, 보상 +105G!',
     boss: '황금 알파 킹: 잡으면 대량 골드, 놓치면 목숨 -2!',
   };
@@ -1490,6 +1531,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     lastTs: 0,
     // ── 소프트 과금(판당 상태) ──
     adGoldUsed: 0, adCapsuleUsed: 0, reviveUsed: 0, goldBoost: 0,
+    pendingBonus: false,
     notices: [], noticeT: 0, unlockNoticed: {},
   };
 
@@ -1650,6 +1692,16 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
 
   // 12차: 레이아웃 재계산 트리거용 — classList.contains 미지원 목(mock)에서도 안전
   function elHidden(el) { return !!(el && el.classList && typeof el.classList.contains === 'function' && el.classList.contains('hidden')); }
+  /* 13차: 360×640 컴팩트 모드 — 뷰포트가 낮을 때 보스 바(has-boss)·조합 버튼(has-combo)·고급 캡슐 줄(has-premium)이
+     뜨면 #app.compact 로 묶어 #bottom 버튼·보스 바를 슬림하게 줄여 #stage 높이를 더 확보한다. */
+  function setAppFlag(cls, on) {
+    const app = $('#app');
+    if (!app || !app.classList) return;
+    app.classList.toggle(cls, !!on);
+    const any = (app.classList.contains ? (app.classList.contains('has-boss') || app.classList.contains('has-combo') || app.classList.contains('has-premium')) : !!on);
+    app.classList.toggle('compact', any);
+  }
+  function compactNow() { const app = $('#app'); return !!(app && app.classList && app.classList.contains && app.classList.contains('compact')); }
 
   /* ───────── 그리기 헬퍼 ───────── */
   function rr(c, x, y, w, h, r) {
@@ -3435,9 +3487,18 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const bonus = Math.round((18 + n * 2) * goldMul());
     G.gold += bonus;
     G.pops.push({ x: W / 2, y: H / 2, vy: -0.5, text: '+' + bonus + 'G', life: 1.0, max: 1.0, color: '#FFD24D', crit: true });
-    G.selected = null; hideSheet();
+    // 13차: 라운드가 넘어가도 사용자가 열어 둔 캐릭터 상세창(조합 확인용)·조합 도감을 강제로 닫지 않는다
     if (n === 20) { winRun(); return; }
-    if (n % 5 === 0) { sfx.card(); openBonusCards(); return; }
+    if (n % 5 === 0) {
+      // 조합 관련 창(도감·조합 선택/확인 등)을 보고 있으면 보너스 카드를 덮어씌우지 않고, 창을 닫을 때 이어서 연다
+      if (userModalOpen()) {
+        G.pendingBonus = true; G.restT = 0;
+        showBanner('라운드 ' + n + ' 클리어! 보너스 카드는 창을 닫으면 이어서 열려요', 'info', 2.0);
+        updateHUD(); updateControls();
+        return;
+      }
+      sfx.card(); openBonusCards(); return;
+    }
     sfx.wave();
     showBanner('라운드 ' + n + ' 클리어! +' + bonus + 'G', 'info', 1.6);
     G.restT = 2.0;
@@ -3592,7 +3653,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
 
     const corp = G.time < G.corpUntil;
     if (!G.waveActive) {
-      if (G.wave < 20) {
+      if (G.wave < 20 && !G.pendingBonus) {
         G.restT -= dt;
         if (G.restT <= 0) beginWave(G.wave + 1);
       }
@@ -3687,11 +3748,12 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   }
 
   /* ───────── 운빨 캡슐 (40G 고위험 뽑기: 꽝 48% · 70G 29% · 에픽 17% · 전설 6%) ─────────
-     10차: 전설 확률을 2%p 올려 6%로, 늘어난 2%p는 꽝에서 빼 42%로 조정 (42/35/17/6 = 합 100%)
-     12차: 전설 6%는 그대로 유지. 대신 70G 당첨 확률을 35% → 29%로 줄이고 꽝을 42% → 48%로 늘려서
-           "2R부터 운빨 캡슐만 사서 조합"이 너무 쉽게 굴러가지 않게 조정 (48/29/17/6 = 합 100%) */
+     10차: 전설 확률을 2%p 올려 6%로 조정
+     12차: 전설 6%는 유지하고 70G 당첨 확률을 줄여 꽝을 늘림 (현재 48/29/17/6 = 합 100%)
+     13차: 2R 개방 안내 문구(UNLOCK_TEXT.luck)를 이 실제 LUCK_ODDS 값에서 자동 생성하도록 통일 */
   const LUCK_COST = 40;
   const LUCK_ODDS = { none: 48, gold: 29, epic: 17, legend: 6 };
+  UNLOCK_TEXT.luck = '🍀 운빨 캡슐 개방: ' + LUCK_COST + 'G 한 방 — 꽝 ' + LUCK_ODDS.none + '%·70G ' + LUCK_ODDS.gold + '%·에픽 ' + LUCK_ODDS.epic + '%·전설 ' + LUCK_ODDS.legend + '%!';
   function rollLuckOut() {
     const r = Math.random();
     const c1 = LUCK_ODDS.none / 100;
@@ -3820,8 +3882,11 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const cand = (t.star < 5) ? G.towers.find((o) => o.uid !== t.uid && o.cid === t.cid && o.star === t.star) : null;
     const mb = $('#shMerge');
     if (mb) {
-      if (cand) { mb.classList.remove('hidden'); mb.textContent = '진화 → ' + (t.star + 1) + '성!'; }
-      else mb.classList.add('hidden');
+      if (cand) {
+        mb.classList.remove('hidden');
+        mb.textContent = '진화 → ' + (t.star + 1) + '성!';
+        if (mb.setAttribute) mb.setAttribute('data-uid', String(t.uid));   // 13차: 선택한 그 개체를 기준으로 합친다
+      } else mb.classList.add('hidden');
     }
     const ctl = $('#controls'), sh = $('#sheet');
     if (ctl) ctl.classList.add('hidden');
@@ -3995,6 +4060,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       btn.classList.remove('myth-hidden');
     }
     G._mythShown = show;
+    setAppFlag('has-combo', show);   // 13차: 컴팩트 모드 클래스
     if (wasHidden !== show) resize();
   }
   /* 10차: 조합 버튼 → 여러 개면 항상 선택 창, 실행 전 확인 창을 거친다 */
@@ -4111,6 +4177,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       (rt > 0 ? '' : '<p class="sh-hint" style="text-align:center;margin-top:4px">리롤 토큰은 상점에서 별보석 15로 살 수 있어요</p>');
   }
   function openBonusCards() {
+    if (userModalOpen()) { G.pendingBonus = true; return; }   // 13차: 조합 창을 보고 있으면 덮어쓰지 않고 대기
+    G.pendingBonus = false;
     G.state = 'card';
     const pool = CARDS.slice();
     for (let i = pool.length - 1; i > 0; i--) { const j = rndi(0, i); const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp; }
@@ -4135,6 +4203,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     sfx.card();
     resetScreens();
     closeOverlay();
+    G.pendingBonus = false;
     G.state = 'playing';
     G.restT = 2.2;
     showBanner('카드 획득: ' + c.name, 'gold', 1.8);
@@ -4231,21 +4300,51 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   let overlayMsg = '';
   let adWatch = null;
 
+  /* 13차: 조합 관련(사용자 조작) 창 — 웨이브 전환·보너스 카드가 절대 덮어쓰거나 닫지 않는다 */
+  const USER_MODAL_SCREENS = ['dex', 'dexmat', 'combine', 'mix', 'shop', 'pass'];
+  const SCROLL_SCREENS = ['dex', 'dexmat', 'combine', 'shop', 'pass'];
+  const scrollMem = {};
+  let lastRenderId = '';
+  function userModalOpen() {
+    for (let i = 0; i < screenStack.length; i++) if (USER_MODAL_SCREENS.indexOf(screenStack[i]) >= 0) return true;
+    return false;
+  }
+  function hasModalScroll(id) { return SCROLL_SCREENS.indexOf(id) >= 0; }
+  function readModalScroll() { const el = $('#overlay .modal-scroll'); return (el && typeof el.scrollTop === 'number') ? el.scrollTop : 0; }
+  function writeModalScroll(v) {
+    const el = $('#overlay .modal-scroll');
+    if (el && typeof el.scrollTop === 'number') el.scrollTop = v || 0;
+  }
+  /* 13차: 모달 카드 높이를 실측해 고정 — 오래된 WebView에서 max-height만으로는 자식 flex가 줄지 않아
+     안쪽 .modal-scroll이 스크롤되지 않던 문제 해결 (짧은 내용은 원래 높이 그대로) */
+  function lockModalHeight() {
+    const ov = $('#overlay');
+    if (!ov) return;
+    const card = (ov.querySelector ? ov.querySelector('.ov-card.dex-card-wrap, .ov-card.tall-card') : null);
+    if (!card || !card.style) return;
+    card.style.height = 'auto';
+    const h = card.offsetHeight || 0;
+    if (h > 0) card.style.height = h + 'px';
+  }
   function openOverlay(html, cardCls) {
     const ov = $('#overlay');
     if (!ov) return;
     ov.innerHTML = '<div class="ov-card' + (cardCls ? ' ' + cardCls : '') + '">' + html + '</div>';
     ov.classList.remove('hidden');
     if (ov.classList.toggle) ov.classList.toggle('dex-ov', cardCls === 'dex-card-wrap' || cardCls === 'tall-card');
+    lockModalHeight();
   }
   function closeOverlay() {
     const ov = $('#overlay');
-    if (!ov) return;
-    ov.classList.add('hidden');
-    ov.classList.remove('dex-ov');
-    ov.innerHTML = '';
+    if (ov) {
+      ov.classList.add('hidden');
+      ov.classList.remove('dex-ov');
+      ov.innerHTML = '';
+    }
+    lastRenderId = '';   // 13차: 창을 닫으면 스크롤 기억 초기화
+    for (const k in scrollMem) delete scrollMem[k];
   }
-  function resetScreens() { screenStack = []; pausedByScreen = false; }
+  function resetScreens() { screenStack = []; pausedByScreen = false; lastRenderId = ''; for (const k in scrollMem) delete scrollMem[k]; }
   function pushScreen(id) {
     if (!screenStack.length && G.state === 'playing') { G.state = 'paused'; pausedByScreen = true; }
     screenStack.push(id);
@@ -4264,6 +4363,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
         G.state = 'playing';
         updateMythBtn(); updateHUD(); updateControls();
       }
+      // 13차: 조합 창을 보는 사이 5/10/15라운드가 끝났다면, 창을 닫는 순간 보너스 카드를 이어서 연다
+      if (G.pendingBonus) { G.pendingBonus = false; openBonusCards(); }
       return;
     }
     renderScreen(screenStack[screenStack.length - 1]);
@@ -4285,7 +4386,12 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     else if (id === 'cards') html = cardsHtml();
     else if (id === 'confirm') html = confirmHtml();
     else if (id === 'ad') html = adHtml();
+    // 13차: 같은 창을 다시 그릴 때(조합 완료·재료 탭 왕복 등) 스크롤 위치를 보존 — 맨 위로 튀지 않게
+    if (lastRenderId && hasModalScroll(lastRenderId)) scrollMem[lastRenderId] = readModalScroll();
+    const keepTop = hasModalScroll(id) ? (scrollMem[id] || 0) : 0;
     openOverlay(msg + html, cls);
+    if (hasModalScroll(id)) writeModalScroll(keepTop);
+    lastRenderId = id;
     if (id === 'ad') startAdTimer();
   }
   let dexMatCid = null;
@@ -4592,11 +4698,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       if (G.modeUnlockedNow) {
         extra += '<div class="mode-unlock-chip">🔓 ' + MODES[G.modeUnlockedNow].name + ' 해금!</div>';
       }
-      const vipOwned = !!P.passVip;
-      extra += '<div class="win-pass' + (vipOwned ? ' open' : '') + '">' +
-        '<div class="win-pass-h">' + (vipOwned ? '🎟️ 프리미엄 배틀패스 보상이 열렸어요!' : '🔒 프리미엄 배틀패스 보상 미리보기') + '</div>' +
-        '<div class="win-pass-r">💎 60 · 고급 캡슐 2장 · 💎 120 · 황금 오라 스킨</div>' +
-        '<button class="shop-buy' + (vipOwned ? ' gold' : '') + '" data-act="pass">배틀패스 보기</button></div>';
+      // 13차: 승리 결과 화면의 패스 광고/배너 제거 (상점·패스 기능은 시작 화면과 상단 상점 버튼에서 그대로 이용)
     }
     const bestBlock = '<div class="best-big' + (G.newBest ? ' new' : '') + '">' +
       (G.newBest ? '★ 최고 기록 갱신! ' : '최고 라운드 기록 ') + '<b>' + P.best + '</b>/20</div>';
@@ -4615,7 +4717,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       extra +
       '<div class="res-btns"><button class="sticker-btn btn-mint big" data-act="restart">' + (win ? '다시 수호' : '다시 도전!') + '</button></div>' +
       '<div class="res-btns two"><button class="sticker-btn" data-act="dex">조합 도감</button><button class="sticker-btn btn-gold" data-act="toStart">모드 · 시작 화면</button></div>' +
-      '<div class="res-btns two"><button class="sticker-btn" data-act="shop">🛒 상점</button><button class="sticker-btn" data-act="pass">🎟️ 배틀패스</button></div>' +
+      // 13차: 결과 화면의 상점·배틀패스 유도 버튼 제거
     '</div>';
   }
 
@@ -5070,6 +5172,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       const premShow = prem > 0 && G.state === 'playing';
       const wasShown = !elHidden(pr);
       pr.classList.toggle('hidden', !premShow);
+      setAppFlag('has-premium', premShow);   // 13차: 컴팩트 모드
       if (wasShown !== premShow) resize();
     }
     setText($('#premCount'), '×' + prem);
@@ -5121,10 +5224,10 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const show = !!(e && G.state !== 'start');
     const wasHidden = elHidden(el);
     if (!show) {
-      if (!wasHidden) { el.classList.add('hidden'); resize(); }
+      if (!wasHidden) { el.classList.add('hidden'); setAppFlag('has-boss', false); resize(); }
       return;
     }
-    if (wasHidden) { el.classList.remove('hidden'); resize(); }
+    if (wasHidden) { el.classList.remove('hidden'); setAppFlag('has-boss', true); resize(); }
     el.classList.toggle('golden', !!e.isGolden);
     setText($('#bossName'), e.name);
     const pct = clamp(e.hp / e.maxHp, 0, 1) * 100;
@@ -5281,7 +5384,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     } else {
       if (G.selected && G.selected.uid !== tw.uid) {
         const s = G.selected;
-        if (s.cid === tw.cid && s.star === tw.star && s.star < 5) { mergeTowers(s, tw); selectTower(tw); }
+        // 13차: 먼저 골라 둔 개체(s) 자리에서 승급 — 새로 탭한 개체(tw)가 재료로 소모된다
+        if (s.cid === tw.cid && s.star === tw.star && s.star < 5) { if (mergeTowers(tw, s)) selectTower(s); }
         else selectTower(tw);
       } else if (G.selected && G.selected.uid === tw.uid) {
         deselect();
@@ -5326,11 +5430,15 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     on('#shClose', deselect);
     on('#shClose2', deselect);
     on('#shSell', () => { if (G.selected) requestSell(G.selected); });
-    on('#shMerge', () => {
-      const t = G.selected;
+    on('#shMerge', (e) => {
+      // 13차: 상세창 '진화' 버튼은 data-uid로 지정된 바로 그 개체를 남기고, 같은 종류·성급의 다른 한 마리만 재료로 쓴다
+      const btn = e && e.currentTarget ? e.currentTarget : $('#shMerge');
+      const du = btn && btn.getAttribute ? btn.getAttribute('data-uid') : null;
+      const tu = (du !== null && du !== undefined && du !== '') ? G.towers.find((o) => String(o.uid) === String(du)) : null;
+      const t = tu || G.selected;
       if (!t) return;
       const cand = G.towers.find((o) => o.uid !== t.uid && o.cid === t.cid && o.star === t.star);
-      if (cand) { mergeTowers(t, cand); selectTower(cand); }
+      if (cand) { if (mergeTowers(cand, t)) selectTower(t); }
     });
 
     const ov = $('#overlay');
@@ -5373,8 +5481,15 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
         else if (act === 'reviveGiveUp') reviveGiveUp();
       });
     }
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', () => { resize(); lockModalHeight(); });
     document.addEventListener('visibilitychange', () => { G.lastTs = 0; });
+    /* 13차: 모달(조합 도감·조합 선택 등) 안쪽 세로 스크롤은 어떤 전역 터치 처리도 가로채지 않는다.
+       플레이 중 페이지 바운스만 막고, .modal-scroll / .overlay / .sheet 안의 터치는 그대로 통과시킨다. */
+    document.addEventListener('touchmove', (e) => {
+      const t = e && e.target;
+      if (t && t.closest && t.closest('.modal-scroll, .dex-modal, .combine-modal, .dexmat-modal, .shop, .bp, .overlay, .sheet')) return;   // 모달 스크롤 예외
+      if (G.state === 'playing' && !screenStack.length && e.cancelable && e.preventDefault) e.preventDefault();
+    }, { passive: false });
   }
 
   /* ───────── 게임 시작 ───────── */
@@ -5389,6 +5504,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     G.lives = md0.lives; G.maxLives = md0.lives; G.kills = 0; G.newBest = false;
     G.modeUnlockedNow = ''; G.modeFirstClear = false;
     G.adGoldUsed = 0; G.adCapsuleUsed = 0; G.reviveUsed = 0; G.goldBoost = 0;
+    G.pendingBonus = false;
     G.notices = []; G.noticeT = 0; G.unlockNoticed = {};
     G.bonus = { atk: 0, range: 0, spd: 0, gold: 0, crit: 0, slow: 0, splash: 0, cost: 0 };
     G.towers = []; G.enemies = []; G.projs = []; G.parts = []; G.pops = []; G.beams = []; G.rings = []; G.pillars = [];
@@ -5455,7 +5571,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     wavePlan, towerStats, tierOfChar, hpScale, pathAt, PATH: () => PATH, init, startGame, doPull, doLuck, doCorp, doGolden, bossHintText,
     summonMyth, combineFromPanel, readyRecipes, findPicks, buyRunUpg, runUpgCost, runUpgLv, showCutin,
     step, draw, updateHUD, findMythReady, mergeTowers, sellTower, moveTower, addTower, pickEmptyCell,
-    spawnEnemy, finishPull, resolveLuck, finishRun, openBonusCards, pickCard, rerollCard, updateMythBtn, drawEnemy, onMythBtn,
+    spawnEnemy, finishPull, resolveLuck, finishRun, openBonusCards, pickCard, rerollCard, updateMythBtn, drawEnemy, onMythBtn, waveCleared, updateBossBar, userModalOpen, setAppFlag, compactNow, lockModalHeight, isHasCombo: () => !!G._mythShown,
     drawEnemyHud, enemyRoleTag, enemyArtBox, TOWER_ART_SCALE, BOSS_ART_MUL, W, H, COLS, ROWS,
     // 밸런스· 넉백 내성·도발·운빨 캡슐·UI 검증용
     applyDamage, KB_CONST: { STEP: KB_RESIST_STEP, DECAY: KB_RESIST_DECAY },
