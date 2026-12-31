@@ -48,6 +48,8 @@ button:focus-visible{outline:3px solid #3f8cff;outline-offset:2px;}
 }
 .cs-row{display:flex;align-items:baseline;gap:6px;}
 .cs-label{font-family:"Jua",sans-serif;font-size:12px;color:#6c6250;white-space:nowrap;}
+.cs-stage{font-family:"Jua",sans-serif;font-size:11.5px;line-height:1.15;color:#2b2329;background:#ffd24d;border:2px solid #2b2329;border-radius:99px;padding:1px 6px;white-space:nowrap;}
+.cs-row{align-items:center;}
 .digits{font-family:"Jua",sans-serif;font-size:23px;font-weight:700;line-height:1;color:#2b2329;letter-spacing:0.5px;}
 .clockbar{height:9px;border:2px solid #2b2329;border-radius:99px;background:#efe6cc;overflow:hidden;}
 .clockbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#ffd24d,#ff8a5c 55%,#7fe3c0);border-radius:99px;}
@@ -564,6 +566,22 @@ em{
 .mode-card.cleared:not(.sel){background:#fff3b8;}
 .mode-desc{font-size:10.5px;font-weight:700;color:#4c4438;line-height:1.35;margin:6px 2px 0;text-align:center;word-break:keep-all;}
 .mode-desc b{font-family:"Jua",sans-serif;font-size:11.5px;}
+/* 15차: 80스테이지 선택 — 난이도 4탭 아래 1~20 스테이지 버튼 그리드 (360px 폭 5열) */
+.stage-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:7px 2px 4px;}
+.stage-head b{font-family:"Jua",sans-serif;font-size:12.5px;}
+.stage-head span{font-size:9.5px;font-weight:800;color:#7b6f5c;}
+.stage-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;}
+.stage-btn{position:relative;display:flex;align-items:center;justify-content:center;min-height:38px;padding:2px 1px;border:2px solid #2b2329;border-radius:10px;background:#fffdf5;box-shadow:0 2px 0 #2b2329;font-family:"Jua",sans-serif;font-size:14px;line-height:1;color:#2b2329;min-width:0;}
+.stage-btn:active{transform:translateY(2px);box-shadow:0 0 0 #2b2329;}
+.stage-btn.open{background:#dff7ec;}
+.stage-btn.cleared{background:#fff3b8;}
+.stage-btn.locked{background:#e9e3d6;color:#9a9080;border-color:#8f8676;box-shadow:0 2px 0 #b7ae9c;}
+.stage-btn.sel{background:#ffd24d;box-shadow:0 2px 0 #2b2329,0 0 0 3px rgba(43,35,41,.85);}
+.stage-btn .st-star{position:absolute;top:-4px;right:2px;font-size:9px;font-style:normal;line-height:1;color:#d98a00;}
+.stage-btn .st-lock{position:absolute;top:-2px;right:1px;font-size:8px;font-style:normal;line-height:1;}
+.stage-info{font-size:9.5px;font-weight:800;color:#6c6250;line-height:1.3;margin:5px 2px 0;text-align:center;word-break:keep-all;}
+.stage-reward-chip{display:block;width:fit-content;margin:0 auto 8px;font-family:"Jua",sans-serif;font-size:13px;background:#bfe6ff;border:2.5px solid #2b2329;border-radius:99px;padding:3px 12px;box-shadow:0 2px 0 #2b2329;}
+.stage-clear-note{font-size:11px;font-weight:700;color:#7b6f5c;margin:0 0 8px;}
 .mode-clear-chip{display:inline-block;font-family:"Jua",sans-serif;font-size:13.5px;background:linear-gradient(180deg,#fff3a8,#ffd24d);border:2.5px solid #2b2329;border-radius:99px;padding:3px 12px;box-shadow:0 2px 0 #2b2329;margin:0 0 8px;}
 .mode-unlock-chip{display:block;width:fit-content;margin:0 auto 8px;font-family:"Jua",sans-serif;font-size:13px;background:#8fe7cf;border:2.5px solid #2b2329;border-radius:99px;padding:3px 12px;box-shadow:0 2px 0 #2b2329;}
 .sticker-btn.full{filter:grayscale(.8);opacity:.5;}
@@ -736,8 +754,8 @@ em{
 <div id="app">
   <header id="hud">
     <div class="hud-top">
-      <div class="clock-sign">
-        <div class="cs-row"><span class="cs-label">숲 수호까지</span><span id="clockDigits" class="digits">10:00</span></div>
+      <div class="clock-sign" title="숲 수호까지 남은 시간">
+        <div class="cs-row"><span id="stageLabel" class="cs-stage">쉬움 · 1/20</span><span id="clockDigits" class="digits">10:00</span></div>
         <div class="clockbar"><i id="clockFill"></i></div>
         <div class="cs-sub" id="waveLabel">라운드 0/20</div>
       </div>
@@ -788,14 +806,14 @@ em{
     <button id="mythBtn" class="myth-btn hidden"></button>
     <div id="premiumRow" class="premium-row hidden">
       <button id="btnPremium" class="sticker-btn btn-premium">
-        <svg class="btn-ic"><use href="#ic-capsule"/></svg><span class="bt">고급 캡슐 (에픽 이상 보장)</span><em id="premCount">×1</em>
+        <svg class="btn-ic"><use href="#ic-capsule"/></svg><span class="bt">고급 캡슐 (레어 확정)</span><em id="premCount">×1</em>
       </button>
     </div>
     <section id="controls">
       <div class="ctl-pull">
         <button id="btnPull" class="sticker-btn c-pull">
           <span class="c-top"><svg class="btn-ic"><use href="#ic-capsule"/></svg><span class="bt">캡슐 뽑기</span><em id="pullCost">15G</em></span>
-          <small id="pullSub">에픽 보장까지 10뽑</small>
+          <small id="pullSub">레어 확정까지 10뽑</small>
         </button>
       </div>
       <div class="ctl-gamble">
@@ -900,6 +918,9 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     // ── 10차: 4단계 난이도 모드 선택 · 모드별 클리어(해금) 기록 ──
     mode: 'mondef_mode', clearEasy: 'mondef_mode_clear_easy', clearNormal: 'mondef_mode_clear_normal',
     clearHard: 'mondef_mode_clear_hard', clearHell: 'mondef_mode_clear_hell',
+    // ── 15차: 80스테이지(4난이도 × 20) — 난이도별 최고 클리어 스테이지(0~20) 영구 저장 ──
+    stageEasy: 'mondef_stage_easy', stageNormal: 'mondef_stage_normal',
+    stageHard: 'mondef_stage_hard', stageHell: 'mondef_stage_hell',
     mute: 'mondef_mute', shake: 'mondef_shake',
     // ── 14차: 조합 도감 기록 = 레시피마다 mondef_dex_<id> 1개 (초월은 발견 전까지 실루엣) ──
     // ── 소프트 과금(상점·패스·광고·스킨) 저장 키 ──
@@ -919,6 +940,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   const P = {
     best: 0, mute: 0, shakeOn: 1,
     mode: 'normal', clearEasy: 0, clearNormal: 0, clearHard: 0, clearHell: 0,
+    stage: { easy: 0, normal: 0, hard: 0, hell: 0 },   // 15차: 난이도별 최고 클리어 스테이지 (0~20)
+    pick: { easy: 0, normal: 0, hard: 0, hell: 0 },    // 15차: 시작 화면에서 고른 스테이지 (0 = 자동: 다음 미클리어)
     dex: {},                      // 14차: { 레시피id: 1 } — 조합 도감 발견 기록 (레어·에픽·전설·초월 공통)
     gem: 0, removeAd: 0, passVip: 0, skinGold: 0, skinGoldOn: 0, premCaps: 0, reroll: 0,
     adWatchCount: 0, adDay: '', lastFreeGem: '',
@@ -932,6 +955,13 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     P.clearNormal = +store.get(K.clearNormal, 0) ? 1 : 0;
     P.clearHard = +store.get(K.clearHard, 0) ? 1 : 0;
     P.clearHell = +store.get(K.clearHell, 0) ? 1 : 0;
+    // 15차: 난이도별 20스테이지 진행도 — 14차 저장(모드 클리어만 있음)은 20/20으로 이어받는다
+    P.stage = { easy: 0, normal: 0, hard: 0, hell: 0 };
+    P.pick = { easy: 0, normal: 0, hard: 0, hell: 0 };
+    for (const id of MODE_ORDER) {
+      P.stage[id] = clamp(Math.floor(+store.get(K[stageKeyOf(id)], 0) || 0), 0, STAGE_MAX);
+      if (modeCleared(id) && P.stage[id] < STAGE_MAX) P.stage[id] = STAGE_MAX;
+    }
     if (!modeUnlocked(P.mode)) P.mode = 'easy';
     // 14차: 조합 도감 발견 기록 (레시피 목록 기준으로 읽는다)
     P.dex = {};
@@ -964,33 +994,42 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   /* 10차: 메타 업그레이드(강화 탭·전용 재화·영구 스탯 보정)는 완전히 삭제 — 난이도 4단계 모드로 대체 */
 
   /* ============================================================
-     10차: 난이도 4단계 모드 — 초보 / 중급 / 고수 / 헬
-     · 클리어하면 다음 모드가 해금되고 클리어 배지가 남는다 (mondef_mode_clear_*)
-     · 초보모드만 처음부터 열려 있고, 초보 → 중급 → 고수 → 헬 순서로 해금
+     10차 → 15차: 80스테이지 진행 구조 — 쉬움 → 보통 → 어려움 → 헬 (각 1~20스테이지)
+     · 난이도별 20스테이지를 모두 깨야 다음 난이도 1스테이지가 열린다 (mondef_mode_clear_* · mondef_stage_*)
+     · 한 스테이지 = 기존처럼 20라운드 한 판 완주 (20웨이브 밸런스·보스 5/10/15/20 그대로)
+     · 스테이지 배율: 1스테이지 0.65배 → 20스테이지 1.00배 (20스테이지가 14차 해당 모드와 체감 난이도 동일)
      ============================================================ */
   const MODE_ORDER = ['easy', 'normal', 'hard', 'hell'];
+  const STAGE_MAX = 20;                                    // 난이도당 스테이지 수
+  const STAGE_TOTAL = MODE_ORDER.length * STAGE_MAX;       // 총 80스테이지
+  const STAGE_MUL_MIN = 0.65, STAGE_MUL_MAX = 1.00;        // 1스테이지 0.65배 → 20스테이지 1.00배
+  const STAGE_CLEAR_GEM = 2;                               // 스테이지 첫 클리어 보상 별보석
+  const STAGE_FINALE_GEM = 10;                             // 난이도 20스테이지(완주) 첫 클리어 추가 보너스
   const MODES = {
-    easy: { id: 'easy', name: '초보모드', short: '초보', icon: '🌱', color: '#8fe7cf',
+    easy: { id: 'easy', name: '쉬움', short: '쉬움', icon: '🌱', color: '#8fe7cf',
       desc: '적이 약하고 목숨 6개! 보스도 부드러워 부담 없이 즐겨요',
       hp: 26, boss: 0.34, speed: 0.82, gold: 1.15, lives: 6, startGold: 100 },
     /* 14차: 성급이 사라져 화력이 '조합 등급'에서만 나온다 → 적 체력 곡선(1.17^(n-1))과 모드 배율을 새로 맞췄다.
-       초반은 modeRamp(1R 25% → 12R 100%)로 부드럽게, 후반은 배율 그대로.
-       balance_sim.js 60판 실측 목표: 초보 85~95% · 중급 45~60% · 고수 20~30% · 헬 5~15% */
-    normal: { id: 'normal', name: '중급모드', short: '중급', icon: '🍀', color: '#ffd873',
+       초반은 modeRamp(1R 25% → 12R 100%)로 부드럽게, 후반은 배율 그대로. (15차에서도 14차 밸런스 값 그대로 유지)
+       balance_sim.js 실측 목표(스테이지 20 = 14차 동일): 쉬움 85~95% · 보통 45~60% · 어려움 20~30% · 헬 5~15% */
+    normal: { id: 'normal', name: '보통', short: '보통', icon: '🍀', color: '#ffd873',
       desc: '기본 난이도 — 레어·에픽 조합을 적극 활용하면 승산이 커져요',
       hp: 43, boss: 1.10, speed: 1.00, gold: 1.00, lives: 5, startGold: 100 },
-    hard: { id: 'hard', name: '고수모드', short: '고수', icon: '🔥', color: '#ff9e8f',
+    hard: { id: 'hard', name: '어려움', short: '어려움', icon: '🔥', color: '#ff9e8f',
       desc: '적 체력·보스가 확 오릅니다 — 조합과 운용이 핵심',
       hp: 62, boss: 2.40, speed: 1.15, gold: 1.00, lives: 4, startGold: 100 },
-    hell: { id: 'hell', name: '헬모드', short: '헬', icon: '💀', color: '#b39dff',
+    hell: { id: 'hell', name: '헬', short: '헬', icon: '💀', color: '#b39dff',
       desc: '거대 보스와 몰려오는 적 떼 — 숙련자용 최고 난도',
       hp: 90, boss: 3.20, speed: 1.18, gold: 1.00, lives: 4, startGold: 100 },
   };
-  /* 14차: 모드 배율은 초반에 완만하게 — 1라운드 50% → 9라운드부터 100% (초반 진입장벽 완화) */
+  /* 14차: 모드 배율은 초반에 완만하게 — 1라운드 25% → 12라운드부터 100% (초반 진입장벽 완화) */
   const modeRamp = (n) => 0.25 + 0.75 * Math.min(1, (Math.max(1, n || 1) - 1) / 11);
-  const modeHpAt = (n) => curMode().hp * modeRamp(n);
-  const modeBossAt = (n) => curMode().boss * modeRamp(n);
+  /* 15차: 스테이지 배율 — 스테이지 1 = 0.65배, 스테이지 20 = 1.00배(14차 모드 난이도와 동일) */
+  const stageMul = (s) => STAGE_MUL_MIN + (STAGE_MUL_MAX - STAGE_MUL_MIN) * (clamp(Math.max(1, Math.floor(s || 1)), 1, STAGE_MAX) - 1) / (STAGE_MAX - 1);
+  const modeHpAt = (n) => curMode().hp * modeRamp(n) * stageMul(G.stage || 1);
+  const modeBossAt = (n) => curMode().boss * modeRamp(n) * stageMul(G.stage || 1);
   const clearKeyOf = (id) => 'clear' + id.charAt(0).toUpperCase() + id.slice(1);
+  const stageKeyOf = (id) => 'stage' + id.charAt(0).toUpperCase() + id.slice(1);
   function curMode() { return MODES[G.mode] || MODES[P.mode] || MODES.normal; }
   function modeCleared(id) { return !!P[clearKeyOf(id)]; }
   function modeUnlocked(id) {
@@ -998,14 +1037,46 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     if (i <= 0) return true;
     return modeCleared(MODE_ORDER[i - 1]);
   }
+  function stageClearedCount(id) {
+    const v = P.stage && P.stage[id];
+    return clamp(Math.floor(+v || 0), 0, STAGE_MAX);
+  }
+  function stageCleared(id, n) { return n >= 1 && n <= STAGE_MAX && n <= stageClearedCount(id); }
+  function stageUnlocked(id, n) {
+    if (!MODES[id] || n < 1 || n > STAGE_MAX) return false;
+    if (!modeUnlocked(id)) return false;
+    return n <= Math.min(STAGE_MAX, stageClearedCount(id) + 1);
+  }
+  /* 시작 화면에서 고른 스테이지 (0 = 자동: 다음 미클리어 스테이지, 20 완료 후에는 20) */
+  function pickStageOf(id) {
+    const cleared = stageClearedCount(id);
+    const def = Math.min(STAGE_MAX, cleared + 1);
+    const p = Math.floor(+(P.pick && P.pick[id]) || 0);
+    if (p >= 1 && p <= STAGE_MAX && stageUnlocked(id, p)) return p;
+    return def;
+  }
   function selectMode(id) {
     if (!MODES[id]) return false;
     if (!modeUnlocked(id)) {
       const prev = MODES[MODE_ORDER[MODE_ORDER.indexOf(id) - 1]];
-      toast(prev.name + '를 클리어하면 ' + MODES[id].name + '가 열려요!', 1800);
+      toast(prev.name + ' ' + STAGE_MAX + '스테이지를 모두 클리어하면 ' + MODES[id].name + '가 열려요!', 1800);
       return false;
     }
     P.mode = id; store.set(K.mode, id);
+    sfx.card();
+    return true;
+  }
+  function selectStage(n) {
+    n = Math.floor(+n || 0);
+    const id = P.mode;
+    if (!MODES[id]) return false;
+    if (!stageUnlocked(id, n)) {
+      const prevId = MODE_ORDER[MODE_ORDER.indexOf(id) - 1];
+      if (!modeUnlocked(id) && prevId) toast(MODES[prevId].name + ' ' + STAGE_MAX + '스테이지를 모두 클리어하면 열려요!', 1800);
+      else toast('앞 스테이지를 클리어하면 ' + n + '스테이지가 열려요!', 1500);
+      return false;
+    }
+    P.pick[id] = n;
     sfx.card();
     return true;
   }
@@ -1013,6 +1084,20 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     if (!MODES[id] || modeCleared(id)) return false;
     P[clearKeyOf(id)] = 1; store.set(K[clearKeyOf(id)], 1);
     return true;
+  }
+  /* 15차: 스테이지 클리어 기록 — 처음 깬 스테이지면 진행도 증가 + 저장, 20스테이지면 난이도 클리어 */
+  function markStageClear(id, n) {
+    if (!MODES[id] || n < 1 || n > STAGE_MAX) return false;
+    if (!P.stage) P.stage = { easy: 0, normal: 0, hard: 0, hell: 0 };
+    const prev = stageClearedCount(id);
+    let first = false;
+    if (n > prev) {
+      P.stage[id] = Math.min(STAGE_MAX, n);
+      store.set(K[stageKeyOf(id)], P.stage[id]);
+      first = true;
+    }
+    if (stageClearedCount(id) >= STAGE_MAX) markModeClear(id);
+    return first;
   }
 
   /* 인게임(판당) 등급별 강화 — 라운드 중 골드로 구매 (14차: 노말 / 조합(레어·에픽) / 전설·초월) */
@@ -1070,7 +1155,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
 
   /* 별보석 사용처(인게임 소비) */
   const GEM_ITEMS = {
-    prem_capsule: { name: '고급 캡슐 1장', cost: 40, desc: '에픽 이상 보장! 고급 캡슐 뽑기 1회분이에요.',
+    prem_capsule: { name: '고급 캡슐 1장', cost: 40, desc: '레어 확정! 고급 캡슐 뽑기 1회분이에요.',
       check() { return null; },
       grant() { grantPremium(1); } },
     gold_boost: { name: '풍요의 부적', cost: 20, desc: '이번 판 동안 획득하는 골드가 25% 늘어나요!',
@@ -1540,9 +1625,10 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   /* 라운드 단계적 개방 (7차) — 1R 핵심만, 운빨·도발·강화 2R, 황금 알파 킹 3R */
   const UNLOCK_ROUND = { luck: 2, corp: 2, upg: 2, boss: 3 };
   /* 10차: 각 도박 버튼이 처음 열리는 라운드에 한 줄 설명을 띄운다 */
-  /* 13차: 안내 문구 확률은 LUCK_ODDS(48/29/17/6)와 일치 — LUCK_ODDS 선언 직후 실제 값으로 다시 생성한다 */
+  /* 13차 → 15차: 안내 문구 확률은 LUCK_ODDS(48/29/17/6)와 일치 — 실제 지급 등급은 레어 17% · 에픽 6%
+     (키 이름 epic=17·legend=6 은 10차의 옛 등급명을 그대로 둔 것이고, 실제 지급은 레어·에픽이다) */
   const UNLOCK_TEXT = {
-    luck: '🍀 운빨 캡슐 개방: 40G 한 방 — 꽝 48%·70G 29%·에픽 17%·전설 6%!',
+    luck: '🍀 운빨 캡슐 개방: 40G 한 방 — 꽝 48%·70G 29%·레어 17%·에픽 6%!',
     corp: '야생 도발: 적 속도·수 2배, 보상 +105G!',
     boss: '황금 알파 킹: 잡으면 대량 골드, 놓치면 목숨 -2!',
   };
@@ -1627,6 +1713,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     state: 'start',              // start | playing | paused | card | revive | over | win
     wave: 0, wavesCleared: 0, waveActive: false, waveTime: 0, plan: [], spawnIdx: 0, restT: 0,
     gold: 90, lives: 5, maxLives: 5, kills: 0, newBest: false, mode: 'normal',
+    stage: 1,                    // 15차: 현재 스테이지 (1~20) — 스테이지 배율·해금·보상 기준
+    stageFirstClear: false, stageRewardGem: 0, stageUnlockedNow: 0,
     bonus: { atk: 0, range: 0, spd: 0, gold: 0, crit: 0, slow: 0, splash: 0, cost: 0 },
     towers: [], enemies: [], projs: [], parts: [], pops: [], beams: [], rings: [], pillars: [],
     uid: 1, selected: null, drag: null,
@@ -3740,28 +3828,16 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const pool = RECIPES.filter((rc) => rc.kind === kind).map((rc) => rc.out);
     return pool[rndi(0, pool.length - 1)];
   }
+  /* 15차: 일반 뽑기 = 노말 5종 완전 균등(각 20%)
+     · 14차에서 뽑기 5종이 모두 '노말' 등급이 됐으므로 옛 등급 확률(55/22/15/6.5/1.5)을 폐기
+     · 고급 캡슐·10뽑 보장은 기존과 같이 '레어 1종 확정' (운빨 캡슐의 레어/에픽 지급 규칙도 기존 유지) */
+  const NORMAL_ODDS_EACH = 20;   // 노말 5종 × 20% = 100%
   function rollPull(premium) {
-    // 14차: 뽑기 확률(일반 55/22/15/6.5/1.5)은 그대로, 고급 캡슐·10뽑 보장은 '레어 1종 확정'
     if (premium) return randByGrade('rare');
     if (G.pity >= 9) { G.pity = 0; return randByGrade('rare'); }
-    const w = [
-      ['intern', 55],
-      ['dev', 22],
-      ['sales', 15],
-      ['designer', 6.5],
-      ['cs', 1.5],
-    ];
-    const tot = w.reduce((s, x) => s + x[1], 0);
-    let r = Math.random() * tot;
-    for (const it of w) {
-      r -= it[1];
-      if (r <= 0) {
-        if (it[0] === 'designer' || it[0] === 'cs') G.pity = 0; else G.pity++;
-        return it[0];
-      }
-    }
+    const i = Math.min(PULL_ORDER.length - 1, Math.floor(Math.random() * PULL_ORDER.length));
     G.pity++;
-    return 'intern';
+    return PULL_ORDER[i];
   }
   function doPull(premium) {
     if (G.state !== 'playing' || G.pull) return;
@@ -3802,13 +3878,14 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     return t;
   }
 
-  /* ───────── 운빨 캡슐 (40G 고위험 뽑기: 꽝 48% · 70G 29% · 에픽 17% · 전설 6%) ─────────
-     10차: 전설 확률을 2%p 올려 6%로 조정
-     12차: 전설 6%는 유지하고 70G 당첨 확률을 줄여 꽝을 늘림 (현재 48/29/17/6 = 합 100%)
-     13차: 2R 개방 안내 문구(UNLOCK_TEXT.luck)를 이 실제 LUCK_ODDS 값에서 자동 생성하도록 통일 */
+  /* ───────── 운빨 캡슐 (40G 고위험 뽑기: 꽝 48% · 70G 29% · 레어 17% · 에픽 6%) ─────────
+     10차: 옛 전설 확률을 2%p 올려 6%로 조정
+     12차: 70G 당첨 확률을 줄여 꽝을 늘림 (현재 48/29/17/6 = 합 100%)
+     13차: 2R 개방 안내 문구(UNLOCK_TEXT.luck)를 이 실제 LUCK_ODDS 값에서 자동 생성하도록 통일
+     15차: 실제 지급 등급(레어 17% · 에픽 6%)에 맞춰 안내 문구를 '레어/에픽'으로 정정 */
   const LUCK_COST = 40;
   const LUCK_ODDS = { none: 48, gold: 29, epic: 17, legend: 6 };
-  UNLOCK_TEXT.luck = '🍀 운빨 캡슐 개방: ' + LUCK_COST + 'G 한 방 — 꽝 ' + LUCK_ODDS.none + '%·70G ' + LUCK_ODDS.gold + '%·에픽 ' + LUCK_ODDS.epic + '%·전설 ' + LUCK_ODDS.legend + '%!';
+  UNLOCK_TEXT.luck = '🍀 운빨 캡슐 개방: ' + LUCK_COST + 'G 한 방 — 꽝 ' + LUCK_ODDS.none + '%·70G ' + LUCK_ODDS.gold + '%·레어 ' + LUCK_ODDS.epic + '%·에픽 ' + LUCK_ODDS.legend + '%!';
   function rollLuckOut() {
     const r = Math.random();
     const c1 = LUCK_ODDS.none / 100;
@@ -3932,10 +4009,10 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     setTxt('#shTrait', '특성 · ' + (c.trait || ''));
     setTxt('#shDesc', c.desc);
     setTxt('#shSell', '보내기 +' + sellValue(t) + 'G');
-    // '이 동료로 조합' — 고른 동료를 재료로 쓰는 조합 도감/선택 창으로 바로 이동
+    // '이 동료로 조합' — 고른 동료가 재료로 포함되는 조합만 (N = 실제 목록 개수와 100% 일치)
     const cb = $('#shCombo');
     if (cb) {
-      const ready = readyRecipes().filter((r) => r.rc.need.indexOf(t.cid) >= 0).length;
+      const ready = readyWith(t.cid).length;
       cb.classList.toggle('ready', ready > 0);
       cb.textContent = ready > 0 ? '이 동료로 조합 (' + ready + ')' : '이 동료로 조합';
     }
@@ -4064,6 +4141,17 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     }
     return out;
   }
+  /* 15차 [428]④: 고른 동료(cid)가 재료로 포함되는 '지금 가능한 조합'만 */
+  function readyWith(cid) {
+    return readyRecipes().filter((r) => r.rc.need.indexOf(cid) >= 0);
+  }
+  /* 조합 선택 창 필터 — 설명창의 '이 동료로 조합 (N)'으로 열었을 때만 cid로 좁힌다 (창을 닫으면 해제) */
+  let combineFilterCid = null;
+  function combineReadyList() {
+    const all = readyRecipes();
+    if (combineFilterCid) return all.filter((r) => r.rc.need.indexOf(combineFilterCid) >= 0);
+    return all;
+  }
   function findMythReady() {
     const all = readyRecipes();
     if (!all.length) return null;
@@ -4148,6 +4236,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     if (G.state !== 'playing') return;
     const all = readyRecipes();
     if (!all.length) return;
+    combineFilterCid = null;   // 15차: 아래 '조합' 버튼은 가능한 조합 전체
     if (all.length === 1) { requestCombine(all[0].rc.id); return; }
     pushScreen('combine');
   }
@@ -4174,13 +4263,15 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     pendingMix = null;
     if (screenStack[screenStack.length - 1] === 'mix') popScreen();
   }
-  /* 설명창의 '이 동료로 조합': 고른 동료가 재료인 조합이 준비됐으면 바로 확인 창, 아니면 상위 조합 안내 */
+  /* 설명창의 '이 동료로 조합': 고른 동료가 재료인 조합이 준비됐으면 그 동료가 들어가는 조합만 보여준다
+     · 1개 → 바로 확인 창 · 2개 이상 → 선택 창(그 동료가 재료인 조합만 필터) · 없으면 상위 조합 안내 */
   function comboWith(cid) {
     if (G.state !== 'playing' && G.state !== 'paused') return false;
-    const ready = readyRecipes().filter((r) => r.rc.need.indexOf(cid) >= 0);
+    const ready = readyWith(cid);
     hideSheet();
-    if (ready.length === 1) return requestCombine(ready[0].rc.id);
-    if (ready.length > 1) { pushScreen('combine'); return true; }
+    if (ready.length === 1) { combineFilterCid = null; return requestCombine(ready[0].rc.id); }
+    if (ready.length > 1) { combineFilterCid = cid; pushScreen('combine'); return true; }
+    combineFilterCid = null;
     dexMatCid = cid;
     pushScreen('dexmat');
     return false;
@@ -4358,15 +4449,27 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     G.selected = null; hideSheet();
     G.newBest = false;
     if (G.wavesCleared > P.best) { P.best = G.wavesCleared; store.set(K.best, P.best); G.newBest = true; }
-    // 10차: 모드 클리어 → 다음 모드 해금 + 클리어 배지
-    G.modeUnlockedNow = '';
+    // 15차: 스테이지 클리어 → 다음 스테이지 해금 + 첫 클리어 별보석 보상 · 20스테이지 완주 시 다음 난이도 해금
+    G.modeUnlockedNow = ''; G.stageFirstClear = false; G.stageRewardGem = 0; G.stageUnlockedNow = 0; G.modeFirstClear = false;
+    const curStage = clamp(Math.floor(G.stage || 1), 1, STAGE_MAX);
     if (win) {
-      const unlockedBefore = modeUnlocked(MODE_ORDER[MODE_ORDER.indexOf(G.mode) + 1]);
-      const firstClear = markModeClear(G.mode);
-      G.modeFirstClear = firstClear;
       const ni = MODE_ORDER.indexOf(G.mode) + 1;
-      if (ni < MODE_ORDER.length && !unlockedBefore && modeUnlocked(MODE_ORDER[ni])) G.modeUnlockedNow = MODE_ORDER[ni];
-    } else G.modeFirstClear = false;
+      const nextId = ni < MODE_ORDER.length ? MODE_ORDER[ni] : '';
+      const unlockedBefore = nextId ? modeUnlocked(nextId) : true;
+      const first = markStageClear(G.mode, curStage);
+      G.stageFirstClear = first;
+      G.modeFirstClear = first && curStage >= STAGE_MAX;
+      if (first) {
+        const gem = STAGE_CLEAR_GEM + (curStage >= STAGE_MAX ? STAGE_FINALE_GEM : 0);
+        G.stageRewardGem = gem;
+        addGems(gem);
+        if (curStage < STAGE_MAX) G.stageUnlockedNow = curStage + 1;
+      }
+      if (nextId && !unlockedBefore && modeUnlocked(nextId)) G.modeUnlockedNow = nextId;
+      // 다음 도전 준비: 방금 깬 스테이지의 다음 스테이지(또는 새로 열린 난이도 1스테이지)를 고른 상태로
+      if (G.stageUnlockedNow) P.pick[G.mode] = G.stageUnlockedNow;
+      if (G.modeUnlockedNow) { P.mode = G.modeUnlockedNow; store.set(K.mode, P.mode); P.pick[P.mode] = 1; }
+    }
     updateHUD(); updateControls();
     if (win) sfx.win(); else sfx.fail();
     if (finishRun._t) clearTimeout(finishRun._t);
@@ -4424,9 +4527,10 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       ov.innerHTML = '';
     }
     lastRenderId = '';   // 13차: 창을 닫으면 스크롤 기억 초기화
+    combineFilterCid = null;   // 15차: 조합 선택 필터도 함께 해제
     for (const k in scrollMem) delete scrollMem[k];
   }
-  function resetScreens() { screenStack = []; pausedByScreen = false; lastRenderId = ''; for (const k in scrollMem) delete scrollMem[k]; }
+  function resetScreens() { screenStack = []; pausedByScreen = false; lastRenderId = ''; combineFilterCid = null; for (const k in scrollMem) delete scrollMem[k]; }
   function pushScreen(id) {
     if (!screenStack.length && G.state === 'playing') { G.state = 'paused'; pausedByScreen = true; }
     screenStack.push(id);
@@ -4725,65 +4829,100 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   }
 
   /* ───────── 화면 HTML ───────── */
+  /* 15차: 난이도 탭(쉬움·보통·어려움·헬) 카드 — 난이도별 n/20 진행도 표시 */
   function modeCardHtml(id) {
     const m = MODES[id];
     const unlocked = modeUnlocked(id);
-    const cleared = modeCleared(id);
+    const clearedN = stageClearedCount(id);
+    const done = clearedN >= STAGE_MAX;
     const sel = P.mode === id;
-    const badge = cleared ? '<span class="mode-badge clear">🏆 클리어</span>'
-      : unlocked ? '' : '<span class="mode-badge lock">🔒 ' + MODES[MODE_ORDER[MODE_ORDER.indexOf(id) - 1]].short + ' 클리어 시</span>';
-    return '<button class="mode-card' + (sel ? ' sel' : '') + (unlocked ? '' : ' locked') + (cleared ? ' cleared' : '') + '" data-act="mode" data-mode="' + id + '"' +
+    const prev = MODE_ORDER[MODE_ORDER.indexOf(id) - 1];
+    const sub = !unlocked
+      ? '<span class="mode-badge lock">🔒 ' + MODES[prev].short + ' ' + STAGE_MAX + '/' + STAGE_MAX + '</span>'
+      : done ? '<span class="mode-badge clear">🏆 20/20</span>'
+      : '<span class="mode-sub">' + clearedN + '/' + STAGE_MAX + ' 클리어</span>';
+    return '<button class="mode-card' + (sel ? ' sel' : '') + (unlocked ? '' : ' locked') + (done ? ' cleared' : '') + '" data-act="mode" data-mode="' + id + '"' +
       ' style="--mc:' + m.color + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
       '<span class="mode-ic">' + (unlocked ? m.icon : '🔒') + '</span>' +
-      '<b>' + m.name + '</b>' +
-      (cleared ? '<span class="mode-badge clear">🏆 클리어</span>' : (unlocked ? '<span class="mode-sub">20R 클리어</span>' : '<span class="mode-badge lock">' + MODES[MODE_ORDER[MODE_ORDER.indexOf(id) - 1]].short + ' 클리어 시</span>')) +
+      '<b>' + m.name + '</b>' + sub +
     '</button>';
+  }
+  /* 15차: 1~20 스테이지 버튼 — 클리어(★) · 열림(숫자) · 잠김(🔒) */
+  function stageBtnHtml(id, n) {
+    const cleared = stageCleared(id, n);
+    const unlocked = stageUnlocked(id, n);
+    const sel = P.mode === id && pickStageOf(id) === n;
+    const cls = 'stage-btn' + (cleared ? ' cleared' : (unlocked ? ' open' : ' locked')) + (sel ? ' sel' : '');
+    const mark = cleared ? '<i class="st-star">★</i>' : (unlocked ? '' : '<i class="st-lock">🔒</i>');
+    return '<button class="' + cls + '" data-act="stage" data-stage="' + n + '" aria-pressed="' + (sel ? 'true' : 'false') + '"' +
+      (unlocked ? '' : ' aria-disabled="true"') + '><b>' + n + '</b>' + mark + '</button>';
   }
   function startHtml() {
     const gift = freeGemAvailable()
       ? '<button class="start-gift" data-act="shop">🎁 오늘의 무료 별보석 +10 받기</button>'
       : '';
-    const cur = MODES[P.mode] || MODES.normal;
+    const cur = MODES[P.mode] || MODES.easy;
+    const pick = pickStageOf(P.mode);
+    const clearedN = stageClearedCount(P.mode);
+    let totalCleared = 0;
+    for (const id of MODE_ORDER) totalCleared += stageClearedCount(id);
+    let grid = '';
+    for (let n = 1; n <= STAGE_MAX; n++) grid += stageBtnHtml(P.mode, n);
+    const stageInfo = pick <= clearedN
+      ? '이미 클리어한 스테이지 다시 도전 · 💎 첫 클리어 +' + STAGE_CLEAR_GEM
+      : '💎 첫 클리어 +' + STAGE_CLEAR_GEM + (pick >= STAGE_MAX ? ' (+' + STAGE_FINALE_GEM + ' 완주 보너스)' : '') + ' · 20라운드 완주하면 클리어!';
     return '<div class="start">' +
       '<div class="logo-wrap">' +
         '<div class="logo-badge"><svg class="logo-emblem"><use href="#ic-crown"/></svg>초원 숲 수호대</div>' +
         '<h1 class="logo-title">몬스터 숲 디펜스</h1>' +
       '</div>' +
-      '<p class="start-lede">캡슐로 동료를 모으고 <b>조합</b>으로 레어·에픽·전설·초월을 깨워<br><b>20라운드</b> 동안 숲을 지켜요!</p>' +
+      '<p class="start-lede">캡슐로 동료를 모으고 <b>조합</b>으로 레어·에픽·전설·초월을 깨워<br><b>20라운드</b>를 지키면 다음 스테이지가 열려요! (총 80스테이지)</p>' +
       '<div class="mode-select">' +
-        '<div class="mode-head"><b>난이도 모드</b><span>클리어하면 다음 모드가 열려요</span></div>' +
+        '<div class="mode-head"><b>스테이지 선택</b><span>쉬움 → 보통 → 어려움 → 헬 · 총 80스테이지</span></div>' +
         '<div class="mode-grid">' + MODE_ORDER.map(modeCardHtml).join('') + '</div>' +
         '<p class="mode-desc"><b>' + cur.icon + ' ' + cur.name + '</b> · ' + cur.desc + '</p>' +
+        '<div class="stage-head"><b>' + cur.icon + ' ' + cur.name + ' 1~' + STAGE_MAX + '</b><span>' + clearedN + '/' + STAGE_MAX + ' 클리어</span></div>' +
+        '<div class="stage-grid">' + grid + '</div>' +
+        '<p class="stage-info">' + stageInfo + '</p>' +
       '</div>' +
-      '<div class="res-btns"><button class="sticker-btn btn-mint big start-cta" data-act="start">숲으로 출발 (' + cur.name + ')</button></div>' +
+      '<div class="res-btns"><button class="sticker-btn btn-mint big start-cta" data-act="start">숲으로 출발 (' + cur.short + ' ' + pick + '/' + STAGE_MAX + ')</button></div>' +
       '<ul class="howto">' +
-        '<li><b>캡슐 뽑기</b>로 노말 동료를 모으고, 같은 노말 2마리 → <b>레어</b> 조합!</li>' +
+        '<li><b>캡슐 뽑기</b>로 노말 5종(확률 각 20%)을 모으고, <b>서로 다른 노말 2마리로 레어</b> 조합!</li>' +
         '<li>레어 2 → 에픽 · 에픽+레어+노말 → 전설 · 전설+에픽+레어 → <b>초월</b> (총 28종)</li>' +
         '<li>드래그는 자리 이동·자리 바꾸기. 같은 노말이 쌓이면 상세창의 <b>노말 교환</b>으로 바꿔요.</li>' +
       '</ul>' +
-      '<div class="start-meta"><span>최고 라운드 <b>' + P.best + '/20</b></span><span>별보석 <b>' + fmtNum(P.gem) + '</b></span></div>' +
+      '<div class="start-meta"><span>최고 라운드 <b>' + P.best + '/20</b></span><span>스테이지 <b>' + totalCleared + '/' + STAGE_TOTAL + '</b></span><span>별보석 <b>' + fmtNum(P.gem) + '</b></span></div>' +
       '<div class="res-btns two start-mini"><button class="sticker-btn" data-act="dex">조합 도감</button><button class="sticker-btn" data-act="shop">🛒 상점</button></div>' +
-      '<div class="res-btns two start-mini"><button class="sticker-btn" data-act="pass">🎟️ 배틀패스</button><button class="sticker-btn" data-act="toStart">🔄 모드 고르기</button></div>' +
+      '<div class="res-btns two start-mini"><button class="sticker-btn" data-act="pass">🎟️ 배틀패스</button><button class="sticker-btn" data-act="toStart">🔄 스테이지 고르기</button></div>' +
       gift +
     '</div>';
   }
 
   function resultHtml(win) {
     const cur = MODES[G.mode] || MODES.normal;
+    const st = clamp(Math.floor(G.stage || 1), 1, STAGE_MAX);
     const title = win ? '숲 수호 완료!' : '방어선 돌파!';
-    const sub = win ? '20라운드 끝, 숲에 다시 햇살이 가득해요!' : '몬스터가 숲 게이트를 지나갔어요… 한 판만 더!';
+    const sub = win
+      ? (st < STAGE_MAX ? '20라운드 완주! ' + cur.name + ' ' + st + '/' + STAGE_MAX + ' 스테이지 클리어!' : cur.name + ' ' + STAGE_MAX + '/' + STAGE_MAX + ' 완주! 숲에 다시 햇살이 가득해요!')
+      : '몬스터가 숲 게이트를 지나갔어요… ' + cur.name + ' ' + st + '/' + STAGE_MAX + ' 한 판만 더!';
     const rank = rankTitle(G.wavesCleared);
     let extra = '';
     if (win) {
-      extra += '<div class="mode-clear-chip">' + cur.icon + ' <b>' + cur.name + '</b> 클리어!' +
-        (P[clearKeyOf(cur.id)] ? ' 🏆' : '') + '</div>';
-      if (G.modeUnlockedNow) {
-        extra += '<div class="mode-unlock-chip">🔓 ' + MODES[G.modeUnlockedNow].name + ' 해금!</div>';
-      }
+      extra += '<div class="mode-clear-chip">' + cur.icon + ' <b>' + cur.name + ' ' + st + '/' + STAGE_MAX + '</b> 클리어!' +
+        (G.modeFirstClear ? ' 🏆' : '') + '</div>';
+      if (G.stageRewardGem) extra += '<div class="stage-reward-chip">💎 첫 클리어 보상 +' + G.stageRewardGem + '</div>';
+      if (G.stageUnlockedNow) extra += '<div class="mode-unlock-chip">🔓 ' + cur.name + ' ' + G.stageUnlockedNow + '스테이지 해금!</div>';
+      if (G.modeUnlockedNow) extra += '<div class="mode-unlock-chip">🔓 ' + MODES[G.modeUnlockedNow].name + ' 1스테이지 해금!</div>';
+      if (!G.stageFirstClear) extra += '<div class="stage-clear-note">이미 클리어한 스테이지예요 · 보상은 첫 클리어에만!</div>';
       // 13차: 승리 결과 화면의 패스 광고/배너 제거 (상점·패스 기능은 시작 화면과 상단 상점 버튼에서 그대로 이용)
     }
     const bestBlock = '<div class="best-big' + (G.newBest ? ' new' : '') + '">' +
       (G.newBest ? '★ 최고 기록 갱신! ' : '최고 라운드 기록 ') + '<b>' + P.best + '</b>/20</div>';
+    let nextLabel;
+    if (!win) nextLabel = '다시 도전!';
+    else if (G.modeUnlockedNow) nextLabel = '🔓 ' + MODES[G.modeUnlockedNow].name + ' 1스테이지 도전!';
+    else if (G.stageUnlockedNow) nextLabel = '다음 스테이지 ▶ (' + cur.short + ' ' + G.stageUnlockedNow + ')';
+    else nextLabel = '이 스테이지 다시 수호';
     return '<div class="result ' + (win ? 'win' : 'lose') + '">' +
       '<div class="res-badge">' + (win ? '수호' : '돌파') + '</div>' +
       '<h2>' + title + '</h2>' +
@@ -4793,12 +4932,12 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
         '<div><b>' + G.wavesCleared + '/20</b><span>도달 라운드</span></div>' +
         '<div><b>' + fmtNum(G.kills) + '</b><span>물리친 몬스터</span></div>' +
         '<div><b>' + Math.max(0, G.lives) + '</b><span>남은 목숨</span></div>' +
-        '<div><b>' + cur.short + '</b><span>난이도 모드</span></div>' +
+        '<div><b>' + st + '/' + STAGE_MAX + '</b><span>' + cur.short + ' 스테이지</span></div>' +
       '</div>' +
       bestBlock +
       extra +
-      '<div class="res-btns"><button class="sticker-btn btn-mint big" data-act="restart">' + (win ? '다시 수호' : '다시 도전!') + '</button></div>' +
-      '<div class="res-btns two"><button class="sticker-btn" data-act="dex">조합 도감</button><button class="sticker-btn btn-gold" data-act="toStart">모드 · 시작 화면</button></div>' +
+      '<div class="res-btns"><button class="sticker-btn btn-mint big" data-act="restart">' + nextLabel + '</button></div>' +
+      '<div class="res-btns two"><button class="sticker-btn" data-act="dex">조합 도감</button><button class="sticker-btn btn-gold" data-act="toStart">스테이지 선택</button></div>' +
       // 13차: 결과 화면의 상점·배틀패스 유도 버튼 제거
     '</div>';
   }
@@ -4857,7 +4996,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       '<button class="shop-buy' + (inRun && capLeft > 0 ? '' : ' off') + '" data-act="watchAd" data-ad="capsule">' + adBtn + '</button></div>';
 
     h += '<div class="shop-sec"><b>별보석 사용처</b><span>있으면 더 편리하게!</span></div>';
-    h += '<div class="ad-row"><div class="ad-info"><b>고급 캡슐 1장</b><span>에픽 이상 보장' + (prem > 0 ? ' · 보유 ×' + prem : '') + '</span></div>' +
+    h += '<div class="ad-row"><div class="ad-info"><b>고급 캡슐 1장</b><span>레어 확정' + (prem > 0 ? ' · 보유 ×' + prem : '') + '</span></div>' +
       '<button class="shop-buy' + (P.gem >= 40 ? '' : ' off') + '" data-act="spendItem" data-item="prem_capsule">💎 40</button></div>';
     h += '<div class="ad-row"><div class="ad-info"><b>풍요의 부적</b><span>' +
       (G.goldBoost ? '이번 판 적용 중!' : (inRun ? '이번 판 동안 획득 골드 +25%' : '라운드 중에 사용할 수 있어요')) + '</span></div>' +
@@ -5045,7 +5184,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       modalTop('조합 도감', '<div class="dex-count">발견 ' + found + ' / ' + RECIPES.length + '</div>') +
       dexTabBar() +
       '<div class="modal-scroll dex-scroll">' +
-      '<p class="modal-sub">노말 2 → 레어, 레어 2 → 에픽, 에픽+레어+노말 → 전설, 전설+에픽+레어 → <b>초월</b>!</p>' +
+      '<p class="modal-sub">서로 다른 노말 2 → 레어, 레어 2 → 에픽, 에픽+레어+노말 → 전설, 전설+에픽+레어 → <b>초월</b>! (뽑기 5종 확률 각 20%)</p>' +
       body +
       '<button class="sticker-btn" data-act="modalClose">닫기</button>' +
       '</div>' +
@@ -5092,9 +5231,10 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     '</div>';
   }
 
-  /* 여러 조합이 가능할 때 고르는 선택 창 */
+  /* 여러 조합이 가능할 때 고르는 선택 창 — combineFilterCid 가 있으면 그 동료가 재료인 조합만 */
   function combineSelectHtml() {
-    const all = readyRecipes();
+    const all = combineReadyList();
+    const filterC = combineFilterCid && CHARS[combineFilterCid] ? CHARS[combineFilterCid].short : '';
     const items = all.map(({ rc, picks }) => {
       const out = CHARS[rc.out];
       return '<button class="mix-item" data-act="mixPick" data-rec="' + rc.id + '">' +
@@ -5105,7 +5245,9 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     return '<div class="modal combine-modal">' +
       modalTop('어떤 조합을 할까요?', '<div class="dex-count">' + all.length + '종 가능</div>') +
       '<div class="modal-scroll dex-scroll">' +
-      '<p class="modal-sub">가능한 조합이 여러 개예요! 합칠 <b>조합을 고르면</b> 재료·결과를 미리 보여주는 확인 창이 떠요.</p>' +
+      '<p class="modal-sub">' + (filterC
+        ? '<b>' + filterC + '</b>이(가) 재료로 들어가는 조합만 <b>' + all.length + '개</b> 모았어요!'
+        : '가능한 조합이 여러 개예요! 합칠 <b>조합을 고르면</b> 재료·결과를 미리 보여주는 확인 창이 떠요.') + '</p>' +
       '<div class="mix-list">' + items + '</div>' +
       '<button class="sticker-btn" data-act="modalClose">닫기</button>' +
       '</div>' +
@@ -5189,17 +5331,29 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const remain = Math.max(0, 600 - Math.round(prog * 30));
     return { remain, prog };
   }
+  /* 15차: HUD 스테이지 표기 — 시작 화면에서는 고른 스테이지(쉬움 · 3/20), 플레이 중에는 진행 스테이지 */
+  function hudStageInfo() {
+    const isStart = G.state === 'start';
+    const id = isStart ? (MODES[P.mode] ? P.mode : 'easy') : (MODES[G.mode] ? G.mode : P.mode);
+    const n = isStart ? pickStageOf(id) : clamp(Math.floor(G.stage || 1), 1, STAGE_MAX);
+    return { id, mode: MODES[id], n };
+  }
+  function hudStageText() {
+    const h = hudStageInfo();
+    return h.mode.short + ' · ' + h.n + '/' + STAGE_MAX;
+  }
   function updateClockHUD() {
     const cs = clockSec();
     const mm = Math.floor(cs.remain / 60), ss = cs.remain % 60;
     setText($('#clockDigits'), pad2(mm) + ':' + pad2(ss));
     const fill = $('#clockFill');
     if (fill) { const w = (cs.prog / 20 * 100).toFixed(1) + '%'; if (fill._w !== w) { fill._w = w; fill.style.width = w; } }
-    setText($('#waveLabel'), curMode().short + ' · 라운드 ' + (G.wave || 0) + '/20');
+    setText($('#stageLabel'), hudStageText());
+    setText($('#waveLabel'), '라운드 ' + (G.wave || 0) + '/20');
     let info;
     if (G.state === 'start') info = '숲으로 출발하면 라운드가 시작돼요!';
-    else if (G.state === 'win') info = '20라운드 완료 · 숲 수호 성공!';
-    else if (G.state === 'over') info = '방어선 돌파… 다시 도전!';
+    else if (G.state === 'win') info = '20라운드 완료 · ' + curMode().short + ' ' + clamp(Math.floor(G.stage || 1), 1, STAGE_MAX) + '/' + STAGE_MAX + ' 스테이지 클리어!';
+    else if (G.state === 'over') info = '방어선 돌파… ' + curMode().short + ' ' + clamp(Math.floor(G.stage || 1), 1, STAGE_MAX) + '/' + STAGE_MAX + ' 다시 도전!';
     else if (G.state === 'card') info = '보너스 카드를 골라 주세요!';
     else if (G.state === 'revive') info = '방어선 돌파! 부활할까요?';
     else if (G.state === 'paused') info = '일시정지';
@@ -5403,7 +5557,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     if (reel) {
       if (G.luck) {
         reel.classList.remove('hidden');
-        const names = ['꽝…', '+70G!', '에픽 직행!', '전설 직행!'];
+        const names = ['꽝…', '+70G!', '레어 직행!', '에픽 직행!'];
         const u = G.luck.t / G.luck.dur;
         const idx = Math.floor(u * 14) % names.length;
         setText(reel, names[idx]);
@@ -5524,6 +5678,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
         if (act === 'start' || act === 'restart') { startGame(); }
         else if (act === 'toStart') { showStart(); }
         else if (act === 'mode') { if (selectMode(b.getAttribute('data-mode'))) { renderTop(); } else { renderTop(); } }
+        else if (act === 'stage') { if (selectStage(b.getAttribute('data-stage'))) { renderTop(); } else { renderTop(); } }
         else if (act === 'dex') openModal('dex');
         else if (act === 'shop') openModal('shop');
         else if (act === 'pass') openModal('pass');
@@ -5569,10 +5724,12 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     G.state = 'playing';
     G.wave = 0; G.wavesCleared = 0; G.waveActive = false; G.waveTime = 0; G.plan = []; G.spawnIdx = 0; G.restT = 1.5;
     G.mode = (P.mode && MODES[P.mode] && modeUnlocked(P.mode)) ? P.mode : 'easy';
+    G.stage = pickStageOf(G.mode);   // 15차: 시작 화면에서 고른(또는 다음 미클리어) 스테이지
     const md0 = curMode();
     G.gold = md0.startGold;
     G.lives = md0.lives; G.maxLives = md0.lives; G.kills = 0; G.newBest = false;
     G.modeUnlockedNow = ''; G.modeFirstClear = false;
+    G.stageFirstClear = false; G.stageRewardGem = 0; G.stageUnlockedNow = 0;
     G.adGoldUsed = 0; G.adCapsuleUsed = 0; G.reviveUsed = 0; G.goldBoost = 0;
     G.pendingBonus = false;
     G.notices = []; G.noticeT = 0; G.unlockNoticed = {};
@@ -5588,7 +5745,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     hideSheet();
     setText($('#btnSpeed'), '1x');
     updateHUD(); updateMythBtn(); updateControls();
-    showBanner('숲으로 출발! 20라운드 동안 숲을 지켜라!', 'info', 1.8);
+    showBanner('숲으로 출발! ' + curMode().short + ' ' + G.stage + '/' + STAGE_MAX + ' · 20라운드!', 'info', 1.8);
     sfx.wave();
   }
 
@@ -5637,6 +5794,11 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   window.__mondef = {
     G, P, K, CHARS, ENEMIES, RECIPES, CARDS, RUN_UPG, IAP_PRODUCTS, BATTLE_PASS, GEM_ITEMS, IAP, RARITY,
     MODES, MODE_ORDER, curMode, modeUnlocked, modeCleared, selectMode, markModeClear, clearKeyOf, modeRamp, modeHpAt, modeBossAt,
+    // 15차: 80스테이지 검증용
+    STAGE_MAX, STAGE_TOTAL, STAGE_MUL_MIN, STAGE_MUL_MAX, STAGE_CLEAR_GEM, STAGE_FINALE_GEM,
+    stageMul, stageKeyOf, stageClearedCount, stageCleared, stageUnlocked, pickStageOf, selectStage, markStageClear,
+    startStageBtn: stageBtnHtml, hudStageInfo, hudStageText, NORMAL_ODDS_EACH, PULL_ORDER,
+    readyWith, combineReadyList, getCombineFilter: () => combineFilterCid,
     EIMGS, enemyUri, IMGS, svgUri, ENEMY_ART: (typeof ENEMY_ART !== 'undefined' ? ENEMY_ART : {}),
     wavePlan, towerStats, tierOfChar, hpScale, pathAt, PATH: () => PATH, init, startGame, doPull, doLuck, doCorp, doGolden, bossHintText,
     summonMyth, combineFromPanel, readyRecipes, findPicks, buyRunUpg, runUpgCost, runUpgLv, showCutin,
