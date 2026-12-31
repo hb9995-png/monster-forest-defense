@@ -31,15 +31,15 @@ button:focus-visible{outline:3px solid #3f8cff;outline-offset:2px;}
 .hidden{display:none !important;}
 .defs{position:absolute;width:0;height:0;overflow:hidden;}
 #app{
-  width:100%;max-width:560px;min-height:100dvh;display:flex;flex-direction:column;
-  padding-top:env(safe-area-inset-top);
+  width:100%;max-width:560px;min-height:100dvh;height:100dvh;max-height:100dvh;overflow:hidden;
+  display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);
 }
 @media (min-width:760px){
   #app{max-width:600px;}
 }
 
 /* ───────── 상단: 숲 수호 전광판 HUD ───────── */
-#hud{padding:5px 8px 3px;display:flex;flex-direction:column;gap:4px;}
+#hud{flex:0 0 auto;padding:5px 8px 3px;display:flex;flex-direction:column;gap:4px;}
 .hud-top{display:flex;gap:8px;align-items:stretch;}
 .clock-sign{
   flex:0 0 auto;min-width:132px;
@@ -79,7 +79,7 @@ button:focus-visible{outline:3px solid #3f8cff;outline-offset:2px;}
 
 /* ───────── 보스 HP 바 ───────── */
 #bossbar{
-  display:flex;align-items:center;gap:7px;margin:2px 12px 4px;padding:5px 10px;
+  flex:0 0 auto;display:flex;align-items:center;gap:7px;margin:2px 12px 4px;padding:5px 10px;
   background:#fffdf5;border:3px solid #2b2329;border-radius:14px;box-shadow:0 3px 0 #2b2329;
 }
 #bossbar .ic{width:19px;height:19px;flex:0 0 auto;}
@@ -90,7 +90,7 @@ button:focus-visible{outline:3px solid #3f8cff;outline-offset:2px;}
 #bossHp,#bossTimer{font-family:"Jua",sans-serif;font-size:12px;white-space:nowrap;}
 
 /* ───────── 가운데: 보드 ───────── */
-#stage{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:1px 6px 2px;min-height:0;}
+#stage{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;padding:1px 6px 2px;min-height:0;overflow:hidden;}
 .board{position:relative;width:fit-content;height:fit-content;}
 #cv{display:block;border-radius:18px;touch-action:none;}
 .corp-glow{
@@ -208,7 +208,7 @@ button:focus-visible{outline:3px solid #3f8cff;outline-offset:2px;}
   animation:hiddenShift 2s linear infinite;
 }
 /* ───────── 아래: 스티커 버튼 · 몬스터 시트 ───────── */
-#bottom{padding:4px 8px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px;}
+#bottom{flex:0 0 auto;padding:4px 8px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px;}
 .premium-row{display:flex;}
 .ctl-pull{display:flex;}
 .ctl-pull .sticker-btn{flex:1;min-height:48px;padding:6px 12px;}
@@ -1489,7 +1489,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     cardChoices: [], mythReady: null, _mythKey: '',
     lastTs: 0,
     // ── 소프트 과금(판당 상태) ──
-    adGoldUsed: 0, adCapsuleUsed: 0, reviveUsed: 0, goldBoost: 0, reviveByAd: 0,
+    adGoldUsed: 0, adCapsuleUsed: 0, reviveUsed: 0, goldBoost: 0,
     notices: [], noticeT: 0, unlockNoticed: {},
   };
 
@@ -1618,19 +1618,26 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   const ctx = cv ? cv.getContext('2d') : null;
   let SC = 50, DPR = 1;
 
+  /* 12차: 실제 남은 공간(#stage) 기준으로 게임판 크기를 계산하는 순수 함수.
+     보스 바·조합 버튼·고급 캡슐 줄이 떠서 #stage 높이가 줄어도 게임판이 그 안에 딱 맞게 줄어든다. */
+  function boardFit(stW, stH) {
+    const availW = Math.max(120, Math.min(560, Math.floor(stW) - 12));
+    const availH = Math.max(80, Math.floor(stH) - 4);
+    let cssW = Math.floor(Math.min(availW, availH * W / H));
+    cssW = Math.max(80, cssW);
+    let cssH = Math.round(cssW * H / W);
+    if (cssH > availH) { cssH = Math.max(70, availH); cssW = Math.max(80, Math.floor(cssH * W / H)); }
+    return { w: cssW, h: cssH };
+  }
+
   function resize() {
     if (!cv) return;
     const stage = $('#stage');
     const board = $('#board');
-    const availW = Math.max(240, Math.min(560, (stage ? stage.clientWidth : 360) - 16));
-    const hud = $('#hud');
-    const bottom = $('#bottom');
-    const vh = window.innerHeight || 720;
-    const usedH = (hud ? hud.offsetHeight : 120) + 12 + (bottom ? bottom.offsetHeight : 140) + 12;
-    const availH = Math.max(200, vh - usedH);
-    let cssW = Math.min(availW, Math.round(availH * W / H));
-    cssW = Math.max(260, cssW);
-    const cssH = Math.round(cssW * H / W);
+    const stW = stage ? (stage.clientWidth || 360) : 360;
+    const stH = stage ? (stage.clientHeight || 420) : 420;
+    const fit = boardFit(stW, stH);
+    const cssW = fit.w, cssH = fit.h;
     DPR = Math.min(window.devicePixelRatio || 1, 3);
     cv.style.width = cssW + 'px';
     cv.style.height = cssH + 'px';
@@ -1638,7 +1645,11 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     cv.height = Math.round(cssH * DPR);
     SC = cssW / W;
     if (board) { board.style.width = cssW + 'px'; board.style.height = cssH + 'px'; }
+    return fit;
   }
+
+  // 12차: 레이아웃 재계산 트리거용 — classList.contains 미지원 목(mock)에서도 안전
+  function elHidden(el) { return !!(el && el.classList && typeof el.classList.contains === 'function' && el.classList.contains('hidden')); }
 
   /* ───────── 그리기 헬퍼 ───────── */
   function rr(c, x, y, w, h, r) {
@@ -3675,10 +3686,12 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     return t;
   }
 
-  /* ───────── 운빨 캡슐 (40G 고위험 뽑기: 꽝 42% · 70G 35% · 에픽 17% · 전설 6%) ─────────
-     10차: 전설 확률을 2%p 올려 6%로, 늘어난 2%p는 꽝에서 빼 42%로 조정 (42/35/17/6 = 합 100%) */
+  /* ───────── 운빨 캡슐 (40G 고위험 뽑기: 꽝 48% · 70G 29% · 에픽 17% · 전설 6%) ─────────
+     10차: 전설 확률을 2%p 올려 6%로, 늘어난 2%p는 꽝에서 빼 42%로 조정 (42/35/17/6 = 합 100%)
+     12차: 전설 6%는 그대로 유지. 대신 70G 당첨 확률을 35% → 29%로 줄이고 꽝을 42% → 48%로 늘려서
+           "2R부터 운빨 캡슐만 사서 조합"이 너무 쉽게 굴러가지 않게 조정 (48/29/17/6 = 합 100%) */
   const LUCK_COST = 40;
-  const LUCK_ODDS = { none: 42, gold: 35, epic: 17, legend: 6 };
+  const LUCK_ODDS = { none: 48, gold: 29, epic: 17, legend: 6 };
   function rollLuckOut() {
     const r = Math.random();
     const c1 = LUCK_ODDS.none / 100;
@@ -4128,7 +4141,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     updateHUD(); updateControls(); updateMythBtn();
   }
 
-  /* ───────── 게임 종료 · 황금 부활 ───────── */
+  /* ───────── 게임 종료 · 무료 부활(판마다 1회) ───────── */
   function rankTitle(w) {
     if (w >= 20) return '숲의 전설';
     if (w >= 15) return '별빛 수호자';
@@ -4169,7 +4182,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     G.shake = Math.max(G.shake, 0.35);
     G.rings.push({ x: W / 2, y: H / 2, r0: 0.2, r1: 3.2, life: 0.7, max: 0.7, color: '#FFD24D', w: 0.12 });
     starBurst(W / 2, H / 2, 24, '#FFD24D');
-    showBanner('황금 부활! 목숨 +3 · 몬스터 밀쳐내기!', 'gold', 2.2);
+    showBanner('무료 부활! 목숨 +3 · 몬스터 밀쳐내기!', 'gold', 2.2);
     sfx.myth();
     updateHUD(); updateControls(); updateMythBtn();
   }
@@ -4178,16 +4191,6 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     resetScreens();
     closeOverlay();
     finishRun(false);
-  }
-  function requestReviveGem() {
-    if (G.state !== 'revive' || G.reviveUsed) return;
-    if (P.gem < 30) { toast('별보석이 부족해요! 광고로 부활하거나 상점에서 충전하세요'); sfx.hurt(); return; }
-    openConfirm({
-      title: '황금 부활', desc: '별보석 30으로 목숨 +3과 함께 몬스터를 뒤로 밀쳐내요! (1판 1회)',
-      priceText: '💎 30', notice: '보유 별보석 ' + fmtNum(P.gem) + '개에서 30개가 차감돼요.',
-      okText: '💎 30 부활하기',
-      onOk() { if (P.gem >= 30) { P.gem -= 30; store.set(K.gem, P.gem); doRevive(); } },
-    });
   }
   function finishRun(win) {
     G.state = win ? 'win' : 'over';
@@ -4399,14 +4402,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
         updateHUD(); renderTop();
       },
     },
-    revive: {
-      label: '광고 보고 황금 부활',
-      check() {
-        if (G.state !== 'revive' || G.reviveUsed) return '지금은 부활할 수 없어요';
-        return null;
-      },
-      reward() { doRevive(); },
-    },
+    // 12차: 광고 부활 제거 — 부활은 판마다 1회 무료(reviveFree/doRevive)만 존재
   };
 
   /* ───────── 구매·사용 확인 시트 ───────── */
@@ -4623,21 +4619,19 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     '</div>';
   }
 
+  /* 12차: 부활 화면 과금 유도(광고·별보석·상점 버튼) 제거 → 판마다 1회 무료 부활만 */
   function reviveHtml() {
-    const adTxt = P.removeAd ? '✨ 무료 즉시 부활 (목숨 +3)' : '📺 광고 보고 부활 (목숨 +3)';
-    const gemOk = P.gem >= 30;
     return '<div class="result lose revive">' +
       '<div class="res-badge">돌파</div>' +
       '<h2>방어선 돌파!</h2>' +
-      '<p class="res-sub">라운드 ' + G.wave + '에서 막혔어요! 황금 부활로 한 번 더 숲을 지켜볼까요?</p>' +
+      '<p class="res-sub">라운드 ' + G.wave + '에서 막혔어요! 무료 부활로 한 번 더 숲을 지켜볼까요?</p>' +
       '<div class="res-stats">' +
         '<div><b>' + G.wave + '/20</b><span>도달 라운드</span></div>' +
         '<div><b>' + fmtNum(G.kills) + '</b><span>물리친 몬스터</span></div>' +
       '</div>' +
-      '<div class="res-btns"><button class="sticker-btn btn-gold big" data-act="reviveAd">' + adTxt + '</button></div>' +
-      '<div class="res-btns"><button class="sticker-btn btn-mint" data-act="reviveGem">💎 30으로 부활 (목숨 +3)' + (gemOk ? '' : ' · 별보석 부족') + '</button></div>' +
-      '<p class="revive-hint">부활하면 목숨 +3과 함께 몬스터들이 뒤로 밀려나요! (1판 1회)</p>' +
-      '<div class="res-btns two"><button class="sticker-btn" data-act="reviveGiveUp">포기하고 결과 보기</button><button class="sticker-btn" data-act="shop">🛒 상점</button></div>' +
+      '<p class="revive-hint">무료 부활은 판마다 1회! 목숨 +3과 함께 몬스터들이 뒤로 밀려나요.</p>' +
+      '<div class="res-btns"><button class="sticker-btn btn-gold big" data-act="reviveFree">✨ 무료 부활 (목숨 +3)</button></div>' +
+      '<div class="res-btns"><button class="sticker-btn" data-act="reviveGiveUp">포기하고 결과 보기</button></div>' +
     '</div>';
   }
 
@@ -5072,7 +5066,12 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     // 고급 캡슐 (이번 판 보유분 + 영구 보유분)
     const prem = totalPrem();
     const pr = $('#premiumRow');
-    if (pr) pr.classList.toggle('hidden', !(prem > 0 && G.state === 'playing'));
+    if (pr) {
+      const premShow = prem > 0 && G.state === 'playing';
+      const wasShown = !elHidden(pr);
+      pr.classList.toggle('hidden', !premShow);
+      if (wasShown !== premShow) resize();
+    }
     setText($('#premCount'), '×' + prem);
     // 야생 도발
     const corpBtn = $('#btnCorp');
@@ -5119,8 +5118,13 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const el = $('#bossbar');
     if (!el) return;
     const e = G.enemies.find((x) => x.isBoss && !x.dead);
-    if (!e || G.state === 'start') { el.classList.add('hidden'); return; }
-    el.classList.remove('hidden');
+    const show = !!(e && G.state !== 'start');
+    const wasHidden = elHidden(el);
+    if (!show) {
+      if (!wasHidden) { el.classList.add('hidden'); resize(); }
+      return;
+    }
+    if (wasHidden) { el.classList.remove('hidden'); resize(); }
     el.classList.toggle('golden', !!e.isGolden);
     setText($('#bossName'), e.name);
     const pct = clamp(e.hp / e.maxHp, 0, 1) * 100;
@@ -5365,8 +5369,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
         else if (act === 'buySkin') buySkinGold();
         else if (act === 'skinToggle') toggleSkin();
         else if (act === 'claimPass') claimPass(b.getAttribute('data-track'), +b.getAttribute('data-idx'));
-        else if (act === 'reviveAd') requestAdReward('revive');
-        else if (act === 'reviveGem') requestReviveGem();
+        else if (act === 'reviveFree') doRevive();
         else if (act === 'reviveGiveUp') reviveGiveUp();
       });
     }
@@ -5385,7 +5388,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     G.gold = md0.startGold;
     G.lives = md0.lives; G.maxLives = md0.lives; G.kills = 0; G.newBest = false;
     G.modeUnlockedNow = ''; G.modeFirstClear = false;
-    G.adGoldUsed = 0; G.adCapsuleUsed = 0; G.reviveUsed = 0; G.goldBoost = 0; G.reviveByAd = 0;
+    G.adGoldUsed = 0; G.adCapsuleUsed = 0; G.reviveUsed = 0; G.goldBoost = 0;
     G.notices = []; G.noticeT = 0; G.unlockNoticed = {};
     G.bonus = { atk: 0, range: 0, spd: 0, gold: 0, crit: 0, slow: 0, splash: 0, cost: 0 };
     G.towers = []; G.enemies = []; G.projs = []; G.parts = []; G.pops = []; G.beams = []; G.rings = []; G.pillars = [];
@@ -5431,6 +5434,11 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     buildPath();
     loadArt();
     resize();
+    // 12차: #stage 실제 크기가 바뀌면(보스 바·조합 버튼·HUD 줄바꿈·화면 회전 등) 게임판을 다시 맞춘다
+    if (typeof ResizeObserver !== 'undefined') {
+      const stEl = $('#stage');
+      if (stEl) { try { new ResizeObserver(() => resize()).observe(stEl); } catch (e) {} }
+    }
     bindEvents();
     const use = document.querySelector('#muteIcon use');
     if (use) use.setAttribute('href', P.mute ? '#ic-mute' : '#ic-sound');
@@ -5453,12 +5461,12 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     applyDamage, KB_CONST: { STEP: KB_RESIST_STEP, DECAY: KB_RESIST_DECAY },
     SLOW_FLOOR, RAGE: { START: RAGE_START, STEP: RAGE_STEP, GROW: RAGE_GROW, MAX: RAGE_MAX }, rageMul,
     CORP_CONST: { GOLD: CORP_GOLD, SPD: CORP_SPD, SPAWN: CORP_SPAWN, CD: CORP_CD, DUR: CORP_DUR },
-    LUCK_COST, LUCK_ODDS, rollLuckOut, WAVE_SPEED_STEP, hpScaleConst: { LIN: WAVE_HP_LIN, QUAD: WAVE_HP_QUAD, CUBE: WAVE_HP_CUBE },
+    LUCK_COST, LUCK_ODDS, rollLuckOut, WAVE_SPEED_STEP, resize, boardFit, hpScaleConst: { LIN: WAVE_HP_LIN, QUAD: WAVE_HP_QUAD, CUBE: WAVE_HP_CUBE },
     startHtml, resultHtml, cardsHtml, reviveHtml, shopHtml, passHtml, heldNeedCount, hiddenReactCount, mergeableSet, toast, beginWave,
     // 소프트 과금 검증용
     claimDailyFree, freeGemAvailable, todayStr, requestAdReward, completeAd, cancelAd, getAdWatch: () => adWatch,
     openConfirm, confirmOk, confirmCancel, trySpendItem, buySkinGold, toggleSkin,
-    claimPass, passWave, requestReviveGem, reviveGiveUp, doRevive, onDefeat, goldMul, totalPrem, adCountToday,
+    claimPass, passWave, reviveGiveUp, doRevive, onDefeat, goldMul, totalPrem, adCountToday,
     openModal, closeModal, showResult, renderTop, getScreenStack: () => screenStack.slice(),
     dexHtml, recipeNeedsHtml, startModeCard: modeCardHtml, dexMatHtml, combineSelectHtml, mixHtml, supersOf, recipeProgress, dexSortList,
     requestCombine, confirmMix, cancelMix, getPendingMix: () => pendingMix, closeByBackdrop, updateRealtime, queueUnlockNotices, UNLOCK_TEXT, hideToast,
