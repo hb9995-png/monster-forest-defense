@@ -678,7 +678,7 @@ em{
 .dexmat-row.ready .dm-tag{background:#8fe7cf;}
 .need-chip.tap:active{background:#ffe9a8;}
 
-/* ───────── 10차: 조합 선택 · 확인 창 · 재료 상위 조합 미리보기 ───────── */
+/* ───────── 10차 → 17차: 조합 선택 목록 · 재료 상위 조합 미리보기 (17차: 확인 창 CSS 삭제) ───────── */
 .mix-list{display:flex;flex-direction:column;gap:6px;margin-bottom:8px;}
 .mix-item{display:flex;align-items:center;gap:7px;border:2.5px solid #2b2329;border-radius:14px;padding:6px 7px;background:#f4fbf6;box-shadow:0 2px 0 #2b2329;text-align:left;width:100%;}
 .mix-item:active{transform:translateY(2px);box-shadow:0 1px 0 #2b2329;}
@@ -687,16 +687,6 @@ em{
 .mix-item .mi-t b{display:block;font-family:"Jua",sans-serif;font-size:14px;line-height:1.15;}
 .mix-item .mi-t span{display:block;font-size:9.5px;font-weight:800;color:#5d5446;line-height:1.25;}
 .mix-item .mi-go{font-family:"Jua",sans-serif;font-size:12px;background:#ffd873;border:2px solid #2b2329;border-radius:10px;padding:6px 8px;white-space:nowrap;flex:0 0 auto;}
-.mix-confirm .mix-row{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 0 4px;flex-wrap:wrap;}
-.mix-mats{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;}
-.mix-chip{display:inline-flex;flex-direction:column;align-items:center;gap:1px;width:62px;border:2px solid #2b2329;border-radius:12px;padding:4px 2px;background:#f4fbf6;}
-.mix-chip img{width:36px;height:36px;}
-.mix-chip b{font-size:9px;line-height:1.1;white-space:nowrap;}
-.mix-chip i{font-style:normal;font-family:"Jua",sans-serif;font-size:9px;color:#b06a00;}
-.mix-chip.out{background:#fff3b8;border-width:2.5px;}
-.mix-arrow{font-family:"Jua",sans-serif;font-size:20px;color:#2b2329;}
-.mix-where{font-size:11px;font-weight:800;color:#1d5c3a;background:#dff7e6;border:2px solid #2b2329;border-radius:12px;padding:4px 8px;margin:2px 0;}
-.mix-confirm .demo-note{font-size:10px;}
 .dexmat-list{display:flex;flex-direction:column;gap:6px;margin-bottom:8px;}
 .dexmat-row{display:flex;align-items:center;gap:7px;border:2.5px solid #2b2329;border-radius:14px;padding:6px 7px;background:#f4fbf6;}
 .dexmat-row.ready{background:#e8fbf2;border-color:#1d6b45;}
@@ -1024,13 +1014,13 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
        balance_sim.js 실측 목표(스테이지 20 = 14차 동일): 쉬움 85~95% · 보통 45~60% · 어려움 20~30% · 헬 5~15% */
     normal: { id: 'normal', name: '보통', short: '보통', icon: '🍀', color: '#ffd873',
       desc: '기본 난이도 — 레어·에픽 조합을 적극 활용하면 승산이 커져요',
-      hp: 43, boss: 1.10, speed: 1.00, gold: 1.00, lives: 5, startGold: 100, hpGrow: 1.24 },
+      hp: 43, boss: 1.10, speed: 1.00, gold: 1.00, lives: 5, startGold: 100, hpGrow: 1.27 },
     hard: { id: 'hard', name: '어려움', short: '어려움', icon: '🔥', color: '#ff9e8f',
       desc: '적 체력·보스가 확 오릅니다 — 조합과 운용이 핵심',
-      hp: 62, boss: 2.40, speed: 1.15, gold: 1.00, lives: 4, startGold: 100, hpGrow: 1.24 },
+      hp: 62, boss: 2.40, speed: 1.15, gold: 1.00, lives: 4, startGold: 100, hpGrow: 1.29 },
     hell: { id: 'hell', name: '헬', short: '헬', icon: '💀', color: '#b39dff',
       desc: '거대 보스와 몰려오는 적 떼 — 숙련자용 최고 난도',
-      hp: 90, boss: 3.20, speed: 1.18, gold: 1.00, lives: 4, startGold: 100, hpGrow: 1.26 },
+      hp: 90, boss: 3.20, speed: 1.18, gold: 1.00, lives: 4, startGold: 100, hpGrow: 1.33 },
   };
   /* 14차: 모드 배율은 초반에 완만하게 — 1라운드 25% → 12라운드부터 100% (초반 진입장벽 완화) */
   const modeRamp = (n) => 0.25 + 0.75 * Math.min(1, (Math.max(1, n || 1) - 1) / 11);
@@ -1664,10 +1654,10 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   /* ───────── 웨이브 난이도 곡선 (14차) ─────────
      · 초반은 낮게 시작해 스테이지마다 약 17%씩 곱으로 올라간다 → 20R ≈ 처음의 20배
      · 웨이브가 올라가면 체력·속도·밀도가 함께 상승 */
-  /* 16차: 라운드당 적 체력 증가율 — 난이도별로 다르게
-     쉬움 17% 유지 · 보통 24% · 어려움 24% · 헬 26% (20라운드까지 곱으로 상승) */
+  /* 17차: 라운드당 적 체력 증가율 — 난이도별로 다르게 (클로드 [451] 제안 · 대표님 승인)
+     쉬움 17% 유지 · 보통 27% · 어려움 29% · 헬 33% (20라운드까지 곱으로 상승) */
   const WAVE_HP_GROW = 1.17;   // (호환용 기본값 — 실제 배율은 모드별 HP_GROW)
-  const HP_GROW = { easy: 1.17, normal: 1.24, hard: 1.24, hell: 1.26 };
+  const HP_GROW = { easy: 1.17, normal: 1.27, hard: 1.29, hell: 1.33 };
   const hpGrowOf = (id) => HP_GROW[id] || WAVE_HP_GROW;
   const WAVE_SPEED_STEP = 0.08;  // 웨이브당 적 이동속도 +8%
   const hpScale = (n) => { const k = Math.max(0, Math.max(1, n) - 1); const m = curMode(); return Math.pow(hpGrowOf(m && m.id), k); };
@@ -3705,7 +3695,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     G.gold += bonus;
     G.goldEarned += bonus;
     G.pops.push({ x: W / 2, y: H / 2, vy: -0.5, text: '+' + bonus + 'G', life: 1.0, max: 1.0, color: '#FFD24D', crit: true });
-    // 13차: 라운드가 넘어가도 사용자가 열어 둔 캐릭터 상세창(조합 확인용)·조합 도감을 강제로 닫지 않는다
+    // 13차: 라운드가 넘어가도 사용자가 열어 둔 캐릭터 상세창·조합 도감을 강제로 닫지 않는다
     if (n === 20) { winRun(); return; }
     if (n % 5 === 0) {
       // 조합 관련 창(도감·조합 선택/확인 등)을 보고 있으면 보너스 카드를 덮어씌우지 않고, 창을 닫을 때 이어서 연다
@@ -4339,45 +4329,34 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     setAppFlag('has-combo', show);   // 13차: 컴팩트 모드 클래스
     if (wasHidden !== show) resize();
   }
-  /* 여러 개면 항상 선택 창, 실행 전 확인 창을 거친다 */
+  /* 17차: 아래쪽 큰 '조합' 버튼 — 1개면 확인 창 없이 바로 합체, 여러 개면 선택 창(고르면 바로 합체) */
   function onMythBtn() {
     if (G.state !== 'playing') return;
     const all = readyRecipes();
     if (!all.length) return;
     combineFilterCid = null;   // 15차: 아래 '조합' 버튼은 가능한 조합 전체
-    if (all.length === 1) { requestCombine(all[0].rc.id); return; }
+    if (all.length === 1) { combineFromPanel(all[0].rc.id); return; }   // 17차: 확인 창 없이 즉시 합체
     pushScreen('combine');
   }
-  let pendingMix = null;
-  function requestCombine(rcId) {
-    if (!(G.state === 'playing' || G.state === 'paused')) return false;
-    const rc = RECIPES.find((x) => x.id === rcId || x.out === rcId);
-    if (!rc) return false;
-    const picks = findPicks(rc);
-    if (!picks) { toast('재료가 모자라요'); return false; }
-    pendingMix = { rcId: rc.id };
-    pushScreen('mix');
-    return true;
-  }
-  function confirmMix() {
-    const pm = pendingMix; pendingMix = null;
-    if (!pm) return false;
-    if (screenStack[screenStack.length - 1] === 'mix') popScreen();
-    const ok = combineFromPanel(pm.rcId);
-    if (ok && screenStack[screenStack.length - 1] === 'combine') popScreen();
+  /* 17차: 조합 목록(선택 창)·도감에서 조합을 고르면 확인 창 없이 바로 합체.
+     재료 소모·스폰·도감 해금·연출·버튼 갱신은 모두 summonMyth(combineFromPanel)가 처리한다. */
+  function onCombinePick(rcId) {
+    if (G.state !== 'playing' && G.state !== 'paused') return false;
+    const ok = combineFromPanel(rcId);
+    const topId = screenStack.length ? screenStack[screenStack.length - 1] : '';
+    if (topId === 'combine') {
+      if (ok) popScreen();                       // 선택 창을 닫고 바로 전투로 (컷인·배너가 보이게)
+      else { toast('재료가 모자라요'); renderTop(); }
+    }
     return ok;
   }
-  function cancelMix() {
-    pendingMix = null;
-    if (screenStack[screenStack.length - 1] === 'mix') popScreen();
-  }
   /* 설명창의 '이 동료로 조합': 고른 동료가 재료인 조합이 준비됐으면 그 동료가 들어가는 조합만 보여준다
-     · 1개 → 바로 확인 창 · 2개 이상 → 선택 창(그 동료가 재료인 조합만 필터) · 없으면 상위 조합 안내 */
+     · 1개 → 바로 합체 · 2개 이상 → 선택 창(그 동료가 재료인 조합만 필터) · 없으면 상위 조합 안내 */
   function comboWith(cid) {
     if (G.state !== 'playing' && G.state !== 'paused') return false;
     const ready = readyWith(cid);
     hideSheet();
-    if (ready.length === 1) { combineFilterCid = null; return requestCombine(ready[0].rc.id); }
+    if (ready.length === 1) { combineFilterCid = null; return combineFromPanel(ready[0].rc.id); }
     if (ready.length > 1) { combineFilterCid = cid; pushScreen('combine'); return true; }
     combineFilterCid = null;
     dexMatCid = cid;
@@ -4438,9 +4417,12 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   function combineFromPanel(rcId) {
     if (G.state !== 'playing' && G.state !== 'paused') return false;
     const ok = summonMyth(rcId);
-    if (ok && screenStack.length && screenStack[screenStack.length - 1] === 'dex') {
-      overlayMsg = '✨ 조합 완료! 재료가 하나의 동료가 되었어요.';
-      renderTop();
+    if (ok && screenStack.length) {
+      const topId = screenStack[screenStack.length - 1];
+      if (topId === 'dex' || topId === 'dexmat') {
+        overlayMsg = '✨ 조합 완료! 재료가 하나의 동료가 되었어요.';
+        renderTop();
+      }
     }
     return ok;
   }
@@ -4609,7 +4591,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   let adWatch = null;
 
   /* 13차: 조합 관련(사용자 조작) 창 — 웨이브 전환·보너스 카드가 절대 덮어쓰거나 닫지 않는다 */
-  const USER_MODAL_SCREENS = ['dex', 'dexmat', 'combine', 'mix', 'shop', 'pass'];
+  const USER_MODAL_SCREENS = ['dex', 'dexmat', 'combine', 'shop', 'pass'];
   const SCROLL_SCREENS = ['dex', 'dexmat', 'combine', 'shop', 'pass'];
   const scrollMem = {};
   let lastRenderId = '';
@@ -4646,8 +4628,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   }
   function resetScreens() { screenStack = []; pausedByScreen = false; lastRenderId = ''; combineFilterCid = null; for (const k in scrollMem) delete scrollMem[k]; }
   function pushScreen(id) {
-    // 16차: 조합 팝업(선택·확인)은 게임을 멈추지 않는다 — 열어 둬도 라운드가 계속 흐름
-    const noPause = (id === 'combine' || id === 'mix');
+    // 17차: 조합 선택 창(combine)은 게임을 멈추지 않는다 — 열어 둬도 라운드가 계속 흐름
+    const noPause = (id === 'combine');
     if (!screenStack.length) {
       if (noPause) {
         if (pausedByScreen && G.state === 'paused') { pausedByScreen = false; G.state = 'playing'; }
@@ -4690,7 +4672,6 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     else if (id === 'dex') { html = dexHtml(); cls = 'dex-card-wrap'; }
     else if (id === 'dexmat') { html = dexMatHtml(dexMatCid); cls = 'dex-card-wrap'; }
     else if (id === 'combine') { html = combineSelectHtml(); cls = 'dex-card-wrap'; }
-    else if (id === 'mix') html = mixHtml();
     else if (id === 'cards') html = cardsHtml();
     else if (id === 'confirm') html = confirmHtml();
     else if (id === 'ad') html = adHtml();
@@ -4708,7 +4689,6 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     const t = screenStack.length ? screenStack[screenStack.length - 1] : '';
     if (!t) return false;
     if (t === 'dex' || t === 'dexmat' || t === 'combine' || t === 'shop' || t === 'pass') { closeModal(); return true; }
-    if (t === 'mix') { cancelMix(); return true; }
     if (t === 'confirm' && pendingConfirm && pendingConfirm.bgClose) { confirmCancel(); return true; }
     return false;
   }
@@ -5366,51 +5346,16 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       return '<button class="mix-item" data-act="mixPick" data-rec="' + rc.id + '">' +
         '<img src="' + svgUri(rc.out) + '" alt="' + out.name + '">' +
         '<span class="mi-t"><b>' + out.name + ' <em class="dex-rar ' + rc.kind + '">' + gradeName(rc.kind) + '</em></b><span>재료: ' + picks.map((p) => CHARS[p.cid].short).join(' + ') + '</span></span>' +
-        '<span class="mi-go">고르기 →</span></button>';
+        '<span class="mi-go">합체 →</span></button>';
     }).join('');
     return '<div class="modal combine-modal">' +
       modalTop('어떤 조합을 할까요?', '<div class="dex-count">' + all.length + '종 가능</div>') +
       '<div class="modal-scroll dex-scroll">' +
       '<p class="modal-sub">' + (filterC
         ? '<b>' + filterC + '</b>이(가) 재료로 들어가는 조합만 <b>' + all.length + '개</b> 모았어요!'
-        : '가능한 조합이 여러 개예요! 합칠 <b>조합을 고르면</b> 재료·결과를 미리 보여주는 확인 창이 떠요.') + '</p>' +
+        : '가능한 조합이 여러 개예요! 합칠 <b>조합을 누르면</b> 확인 창 없이 바로 합체돼요.') + '</p>' +
       '<div class="mix-list">' + items + '</div>' +
       '<button class="sticker-btn" data-act="modalClose">닫기</button>' +
-      '</div>' +
-    '</div>';
-  }
-
-  /* 조합 실행 전 확인 창 — 사용될 재료 개체 → 결과 & 생성 위치 */
-  function mixHtml() {
-    const pm = pendingMix;
-    if (!pm) return '<div class="confirm"><p>조합 정보가 없어요.</p></div>';
-    const rc = RECIPES.find((x) => x.id === pm.rcId);
-    const picks = rc ? findPicks(rc) : null;
-    if (!rc || !picks) {
-      return '<div class="confirm mix-confirm"><h3>재료가 부족해요</h3>' +
-        '<p class="confirm-desc">재료가 바뀌어서 지금은 조합할 수 없어요.</p>' +
-        '<div class="res-btns two"><button class="sticker-btn btn-mint" data-act="mixCancel">닫기</button></div></div>';
-    }
-    const out = CHARS[rc.out];
-    const cell = { c: picks[0].col, r: picks[0].row };
-    const mats = picks.map((p) => {
-      const cc = CHARS[p.cid];
-      return '<span class="mix-chip"><img src="' + svgUri(p.cid) + '" alt="' + cc.name + '"><b>' + cc.short + '</b><i>' + RARITY[cc.rarity].name + '</i></span>';
-    }).join('<span class="plus">+</span>');
-    return '<div class="confirm mix-confirm">' +
-      '<div class="confirm-ic">★</div>' +
-      '<h3>조합 확인</h3>' +
-      '<div class="mix-row">' +
-        '<div class="mix-mats">' + mats + '</div>' +
-        '<div class="mix-arrow">→</div>' +
-        '<span class="mix-chip out"><img src="' + svgUri(rc.out) + '" alt="' + out.name + '"><b>' + out.short + '</b><i>' + gradeName(rc.kind) + '</i></span>' +
-      '</div>' +
-      '<div class="mix-where">생성 위치: ' + (cell.c + 1) + '열 ' + (cell.r + 1) + '행 (첫 재료 칸)' + (rc.hidden ? ' · <b>' + gradeName(rc.kind) + '</b>' : ' · ' + gradeName(rc.kind)) + '</div>' +
-      '<p class="confirm-desc">' + out.name + '이(가) 만들어져요.</p>' +
-      '<p class="demo-note">재료 ' + picks.length + '마리가 소모되고, 되돌릴 수 없어요.</p>' +
-      '<div class="res-btns two">' +
-        '<button class="sticker-btn" data-act="mixCancel">취소</button>' +
-        '<button class="sticker-btn btn-mint" data-act="mixOk">조합하기</button>' +
       '</div>' +
     '</div>';
   }
@@ -5816,13 +5761,11 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
         else if (act === 'shop') openModal('shop');
         else if (act === 'pass') openModal('pass');
         else if (act === 'back' || act === 'modalClose') closeModal();
-        else if (act === 'combineRecipe') requestCombine(b.getAttribute('data-rec'));
+        else if (act === 'combineRecipe') onCombinePick(b.getAttribute('data-rec'));
         else if (act === 'dexMat') { dexMatCid = b.getAttribute('data-cid'); pushScreen('dexmat'); }
-        else if (act === 'dexMatPick') { requestCombine(b.getAttribute('data-rec')); }
+        else if (act === 'dexMatPick') { onCombinePick(b.getAttribute('data-rec')); }
         else if (act === 'dexTab') { dexTab = b.getAttribute('data-tab'); renderTop(); }
-        else if (act === 'mixPick') requestCombine(b.getAttribute('data-rec'));
-        else if (act === 'mixOk') confirmMix();
-        else if (act === 'mixCancel') cancelMix();
+        else if (act === 'mixPick') onCombinePick(b.getAttribute('data-rec'));
         else if (act === 'pickCard') pickCard(+b.getAttribute('data-idx'));
         else if (act === 'rerollCard') rerollCard();
         else if (act === 'claimDaily') claimDailyFree();
@@ -5952,8 +5895,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     openConfirm, confirmOk, confirmCancel, trySpendItem, buySkinGold, toggleSkin,
     claimPass, passWave, reviveGiveUp, doRevive, onDefeat, goldMul, totalPrem, adCountToday,
     openModal, closeModal, showResult, renderTop, getScreenStack: () => screenStack.slice(),
-    dexHtml, recipeNeedsHtml, startModeCard: modeCardHtml, dexMatHtml, combineSelectHtml, mixHtml, supersOf, recipeProgress, dexSortList,
-    requestCombine, confirmMix, cancelMix, getPendingMix: () => pendingMix, closeByBackdrop, updateRealtime, queueUnlockNotices, UNLOCK_TEXT, hideToast,
+    dexHtml, recipeNeedsHtml, startModeCard: modeCardHtml, dexMatHtml, combineSelectHtml, supersOf, recipeProgress, dexSortList,
+    onCombinePick, closeByBackdrop, updateRealtime, queueUnlockNotices, UNLOCK_TEXT, hideToast,
     isBoardFull: () => G.towers.length >= COLS * ROWS, tileOfWorld, TX, TY, drawTower, drawBoard, drawPops, drawProjs, updateMythBtn, updateControls,
     // 공격 모션 검증용
     ANIM_KIND, ANIM_SPEC, towerAnimSpec, towerMotion, startTowerAnim, cancelTowerAnim,
