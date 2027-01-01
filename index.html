@@ -837,9 +837,9 @@ em{
             <small id="corpSub">10초 동안 이동·스폰 2.2배 · +50G</small>
             <em id="corpGold">+50G</em>
           </button>
-          <button id="btnBoss" class="sticker-btn c-boss g-btn" data-lock="3R" title="고위험 도박: 12초 안에 격파하면 +250G·고급 캡슐, 놓치면 목숨 -2">
+          <button id="btnBoss" class="sticker-btn c-boss g-btn" data-lock="3R" title="돌발 도전: 12초 안에 격파하면 +250G·고급 캡슐, 놓치면 보상 없음">
             <span class="c-top"><svg class="btn-ic"><use href="#ic-paw"/></svg><span class="bt">알파 킹</span></span>
-            <small id="bossSub">이번 체력 168 · 놓치면 목숨 -2</small>
+            <small id="bossSub">이번 체력 168 · 놓치면 보상 없음</small>
             <em id="bossGold">+250G</em>
           </button>
         </div>
@@ -1678,16 +1678,16 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   };
   /* ───────── 황금 알파 킹 반복 호출 스케일링 (7차) ─────────
      · 부를 때마다(판 내 호출 횟수 n) 체력 ×1.38^n, 처치 골드 250 → ×0.78^n (최소 60G)
-     · 놓쳤을 때 목숨 차감 -3 → -2 (초보 함정 완화) */
-  const GOLDEN_HP_SCALE = 1.38, GOLDEN_GOLD_DECAY = 0.78, GOLDEN_GOLD_BASE = 250, GOLDEN_GOLD_MIN = 60, GOLDEN_MISS_LIVES = 2;
+     · 18차: 12초 안에 못 잡아도 목숨이 깎이지 않는다 — 보상만 못 받음 */
+  const GOLDEN_HP_SCALE = 1.38, GOLDEN_GOLD_DECAY = 0.78, GOLDEN_GOLD_BASE = 250, GOLDEN_GOLD_MIN = 60;
   const goldenHp = (callIndex) => {
     const w = Math.max(1, G.wave);
     const n = Math.max(0, callIndex || 0);
     return Math.round((90 + 70 * w + 8 * w * w) * Math.pow(GOLDEN_HP_SCALE, n) * modeBossAt(w));
   };
   const goldenGold = (callIndex) => Math.max(GOLDEN_GOLD_MIN, Math.round(GOLDEN_GOLD_BASE * Math.pow(GOLDEN_GOLD_DECAY, Math.max(0, callIndex || 0)) * curMode().gold));
-  /* 8차: 알파 킹 버튼 보조줄 안내 — 이번 호출 회차의 실제 체력과 놓침 페널티 */
-  const bossHintText = () => '이번 체력 ' + goldenHp(Math.max(0, G.bossCallCount || 0)) + ' · 놓치면 목숨 -' + GOLDEN_MISS_LIVES;
+  /* 8차 → 18차: 알파 킹 버튼 보조줄 안내 — 이번 호출 회차의 실제 체력과 놓치면 보상 없음 */
+  const bossHintText = () => '이번 체력 ' + goldenHp(Math.max(0, G.bossCallCount || 0)) + ' · 놓치면 보상 없음';
   /* 라운드 단계적 개방 (7차) — 1R 핵심만, 운빨·도발·강화 2R, 황금 알파 킹 3R */
   const UNLOCK_ROUND = { luck: 2, corp: 2, upg: 2, boss: 3 };
   /* 10차: 각 도박 버튼이 처음 열리는 라운드에 한 줄 설명을 띄운다 */
@@ -1696,7 +1696,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
   const UNLOCK_TEXT = {
     luck: '🍀 운빨 캡슐 개방: 40G 한 방 — 꽝 48%·70G 29%·레어 17%·에픽 6%!',
     corp: '야생 도발: 적 속도·수 2배, 보상 +50G!',
-    boss: '황금 알파 킹: 잡으면 대량 골드, 놓치면 목숨 -2!',
+    boss: '황금 알파 킹: 잡으면 대량 골드, 놓치면 보상 없음!',
   };
   function queueUnlockNotices(n) {
     if (!G.notices) G.notices = [];
@@ -3748,6 +3748,13 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       if (G.state !== 'playing') return;
     }
   }
+  /* 18차: 황금 알파 킹을 12초 안에 못 잡아도 목숨은 그대로 — 보상만 못 받는다 */
+  function missGolden(e) {
+    e.dead = true;
+    showBanner('황금 알파 킹을 놓쳤다! 보상 없음', 'bad', 2.2);
+    sfx.fail();
+    updateHUD();
+  }
   function updateEnemies(dt) {
     const corp = G.time < G.corpUntil;
     const rage = rageMul(G.waveTime);   // 11차: 120초 초과 라운드 광폭화(이동속도 가속)
@@ -3757,7 +3764,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       if (e.kbResist > 0) e.kbResist = Math.max(0, e.kbResist - KB_RESIST_DECAY * dt);
       if (e.stunT > 0) {   // 14차: 스턴 중에는 이동하지 않는다(황금 타이머는 계속 흐름)
         e.stunT -= dt; if (e.stunT < 0) e.stunT = 0;
-        if (e.isGolden) { e.timer -= dt; if (e.timer <= 0) { e.dead = true; G.lives = Math.max(0, G.lives - GOLDEN_MISS_LIVES); updateHUD(); if (G.lives <= 0) { onDefeat(); break; } continue; } }
+        if (e.isGolden) { e.timer -= dt; if (e.timer <= 0) { missGolden(e); continue; } }
         if (e.hitFlash > 0) e.hitFlash = Math.max(0, e.hitFlash - dt);
         e.wob += dt * 2;
         continue;
@@ -3768,12 +3775,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       if (e.isGolden) {
         e.timer -= dt;
         if (e.timer <= 0) {
-          e.dead = true;
-          G.lives = Math.max(0, G.lives - GOLDEN_MISS_LIVES);
-          showBanner('황금 알파 킹을 놓쳤다! 목숨 -' + GOLDEN_MISS_LIVES, 'bad', 2.2);
-          sfx.fail(); G.shake = Math.max(G.shake, 0.3);
-          updateHUD();
-          if (G.lives <= 0) { onDefeat(); break; }
+          missGolden(e);
           continue;
         }
       }
@@ -5492,7 +5494,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     if (corpActive) setText($('#corpSub'), '야생 폭주 중! ' + Math.max(0, G.corpUntil - G.time).toFixed(1) + '초');
     else if (G.corpCd > 0) setText($('#corpSub'), '재사용까지 ' + Math.ceil(G.corpCd) + '초');
     else setText($('#corpSub'), '10초 동안 이동·스폰 ' + CORP_SPD + '배 · +' + CORP_GOLD + 'G');
-    // 황금 알파 킹 부르기 (8차: 보조줄에 이번 체력·놓치면 목숨 -2 항상 표시)
+    // 황금 알파 킹 부르기 (18차: 보조줄에 이번 체력·놓치면 보상 없음 표시 — 놓쳐도 목숨 차감 없음)
     const bossBtn = $('#btnBoss');
     const goldenAlive = G.enemies.some((e) => e.isGolden && !e.dead);
     if (bossBtn) {
@@ -5500,8 +5502,8 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
       bossBtn.classList.toggle('disabled', bossLock || goldenAlive || G.bossCallCd > 0);
     }
     setText($('#bossGold'), '+' + goldenGold(G.bossCallCount || 0) + 'G');
-    if (goldenAlive) setText($('#bossSub'), '황금 알파 킹 출현 중! 12초 안에! · 놓치면 목숨 -' + GOLDEN_MISS_LIVES);
-    else if (G.bossCallCd > 0) setText($('#bossSub'), '재소환까지 ' + Math.ceil(G.bossCallCd) + '초 · 놓치면 목숨 -' + GOLDEN_MISS_LIVES);
+    if (goldenAlive) setText($('#bossSub'), '황금 알파 킹 출현 중! 12초 안에! · 놓치면 보상 없음');
+    else if (G.bossCallCd > 0) setText($('#bossSub'), '재소환까지 ' + Math.ceil(G.bossCallCd) + '초 · 놓치면 보상 없음');
     else setText($('#bossSub'), bossHintText());
     // 야생 도발 연출
     const glow = $('#corpGlow');
@@ -5903,7 +5905,7 @@ const ENEMY_ART = {"mushroom": "data:image/webp;base64,UklGRngkAABXRUJQVlA4WAoAA
     // 7차 통합: 드래그 스왑 · 흔들림 · 황금 알파 킹 스케일링 · 라운드 개방 · 시작 안내 · 패널 일시정지 · 보내기 확인
     swapTowers, resolveDrop, sellValue, requestSell, toggleShake, updateGuide, selectTower, deselect,
     UNLOCK_ROUND, lockedNow, roundNo, goldenHp, goldenGold,
-    GOLDEN: { HP_SCALE: GOLDEN_HP_SCALE, GOLD_DECAY: GOLDEN_GOLD_DECAY, GOLD_BASE: GOLDEN_GOLD_BASE, GOLD_MIN: GOLDEN_GOLD_MIN, MISS_LIVES: GOLDEN_MISS_LIVES },
+    GOLDEN: { HP_SCALE: GOLDEN_HP_SCALE, GOLD_DECAY: GOLDEN_GOLD_DECAY, GOLD_BASE: GOLDEN_GOLD_BASE, GOLD_MIN: GOLDEN_GOLD_MIN },
     SHAKE_SCALE, SHAKE_DECAY, shakeAmount, isPausedByPanel: () => false,
   };
 
